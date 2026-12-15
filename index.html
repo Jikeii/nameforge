@@ -640,8 +640,16 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const tg = window.Telegram && window.Telegram.WebApp;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const APP_URL = '';   // ссылка на твоё приложение для шеринга (необязательно)
-const API_URL = '';   // адрес сервера глобального рейтинга (необязательно, см. README)
-const BOT_USERNAME = 'ckgcoitxirxrizibot';   // бот, который выставляет счета в Stars (запускается bot.py)
+const API_FIXED = '';   // постоянный https-адрес сервера, если он есть (bot.py с PUBLIC_URL)
+/* Временный адрес приходит параметром ?api= через кнопку меню бота. Принимаем только туннели Cloudflare и свой адрес,
+   иначе чужая ссылка могла бы увести подпись пользователя на левый сервер. */
+const API_OK = u => /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(u) || (API_FIXED && u === API_FIXED);
+let API = API_FIXED;
+try {
+  const q = (new URLSearchParams(location.search).get('api') || '').replace(/\/$/, '');
+  if (!API && q && API_OK(q)) { API = q; localStorage.setItem('ud_api', q); }
+  if (!API) { const o = localStorage.getItem('ud_api') || ''; if (API_OK(o)) API = o; }
+} catch (e) {}
 
 try { if (tg) { tg.ready(); tg.expand(); tg.disableVerticalSwipes && tg.disableVerticalSwipes();
   tg.setHeaderColor && tg.setHeaderColor('#06060c'); tg.setBackgroundColor && tg.setBackgroundColor('#06060c'); } } catch (e) {}
@@ -658,7 +666,7 @@ const myName = (tuser && (tuser.first_name || tuser.username)) || 'Ты';
 
 /* ---------- state ---------- */
 const LS = 'usernamedrop_v2';
-const fresh = () => ({ v: 2, ts: 0, coins: 600, gems: 5, xp: 0, lvl: 1, rolls: 0, counts: [0,0,0,0,0,0], pity: 0, inv: [], fav: [], top: [], streak: 0, lastClaim: '', freeAt: 0, charm: 0, q: { d: '', p: [0,0,0], c: [0,0,0] }, sold: 0, earned: 0, mode: 'mix', kw: '', hist: [] });
+const fresh = () => ({ v: 2, ts: 0, coins: 600, gems: 5, xp: 0, lvl: 1, rolls: 0, counts: [0,0,0,0,0,0], pity: 0, inv: [], fav: [], top: [], streak: 0, lastClaim: '', freeAt: 0, charm: 0, q: { d: '', p: [0,0,0], c: [0,0,0] }, sold: 0, earned: 0, bought: 0, mode: 'mix', kw: '', hist: [] });
 let S = fresh();
 function bumpTop(a) {
   if (S.top.some(t => t.name === a.name)) return;
@@ -684,19 +692,53 @@ function save() {
 }
 const cloudOK = () => tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9');
 function cloud(k, v) { try { if (cloudOK()) tg.CloudStorage.setItem(k, v); } catch (e) {} }
-function cloudLoad() {
+function cloudLoad(done) {
+  const end = () => { try { done && done(); } catch (e) {} };
   try {
-    if (!cloudOK()) return;
+    if (!cloudOK()) return end();
     tg.CloudStorage.getItems(['inv', 'fav', 'st'], (err, v) => {
-      if (err || !v || !v.st) return;
-      let c; try { c = JSON.parse(v.st); } catch (e) { return; }
-      if (!c || c.v !== 2 || c.ts <= S.ts) return;
-      const ok = s => (s || '').split(',').filter(valid);
-      S = Object.assign(fresh(), c, { inv: ok(v.inv), fav: ok(v.fav), hist: S.hist });
-      renderAll(true);
+      try {
+        if (!err && v && v.st) {
+          const c = JSON.parse(v.st);
+          if (c && c.v === 2 && c.ts > S.ts) {
+            const ok = s => (s || '').split(',').filter(valid);
+            S = Object.assign(fresh(), c, { inv: ok(v.inv), fav: ok(v.fav), hist: S.hist });
+            renderAll(true);
+          }
+        }
+      } catch (e) {}
+      end();
     });
-  } catch (e) {}
+  } catch (e) { end(); }
 }
+
+/* ---------- server ---------- */
+let srv = { ok: false, top: [], rank: 0 }, buying = false, syncT = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function api(path, body) {
+  if (!API || !tg || !tg.initData) throw new Error('offline');
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000);
+  try {
+    const r = await fetch(API + '/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: tg.initData, ...body }), signal: ctl.signal });
+    if (!r.ok) throw new Error('http ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function syncServer() {
+  try {
+    const j = await api('sync', { p: prestige(S.top) });
+    srv = { ok: true, top: j.top, rank: j.rank };
+    const d = j.bought - (S.bought || 0);
+    if (d) {
+      S.bought = j.bought; S.gems = Math.max(0, S.gems + d); save();
+      if (d > 0) { banner(IC('check'), `+${d} кристаллов`, 'Покупка зачислена'); hap('n', 'success'); const [x, y] = centerOf($('#shopBody')); flyTo(x, y, $('#walGem'), Math.min(8, 3 + Math.floor(d / 40)), 'gem'); }
+      else toast(`Возврат: ${d} кристаллов`);
+    }
+  } catch (e) { srv.ok = false; }
+  renderWallet();
+  const t = $('.tab.active').id.slice(4); if (t === 'shop') renderShop(); if (t === 'top') renderTop();
+}
+const syncSoon = () => { clearTimeout(syncT); syncT = setTimeout(syncServer, 1800); };
 
 /* ---------- ui helpers ---------- */
 function toast(msg, ms = 2400) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms); }
@@ -904,7 +946,7 @@ async function doRoll(kind = 'coin') {
   else if (t === 3) hap('i', 'heavy'); else if (t === 2) hap('i', 'medium'); else hap('i', 'light');
   S.rolls++; S.counts[t]++; S.pity = t >= 3 ? 0 : S.pity + 1; if (S.charm > 0) S.charm--;
   S.hist = [res.name, ...S.hist.filter(x => x !== res.name)].slice(0, 14);
-  bumpTop(res); qAdd(0); if (t >= 2) qAdd(1); xpGain(6 + t * 8); pushScore();
+  bumpTop(res); qAdd(0); if (t >= 2) qAdd(1); xpGain(6 + t * 8); syncSoon();
   save(); rolling = false; renderAll();
   if (kw && res.tier < tier) toast('Твоё слово ограничивает редкость. Убери его для более крутых имён', 3200);
 }
@@ -967,49 +1009,64 @@ function renderInv() {
 const avGrad = s => { const h = hash32(s) % 360; return `--a1:hsl(${h} 70% 55%);--a2:hsl(${(h + 50) % 360} 75% 50%)`; };
 const avHTML = (name, me) => `<div class="av" style="${avGrad(name)}">${me && tuser && tuser.photo_url ? `<img src="${esc(tuser.photo_url)}" alt="">` : esc((name[0] || '?').toUpperCase())}</div>`;
 let seg = 'league';
+function board(all, mine, rank, sub, note) {
+  const pod = (i, cls) => { const a = all[i]; return `<div class="pod ${cls}"><div class="avw">${i === 0 ? `<svg class="ic crown"><use href="#i-crown"/></svg>` : ''}${avHTML(a.name, a.me)}</div><div class="nm">${esc(a.name)}</div><div class="pts">${a.p}</div><div class="step">${i + 1}</div></div>`; };
+  const row = (a, n, i) => `<div class="lrow ${a.me ? 'me' : ''}" style="animation-delay:${i * .03}s"><span class="n">${n}</span>${avHTML(a.name, a.me)}<span class="nm">${esc(a.name)}${a.bot ? '<small>БОТ</small>' : ''}</span><span class="pt">${a.p}</span></div>`;
+  const podium = all.length >= 3;
+  return `<div class="mycard"><div class="rk">#${rank}</div><div class="meta"><b>${esc(myName)}</b><small>${sub}</small></div><div class="pp"><b>${mine.p}</b><small>ПРЕСТИЖ</small></div></div>
+    ${podium ? `<div class="podium">${pod(1, 'p2')}${pod(0, 'p1')}${pod(2, 'p3')}</div>` : ''}
+    <div class="list" style="margin-top:${podium ? 6 : 14}px">${all.slice(podium ? 3 : 0).map((a, i) => row(a, i + (podium ? 4 : 1), i)).join('')}</div>
+    <div class="note">${note}</div>`;
+}
 function renderTop() {
-  const body = $('#topBody');
+  const body = $('#topBody'), mine = { name: myName, p: prestige(S.top), me: true };
   if (seg === 'world') {
-    body.innerHTML = `<div class="empty"><b>Мировой рейтинг скоро</b>Для общего рейтинга всех игроков нужен сервер. Он подключается отдельно, а пока соревнуйся в лиге.</div>`;
-    if (API_URL) loadWorld(); return;
+    if (!API) { body.innerHTML = `<div class="empty"><b>Сервер рейтинга не подключён</b>Мировой рейтинг заработает, когда запущен сервер игры (bot.py). Пока соревнуйся в лиге.</div>`; return; }
+    if (!srv.ok) { body.innerHTML = `<div class="empty"><b>${srv.top.length ? 'Нет связи с сервером' : 'Загружаю рейтинг…'}</b>Если не появляется, сервер сейчас выключен.</div>`; return; }
+    const all = srv.top.map(a => ({ name: a.n, p: a.p, me: a.me }));
+    body.innerHTML = board(all, mine, srv.rank, `Мировой рейтинг · место ${srv.rank}`, 'Престиж считается на сервере по пяти лучшим именам. Имена игроков берутся из Telegram.');
+    return;
   }
-  const mine = { name: myName, p: prestige(S.top), me: true };
   const all = [mine, ...RIVALS.map((r, i) => ({ name: r[0], p: rivalPrestige(i), bot: true }))].sort((a, b) => b.p - a.p);
   const rank = all.indexOf(mine) + 1, next = all[rank - 2];
-  const pod = (i, cls) => { const a = all[i]; return `<div class="pod ${cls}"><div class="avw">${i === 0 ? `<svg class="ic crown"><use href="#i-crown"/></svg>` : ''}${avHTML(a.name, a.me)}</div><div class="nm">${esc(a.name)}</div><div class="pts">${a.p}</div><div class="step">${i + 1}</div></div>`; };
-  body.innerHTML = `<div class="mycard"><div class="rk">#${rank}</div><div class="meta"><b>${esc(myName)}</b><small>Лига «${leagueOf(mine.p)}»${next ? ` · до #${rank - 1}: ещё ${next.p - mine.p + 1}` : ' · ты лидер!'}</small></div><div class="pp"><b>${mine.p}</b><small>ПРЕСТИЖ</small></div></div>
-    <div class="podium">${pod(1, 'p2')}${pod(0, 'p1')}${pod(2, 'p3')}</div>
-    <div class="list" style="margin-top:6px">${all.slice(3).map((a, i) => `<div class="lrow ${a.me ? 'me' : ''}" style="animation-delay:${i * .03}s"><span class="n">${i + 4}</span>${avHTML(a.name, a.me)}<span class="nm">${esc(a.name)}${a.bot ? '<small>БОТ</small>' : ''}</span><span class="pt">${a.p}</span></div>`).join('')}</div>
-    <div class="note">В лиге ты соревнуешься с ботами-коллекционерами, их очки меняются каждый день. Твой престиж — сумма очков 5 лучших имён: ${S.top.length ? S.top.map(t => '@' + esc(t.name)).join(', ') : 'пока нет, начни крутить'}.</div>`;
+  body.innerHTML = board(all, mine, rank, `Лига «${leagueOf(mine.p)}»${next ? ` · до #${rank - 1}: ещё ${next.p - mine.p + 1}` : ' · ты лидер!'}`,
+    `В лиге ты соревнуешься с ботами-коллекционерами, их очки меняются каждый день. Твой престиж — сумма очков 5 лучших имён: ${S.top.length ? S.top.map(t => '@' + esc(t.name)).join(', ') : 'пока нет, начни открывать имена'}.`);
 }
-async function loadWorld() { try { const r = await fetch(API_URL + '/top'); const j = await r.json(); $('#topBody').innerHTML = `<div class="list">${j.map((a, i) => `<div class="lrow"><span class="n">${i + 1}</span>${avHTML(a.name)}<span class="nm">${esc(a.name)}</span><span class="pt">${a.p}</span></div>`).join('')}</div>`; } catch (e) {} }
-function pushScore() { if (!API_URL || !tg || !tg.initData) return; try { fetch(API_URL + '/score', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: tg.initData, p: prestige(S.top) }) }); } catch (e) {} }
 
 /* shop */
+const PACKS = [['g50', 50, 50, ''], ['g100', 100, 130, '+30%'], ['g250', 250, 340, '+36%'], ['g500', 500, 750, '+50%']];
 function renderShop() {
-  const star = '<svg class="cur"><use href="#i-tg"/></svg>';
+  const star = '<svg class="cur"><use href="#i-tg"/></svg>', can = srv.ok && tg && tg.initData && tg.openInvoice, dis = can && !buying ? '' : 'disabled';
   $('#shopBody').innerHTML = `
     <div class="sec">Усиления</div>
     <div class="item"><div class="ico">${IC('bolt')}</div><div class="tx"><b>Талисман удачи</b><small>Шансы на Редкое и выше ×1.6 на ${CHARM_ROLLS} открытий</small></div><button class="price" data-act="charm" ${S.gems < CHARM_GEMS ? 'disabled' : ''}>${GEM}${CHARM_GEMS}</button></div>
     <div class="item"><div class="ico">${IC('star')}</div><div class="tx"><b>Премиум-открытие</b><small>Гарантированно Редкое или выше</small></div><button class="price" data-act="prem" ${S.gems < PREMIUM_GEMS ? 'disabled' : ''}>${GEM}${PREMIUM_GEMS}</button></div>
     <div class="item"><div class="ico g">${IC('swap')}</div><div class="tx"><b>Обмен кристаллов</b><small>1 кристалл = ${GEM_RATE} монет, обмен по 5</small></div><button class="price" data-act="exch" ${S.gems < 5 ? 'disabled' : ''}>${GEM}5 ${IC('arrow')} ${COIN}${GEM_RATE * 5}</button></div>
-    <div class="sec">Поддержать проект</div>
-    <div class="item"><div class="ico g">${star}</div><div class="tx"><b>Тестовый донат</b><small>Одна звезда Telegram. Откроется чат с ботом и счёт на оплату. Награды в игре за него нет.</small></div><button class="price" data-act="donate">${star}1</button></div>
-    <div class="note">Кристаллы за звёзды появятся, когда оплату можно будет проверять на сервере. Пока кристаллы выдаёт сама игра: за продажу Эпиков и выше, ежедневный бонус, задания и уровни.</div>`;
+    <div class="sec">Кристаллы за звёзды Telegram</div>
+    ${PACKS.map(([id, st, g, tag]) => `<div class="item"><div class="ico">${GEM}</div><div class="tx"><b>${g} кристаллов</b><small>${tag ? 'Бонус ' + tag : 'Базовый набор'}</small></div><button class="price" data-act="buy" data-pack="${id}" ${dis}>${star}${st}</button></div>`).join('')}
+    <div class="item"><div class="ico g">${star}</div><div class="tx"><b>Тестовый донат</b><small>Одна звезда, взамен 1 кристалл. Чтобы проверить оплату.</small></div><button class="price" data-act="buy" data-pack="test" ${dis}>${star}1</button></div>
+    <div class="note">${!API ? 'Сервер игры не подключён, поэтому покупки сейчас недоступны.' : !(tg && tg.initData) ? 'Покупки работают только внутри Telegram.' : srv.ok ? 'Платёж проверяет сервер, кристаллы приходят на баланс автоматически. Вернуть звёзды можно командой /refund в чате с ботом.' : 'Сервер игры не отвечает. Покупки появятся, как только он включится.'}</div>`;
+}
+async function buy(pack) {
+  if (buying) return;
+  if (!tg || !tg.initData || !tg.openInvoice) return toast('Покупки работают только внутри Telegram');
+  if (!srv.ok) return toast('Сервер игры сейчас выключен');
+  buying = true; renderShop(); hap('i', 'medium');
+  const fin = () => { buying = false; renderShop(); };
+  try {
+    const j = await api('invoice', { pack });
+    tg.openInvoice(j.link, async st => {
+      fin();
+      if (st === 'paid') { toast('Оплачено, зачисляю…'); hap('n', 'success'); const b0 = S.bought; for (let k = 0; k < 8 && S.bought === b0; k++) { await syncServer(); if (S.bought === b0) await sleep(1200); } }
+      else if (st === 'failed') { toast('Платёж не прошёл'); hap('n', 'error'); }
+    });
+  } catch (e) { fin(); toast('Не получилось создать счёт, попробуй ещё раз'); }
 }
 function shopAct(a) {
   if (a === 'charm') { if (S.gems < CHARM_GEMS) return; S.gems -= CHARM_GEMS; S.charm += CHARM_ROLLS; toast(`Талисман активен на ${CHARM_ROLLS} открытий`); hap('n', 'success'); }
   else if (a === 'prem') { if (S.gems < PREMIUM_GEMS) return; showTab('drop'); setTimeout(() => doRoll('gem'), 350); return; }
   else if (a === 'exch') { if (S.gems < 5) return; S.gems -= 5; S.coins += GEM_RATE * 5; const [x, y] = centerOf($('#shopBody')); flyTo(x, y, $('#walCoin'), 8, 'coin'); toast(`+${GEM_RATE * 5} монет`); hap('n', 'success'); }
-  else if (a === 'donate') { donate(); return; }
   save(); renderAll();
-}
-
-function donate() {
-  hap('i', 'medium');
-  if (!tg || !tg.initData) { toast('Донат работает только внутри Telegram'); return; }
-  toast('Открываю чат с ботом, там счёт на 1 звезду', 3000);
-  setTimeout(() => openTg(`https://t.me/${BOT_USERNAME}?start=donate1`), 350);
 }
 
 /* daily + quests */
@@ -1072,18 +1129,18 @@ document.addEventListener('click', e => {
   const bk = e.target.closest('[data-bulk]'); if (bk) { confirmBulk(+bk.dataset.bulk); return; }
   const h = e.target.closest('[data-hist]'); if (h && !rolling) { const a = an(h.dataset.hist); paint(card, a); setAmbient(a.tier); hap('s'); return; }
   const ex = e.target.closest('[data-ex]'); if (ex) { $('#apIn').value = ex.dataset.ex; $('#apIn').dispatchEvent(new Event('input')); hap('s'); return; }
-  const sg = e.target.closest('[data-seg]'); if (sg) { seg = sg.dataset.seg; $$('.seg button').forEach(x => x.classList.toggle('on', x === sg)); hap('s'); renderTop(); return; }
+  const sg = e.target.closest('[data-seg]'); if (sg) { seg = sg.dataset.seg; $$('.seg button').forEach(x => x.classList.toggle('on', x === sg)); hap('s'); renderTop(); if (seg === 'world') syncServer(); return; }
   const ac = e.target.closest('[data-act]'); if (ac) { const a = ac.dataset.act;
     if (a === 'claimDaily') claimDaily(); else if (a === 'claimQ') claimQ(+ac.dataset.i); else if (a === 'close') sheet(false);
     else if (a === 'bulkok') { const l = +ac.dataset.l; sheet(false); setTimeout(() => sellNames(S.inv.filter(n => !S.fav.includes(n) && an(n).tier <= l), $('#bulk')), 250); }
-    else shopAct(a); }
+    else if (a === 'buy') buy(ac.dataset.pack); else shopAct(a); }
 });
 
 /* tabs */
 function showTab(t) {
   $$('.tab').forEach(s => s.classList.toggle('active', s.id === 'tab-' + t)); $$('.tb').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   hap('s'); window.scrollTo({ top: 0 }); sheet(false);
-  if (t === 'inv') renderInv(); if (t === 'top') renderTop(); if (t === 'shop') renderShop(); if (t === 'drop') requestAnimationFrame(() => fit(card));
+  if (t === 'inv') renderInv(); if (t === 'top') { renderTop(); syncServer(); } if (t === 'shop') { renderShop(); syncServer(); } if (t === 'drop') requestAnimationFrame(() => fit(card));
 }
 $('#tabbar').addEventListener('click', e => { const b = e.target.closest('.tb'); if (b) showTab(b.dataset.tab); });
 $('#giftBtn').addEventListener('click', openDaily); $('#walGem').addEventListener('click', () => showTab('shop')); $('#walCoin').addEventListener('click', () => showTab('inv')); $('#walLv').addEventListener('click', openRules);
@@ -1111,7 +1168,7 @@ function renderAll(full) {
   const t = $('.tab.active').id.slice(4); if (t === 'inv') renderInv(); if (t === 'top') renderTop(); if (t === 'shop') renderShop();
   refreshFav(); if (full && S.hist[0]) paint(card, an(S.hist[0]));
 }
-renderAll(); cloudLoad();
+renderAll(); cloudLoad(syncServer);
 if (S.hist[0]) { const a = an(S.hist[0]); paint(card, a); setAmbient(a.tier); }
 setInterval(setButtons, 1000);
 addEventListener('resize', () => fit(card));
