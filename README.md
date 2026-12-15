@@ -25,14 +25,13 @@
 - `GET  {API_URL}/top` → `[{ "name": "...", "p": 123 }, ...]`
 - `POST {API_URL}/score` с телом `{ "initData": "...", "p": 123 }`. Сервер обязан проверить подпись `initData` по токену бота.
 
-## Запуск бота (`bot.py`)
+## Запуск бота
+Самый простой путь: ПКМ по `start_bot.ps1` → «Выполнить с помощью PowerShell». Скрипт сам поставит aiogram, спросит токен (ввод скрыт, нигде не сохраняется) и запустит `bot.py`.
+Вручную:
 ```powershell
 pip install aiogram
 $env:BOT_TOKEN = "токен от @BotFather"
 $env:WEBAPP_URL = "https://jikeii.github.io/nameforge/"
 python bot.py
 ```
-Кнопку Mini App можно задать и без кода: BotFather → `/setmenubutton`.
-
-## Обновление
-Скопируй `index.html` в репозиторий `Jikeii/nameforge`, сделай commit и push. GitHub Pages обновится сам.
+Для Stars ничего включать в BotFather не нужно: счета в `XTR` работают у любого бота. Кнопку Mini App можно задать и без кода: BotFather → `/setmenubutton`.
