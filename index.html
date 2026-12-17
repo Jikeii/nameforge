@@ -505,6 +505,30 @@ button:disabled{cursor:default}
 .sh-ic .cpile{width:36px;height:30px}
 .sh-tile b{font-size:15px;letter-spacing:-.01em}.sh-tile small{font-size:12px;color:var(--muted);line-height:1.3;min-height:16px}
 .sh-cost{margin-top:8px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:11px;background:var(--s3);font-weight:900;font-size:14px}
+/* ---------- подписки: значки и выбор уровня ---------- */
+.vb{display:inline-flex;align-items:center;gap:4px;padding:2px 9px 2px 6px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.5;white-space:nowrap;vertical-align:middle}
+.vb .ic{width:12px;height:12px;stroke-width:2.3}
+.vb1{color:#27324a;background:linear-gradient(135deg,#f4f7fc,#b9c4d6)}
+.vb2{color:#4a2c00;background:linear-gradient(135deg,#ffeab0,#ffbd6a)}
+.vb3{color:#1a2855;background:linear-gradient(135deg,#e6fdff,#a9e6ff 55%,#cdbcff);box-shadow:0 0 12px rgba(160,220,255,.3)}
+.buff .vb{margin-right:6px}
+.sh-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.sh-seg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:16px;background:var(--s1);border:1px solid var(--line);font-weight:800;font-size:13.5px;color:var(--muted);transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s}
+.sh-seg button small{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;opacity:.85}
+.sh-seg button .ic{width:20px;height:20px}
+.sh-seg button.t1 .ic{color:#c9d3e4}.sh-seg button.t2 .ic{color:#ffc65a}.sh-seg button.t3 .ic{color:#9fe3ff}
+.sh-seg button.on{background:var(--s3);color:#fff;border-color:var(--line2);transform:translateY(-2px)}
+.sh-vip.t1{background:linear-gradient(140deg,#f2f6fc,#c5cfe0 60%,#aab7cd);color:#1c2638}
+.sh-vip.t1 .sh-rib{background:#1c2638;color:#e6edf8}
+.sh-vip.t1 .sh-vbtn{background:#1c2638;color:#e6edf8}
+.sh-vip.t1 .sh-perks .ic{color:#43557a}
+.sh-vip.t3{background:linear-gradient(140deg,#e2fcff,#a4e3ff 45%,#c4b4ff);color:#1a2347}
+.sh-vip.t3 .sh-rib{background:#1a2347;color:#cfeeff}
+.sh-vip.t3 .sh-vbtn{background:#1a2347;color:#d9f4ff}
+.sh-vip.t3 .sh-perks .ic{color:#3b4db0}
+.sh-rib:empty{display:none}
+.sh-perks.five span:last-child{grid-column:1/-1}
+.sh-vip .sh-perks span{font-size:12.5px}
 /* ---------- games ---------- */
 .gcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--s1);border:1px solid var(--line);width:100%;text-align:left;margin-bottom:10px;transition:transform .1s}
 .gcard:active{transform:scale(.985)}
@@ -550,8 +574,12 @@ button:disabled{cursor:default}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="gCoin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#e59a12"/></linearGradient>
+  <linearGradient id="gCrownS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfd8e8"/><stop offset="1" stop-color="#8d9bb3"/></linearGradient>
+  <linearGradient id="gCrownP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8ffff"/><stop offset=".45" stop-color="#9fe3ff"/><stop offset="1" stop-color="#a995ff"/></linearGradient>
   <linearGradient id="gCrown" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#f08a10"/></linearGradient>
   <symbol id="i-crowng" viewBox="0 0 64 56"><path d="M6 18 18 30 32 8l14 22 12-12-4 30H10z" fill="url(#gCrown)" stroke="rgba(150,80,0,.5)" stroke-width="1.5" stroke-linejoin="round"/><rect x="10" y="44" width="44" height="6" rx="3" fill="#e08a10"/><circle cx="32" cy="8" r="3.5" fill="#fff6c8"/><circle cx="6" cy="18" r="3" fill="#fff6c8"/><circle cx="58" cy="18" r="3" fill="#fff6c8"/><circle cx="22" cy="40" r="2.6" fill="#ff6b8b"/><circle cx="32" cy="38" r="3" fill="#7ee0ff"/><circle cx="42" cy="40" r="2.6" fill="#7cf0b2"/></symbol>
+  <symbol id="i-crowns" viewBox="0 0 64 56"><path d="M6 18 18 30 32 8l14 22 12-12-4 30H10z" fill="url(#gCrownS)" stroke="rgba(40,55,80,.5)" stroke-width="1.5" stroke-linejoin="round"/><rect x="10" y="44" width="44" height="6" rx="3" fill="#8d9bb3"/><circle cx="32" cy="8" r="3.5" fill="#fff6c8"/><circle cx="6" cy="18" r="3" fill="#fff6c8"/><circle cx="58" cy="18" r="3" fill="#fff6c8"/><circle cx="22" cy="40" r="2.6" fill="#ff6b8b"/><circle cx="32" cy="38" r="3" fill="#7ee0ff"/><circle cx="42" cy="40" r="2.6" fill="#7cf0b2"/></symbol>
+  <symbol id="i-crownp" viewBox="0 0 64 56"><path d="M6 18 18 30 32 8l14 22 12-12-4 30H10z" fill="url(#gCrownP)" stroke="rgba(40,50,120,.5)" stroke-width="1.5" stroke-linejoin="round"/><rect x="10" y="44" width="44" height="6" rx="3" fill="#7f8fe0"/><circle cx="32" cy="8" r="3.5" fill="#fff6c8"/><circle cx="6" cy="18" r="3" fill="#fff6c8"/><circle cx="58" cy="18" r="3" fill="#fff6c8"/><circle cx="22" cy="40" r="2.6" fill="#ff6b8b"/><circle cx="32" cy="38" r="3" fill="#7ee0ff"/><circle cx="42" cy="40" r="2.6" fill="#7cf0b2"/></symbol>
   <linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a3"/><stop offset=".55" stop-color="#ffc633"/><stop offset="1" stop-color="#f08a10"/></linearGradient>
   <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#gCoin)"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="rgba(120,70,0,.5)" stroke-width="1.5"/><path d="M8.6 9.4c.8-1.4 4.6-1.6 5.4.1M15.4 14.6c-.8 1.4-4.6 1.6-5.4-.1" fill="none" stroke="rgba(120,70,0,.55)" stroke-width="1.4" stroke-linecap="round"/><path d="M6 7a8 8 0 0 1 5-3" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 1.8 3.1 6.5 7.1 1-5.2 5 1.3 7.1L12 17.9 5.7 21.4 7 14.3 1.8 9.3l7.1-1z" fill="url(#gStar)" stroke="rgba(150,80,0,.45)" stroke-width=".8" stroke-linejoin="round"/><path d="M12 4.6 14 9M7 9.6l3.4-.5" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.3" stroke-linecap="round"/></symbol>
@@ -686,7 +714,13 @@ const ROLL_COST = 120, X5 = 5, FREE_CD = 3 * 3600 * 1000, FREE_CD_VIP = 2 * 3600
 const INV_BASE = 150, SLOT_PACK = 50, CHARM_ROLLS = 10, VIP_BONUS = 0.15;
 const BASE_PRICE = [14, 45, 110, 300, 950, 3200, 7000, 28000];   // типичная цена редкости (для расчёта шансов апгрейда)
 /* Цены в Звёздах. Должны совпадать с SHOP в bot.py: сервер списывает по своему списку, клиент только показывает. */
-const STAR_COST = { premium: 5, charm: 8, epic: 12, slots: 15, coins_s: 5, coins_m: 20, coins_l: 50, vip: 99 };
+const STAR_COST = { premium: 5, charm: 8, epic: 12, slots: 15, coins_s: 5, coins_m: 20, coins_l: 50, vip_s: 49, vip: 99, vip_p: 199 };
+/* Подписки на 30 дней: Серебро, Золото, Платина. Условия: бонус к продаже, как часто бесплатное открытие,
+   награда сундука (монеты, Премиум: 1 каждый день, 2 через день), прокруты колеса, место на складе. */
+const VIP = [null,
+  { n: 'Серебро', bonus: .08, free: 2.5 * 3600e3, chest: 250,  prem: 0, wheel: 1, slots: 0 },
+  { n: 'Золото',  bonus: .15, free: 2 * 3600e3,   chest: 500,  prem: 2, wheel: 2, slots: 0 },
+  { n: 'Платина', bonus: .25, free: 1 * 3600e3,   chest: 1000, prem: 1, wheel: 3, slots: 100 }];
 const COIN_PACKS = { coins_s: 600, coins_m: 2600, coins_l: 7000 };
 /* Наборы Звёзд за Telegram Stars: [id, платишь, получаешь]. Совпадает с PACKS в bot.py. */
 const STAR_PACKS = [['p25', 25, 25], ['p50', 50, 55], ['p100', 100, 115], ['p250', 250, 300], ['p500', 500, 650]];
@@ -712,7 +746,7 @@ function baseOf(res) {
   return lo + (hi - lo) * Math.pow(q, 1.35);
 }
 function priceOf(res, day = dayKey(), vip = false) {
-  const v = baseOf(res) * marketMult(res.tier, day) * (vip ? 1 + VIP_BONUS : 1), step = v < 100 ? 5 : v < 1000 ? 10 : v < 10000 ? 50 : 100;
+  const v = baseOf(res) * marketMult(res.tier, day) * (1 + (typeof vip === 'number' ? vip : vip ? VIP_BONUS : 0)), step = v < 100 ? 5 : v < 1000 ? 10 : v < 10000 ? 50 : 100;
   return Math.max(step, Math.round(v / step) * step);
 }
 const xpNeed = l => 80 + 45 * (l - 1);
@@ -1111,8 +1145,10 @@ function cloudLoad(done) {
 }
 
 /* ---------- server ---------- */
-let srv = { ok: false, stars: 0, vip: 0, skew: 0, gate: null, admin: false, bot: '', top: [], rank: 0, banned: false, id: 0, news: '', first: false };
-const isVip = () => srv.ok && srv.vip * 1000 > Date.now() + srv.skew;
+let srv = { ok: false, stars: 0, vip: 0, tier: 0, skew: 0, gate: null, admin: false, bot: '', top: [], rank: 0, banned: false, id: 0, news: '', first: false };
+const vipTier = () => (srv.ok && srv.vip * 1000 > Date.now() + srv.skew ? Math.max(1, srv.tier || 2) : 0);
+const isVip = () => vipTier() > 0, vipBonus = () => (vipTier() ? VIP[vipTier()].bonus : 0);
+const vbadge = t => { t = t === true ? 2 : (t | 0); return t >= 1 && t <= 3 ? `<span class="vb vb${t}">${IC('crown', 'sm')}${VIP[t].n}</span>` : ''; };
 const vipLeft = () => Math.max(0, Math.ceil((srv.vip * 1000 - Date.now() - srv.skew) / 864e5));
 const quick = () => sysReduced || S.set.fast;
 async function api(path, body = {}) {
@@ -1133,7 +1169,7 @@ function syncServer(fresh) {
     try {
       const j = await api('sync', { p: prestige(S.top), rolls: S.rolls, counts: S.counts, lvl: S.lvl, fresh: !!fresh });
       const was = srv.stars;
-      srv = { ok: true, stars: j.stars, vip: j.vip, skew: j.now * 1000 - Date.now(), gate: j.gate, admin: !!j.admin, bot: j.bot, top: j.top, rank: j.rank, banned: !!j.banned, id: j.id, news: j.news || '', first: !!j.first };
+      srv = { ok: true, stars: j.stars, vip: j.vip, tier: j.tier || 0, skew: j.now * 1000 - Date.now(), gate: j.gate, admin: !!j.admin, bot: j.bot, top: j.top, rank: j.rank, banned: !!j.banned, id: j.id, news: j.news || '', first: !!j.first };
       if (!(j.gate && !j.gate.ok) && !j.banned) S.okAt = Date.now();
       const d = j.bonus - (S.refSeen || 0);
       if (d > 0) { S.coins += d; toast(`Бонус за приглашение: +${d} монет`); }
@@ -1273,7 +1309,7 @@ function paint(card, res, { animate = false } = {}) {
   const sc = f(card, 'score'); if (animate && !quick()) { sc.textContent = 0; countUp(sc, res.score); } else sc.textContent = res.score;
   f(card, 'traits').innerHTML = res.parts.filter(p => p.pts !== 0).map((p, i) =>
     `<span class="tr ${p.pts < 0 ? 'neg' : ''}" style="animation-delay:${animate ? .25 + i * .08 : 0}s">${esc(p.label)}<b>${p.pts > 0 ? '+' : ''}${p.pts}</b></span>`).join('');
-  f(card, 'price').textContent = fmt(priceOf(res, dayKey(), isVip()));
+  f(card, 'price').textContent = fmt(priceOf(res, dayKey(), vipBonus()));
   f(card, 'stamp').textContent = 'ПРОДАНО';
   if (!S.inv.includes(res.name) && !card.classList.contains('nosell')) card.classList.add('sold');
   refreshFav();
@@ -1319,8 +1355,8 @@ function reveal(res, fast) {
 }
 card.addEventListener('click', e => { if (rolling && !e.target.closest('button')) skip = 4; });
 
-const invCap = () => INV_BASE + SLOT_PACK * S.slots;
-const freeCd = () => (isVip() ? FREE_CD_VIP : FREE_CD);
+const invCap = () => INV_BASE + SLOT_PACK * S.slots + (vipTier() ? VIP[vipTier()].slots : 0);
+const freeCd = () => (vipTier() ? VIP[vipTier()].free : FREE_CD);
 const autoOn = res => S.set.auto && res.tier <= S.set.autoMax;
 function pickTier(kind) {
   /* подкрутка: только для админа, выбранная редкость выпадает на следующем открытии */
@@ -1353,7 +1389,7 @@ async function openOnce(kind, { fast = false, last = true } = {}) {
   await reveal(res, fast);
   card.classList.remove('rolling'); AC.set(res.name, res);
   const t = res.tier, auto = autoOn(res), day = dayKey(); let value = 0;
-  if (auto) { value = priceOf(res, day, isVip()); S.coins += value; S.sold++; S.earned += value; ensureDaily(); qAdd(2); }
+  if (auto) { value = priceOf(res, day, vipBonus()); S.coins += value; S.sold++; S.earned += value; ensureDaily(); qAdd(2); }
   else S.inv.unshift(res.name);
   paint(card, res, { animate: last || !fast }); setAmbient(t); if (last || t >= 2) SND.win(t);
   if (auto) { f(card, 'stamp').textContent = 'АВТОПРОДАЖА'; }
@@ -1405,7 +1441,7 @@ async function openPremium() {
 
 /* ---------- selling ---------- */
 function sellNames(names, origin) {
-  const day = dayKey(), vip = isVip(); let c = 0, k = 0;
+  const day = dayKey(), vip = vipBonus(); let c = 0, k = 0;
   for (const n of names) { if (!S.inv.includes(n)) continue; c += priceOf(an(n), day, vip); k++; S.inv = S.inv.filter(x => x !== n); S.fav = S.fav.filter(x => x !== n); }
   if (!k) return 0;
   ensureDaily(); S.coins += c; S.sold += k; S.earned += c; qAdd(2, k);
@@ -1445,7 +1481,7 @@ function checkAch() {
   if (any) { save(); renderWallet(); }
 }
 
-let G_bc = '';
+let G_bc = '', G_vipT = 2;
 let pressing = false;
 addEventListener('pointerdown', () => { pressing = true; }, { passive: true });
 addEventListener('pointerup', () => { setTimeout(() => { pressing = false; }, 250); }, { passive: true });
@@ -1484,9 +1520,10 @@ function renderNews() {
 }
 function claimChest() {
   if (!chestReady()) return;
-  S.vipDay = dayKey(); S.vipN = (S.vipN || 0) + 1; S.coins += 500; const prem = S.vipN % 2 === 0; if (prem) S.prem++;
+  const t = vipTier(), T = VIP[t];
+  S.vipDay = dayKey(); S.vipN = (S.vipN || 0) + 1; S.coins += T.chest; const prem = T.prem === 1 || (T.prem === 2 && S.vipN % 2 === 0); if (prem) S.prem++;
   const [x, y] = centerOf($('#giftRow')); flyTo(x, y, $('#walCoin'), 8, 'coin'); SND.coin(); SND.win(3); hap('n', 'success'); burst(innerWidth / 2, innerHeight * .4, 3);
-  banner(IC('crown', 'lg'), 'Золотой сундук', prem ? '+500 монет и Премиум-открытие' : '+500 монет'); save(); renderAll();
+  banner(IC('crown', 'lg'), 'Сундук: ' + T.n, prem ? `+${fmt(T.chest)} монет и Премиум-открытие` : `+${fmt(T.chest)} монет`); save(); renderAll();
 }
 function openPromo() {
   $('#sheetBody').innerHTML = `<h1 class="h1">Промокод</h1><p class="sub">Введи код из канала или от друзей. Каждый код можно использовать один раз.</p>
@@ -1513,7 +1550,7 @@ function renderPity() {
 }
 function renderBuffs() {
   const b = [];
-  if (isVip()) b.push(`<span class="buff" style="color:var(--gold)">${IC('crown')}Золотой статус · ${vipLeft()} дн</span>`);
+  if (isVip()) b.push(`<span class="buff">${vbadge(vipTier())}ещё ${vipLeft()} дн</span>`);
   if (S.charm > 0) b.push(`<span class="buff">${IC('bolt')}Талисман: ${S.charm} открытий</span>`);
   if (S.epic > 0) b.push(`<span class="buff">${IC('crown')}Эпик-пропуск ×${S.epic}</span>`);
   if (srv.admin && S.rig != null) b.push(`<span class="buff" style="color:rgb(${TIERS[S.rig].rgb})">${IC('shield')}Подкрутка: ${TIERS[S.rig].ru}${S.rigHold ? ' (все)' : ''}</span>`);
@@ -1539,7 +1576,7 @@ function renderHist() { $('#hist').innerHTML = S.hist.map(n => { const a = an(n)
 /* ---------- inventory ---------- */
 let invFilter = -1, invSort = 'best';
 function renderInv() {
-  const day = dayKey(), vip = isVip(), list = S.inv.map(an); let total = 0; list.forEach(a => total += priceOf(a, day, vip));
+  const day = dayKey(), vip = vipBonus(), list = S.inv.map(an); let total = 0; list.forEach(a => total += priceOf(a, day, vip));
   $('#kpis').innerHTML = `<div class="kpi"><small>Имён</small><b>${S.inv.length}<span class="mut" style="font-size:13px;font-weight:700">/ ${invCap()}</span></b></div><div class="kpi"><small>Ценность склада</small><b>${COIN}${fmt(total)}</b></div>`;
   $('#market').innerHTML = TIERS.map((t, i) => { const m = marketMult(i, day); return `<div class="mk" style="--c-rgb:${t.rgb}"><i></i>${t.ru}<em class="${m < 1 ? 'dn' : ''}">×${m.toFixed(2)}${IC(m >= 1 ? 'up' : 'down', 'sm')}</em></div>`; }).join('');
   const cnt = TIERS.map((_, i) => list.filter(a => a.tier === i).length);
@@ -1561,7 +1598,7 @@ let seg = 'league';
 const avHTML = (name, me) => `<div class="av" style="${avGrad(name)}">${avInner(name, me)}</div>`;
 function board(all, mine, rank, sub, note) {
   const pod = (i, cls) => { const a = all[i]; return `<div class="pod ${cls}"><div class="avw">${i === 0 ? `<svg class="ic crown"><use href="#i-crown"/></svg>` : ''}${avHTML(a.name, a.me)}</div><div class="nm">${esc(a.name)}</div><div class="pts">${a.p}</div><div class="step">${i + 1}</div></div>`; };
-  const row = (a, n, i) => `<div class="lrow ${a.me ? 'me' : ''}" style="animation-delay:${i * .03}s"><span class="n">${n}</span>${avHTML(a.name, a.me)}<span class="nm">${esc(a.name)}${a.bot ? '<span class="tag">БОТ</span>' : ''}${a.vip ? '<span class="tag vip">VIP</span>' : ''}</span><span class="pt">${a.p}</span></div>`;
+  const row = (a, n, i) => `<div class="lrow ${a.me ? 'me' : ''}" style="animation-delay:${i * .03}s"><span class="n">${n}</span>${avHTML(a.name, a.me)}<span class="nm">${esc(a.name)}${a.bot ? '<span class="tag">БОТ</span>' : ''}${vbadge(a.vip)}</span><span class="pt">${a.p}</span></div>`;
   const podium = all.length >= 3;
   return `<div class="mycard"><div class="rk">#${rank}</div><div class="meta"><b>${esc(myName)}</b><small>${sub}</small></div><div class="pp"><b>${mine.p}</b><small>ПРЕСТИЖ</small></div></div>
     ${podium ? `<div class="podium">${pod(1, 'p2')}${pod(0, 'p1')}${pod(2, 'p3')}</div>` : ''}
@@ -1595,20 +1632,28 @@ const starPile = n => `<svg viewBox="0 0 100 70" class="pile">${PILE[n].map(([x,
   <g fill="#fff" opacity=".85"><path d="M12 14v8M8 18h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M90 10v6M87 13h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g></svg>`;
 const coinPile = n => `<svg viewBox="0 0 48 40" class="cpile">${[[24, 26], [12, 30], [36, 30]].slice(0, n).map(([x, y]) => `<use href="#i-coin" x="${x - 11}" y="${y - 11}" width="22" height="22"/>`).join('')}</svg>`;
 const PACK_BG = ['linear-gradient(150deg,#2f80ed,#56ccf2)', 'linear-gradient(150deg,#6a5cff,#b388ff)', 'linear-gradient(150deg,#f857a6,#ff8a65)', 'linear-gradient(150deg,#f7971e,#ffd200)', 'linear-gradient(150deg,#11998e,#38ef7d)'];
+let shopTier = 0;
 function renderShop() {
   const can = srv.ok && tg && tg.initData && tg.openInvoice, dis = can && !buying ? '' : 'disabled', spend = srv.ok && !buying ? '' : 'disabled', first = srv.ok && srv.first;
   const pk = ([id, pay, get], i) => { const real = first ? get * 2 : get, bonus = Math.round((real / pay - 1) * 100);
     return `<button class="sh-pack" data-act="buy" data-pack="${id}" ${dis} style="background:${PACK_BG[i]};animation-delay:${i * 50}ms">${bonus > 0 ? `<span class="sh-tag">${first ? 'ПЕРВЫЙ ×2' : '+' + bonus + '%'}</span>` : ''}
       ${starPile(i + 1)}<b>${real}</b><small>${first ? '<s>' + get + '</s> Звёзд' : 'Звёзд'}</small><span class="sh-pr">${STAR}${pay}</span></button>`; };
   const tile = (item, art, bg, title, sub, i) => `<button class="sh-tile" data-act="item" data-item="${item}" ${spend} style="animation-delay:${i * 40}ms"><span class="sh-ic" style="background:${bg}">${art}</span><b>${title}</b><small>${sub}</small><span class="sh-cost">${STAR}${STAR_COST[item]}</span></button>`;
-  const vipOn = isVip(), perDay = (STAR_COST.vip / 30).toFixed(1);
+  const KEYS = ['', 'vip_s', 'vip', 'vip_p'], CR = ['', 's', 'g', 'p'], cur = vipTier(), st = shopTier || (cur === 3 ? 3 : 2), T = VIP[st], cost = STAR_COST[KEYS[st]];
+  const hrs = T.free / 3600e3, perDay = (cost / 30).toFixed(1);
+  const label = cur === st ? 'Продлить' : cur > st ? 'Уже активен уровень выше' : cur > 0 ? 'Улучшить до ' + T.n : 'Получить';
+  const perks = [[IC('chest'), `Сундук каждый день: ${fmt(T.chest)} монет${T.prem === 1 ? ' и Премиум' : T.prem === 2 ? ', Премиум через день' : ''}`], [IC('pct'), `+${Math.round(T.bonus * 100)}% к цене продажи`], [IC('clock'), `Открытие раз в ${String(hrs).replace('.', ',')} ч`],
+    st === 1 ? [IC('crown'), 'Серебряный значок в рейтинге'] : [IC('wheel'), `${T.wheel} прокрута колеса в день`]];
+  if (st === 3) perks.push([IC('layers'), '+100 мест на складе']);
   setHTML($('#shopBody'), `
     <h1 class="h1">Магазин</h1>
     <div class="sh-hero"><div><small>ТВОИ ЗВЁЗДЫ</small><div class="sh-num"><svg class="cur"><use href="#i-star"/></svg><b>${srv.ok ? fmt(srv.stars) : '—'}</b></div><p>Покупаются за Telegram Stars, в игре их не заработать</p></div>${starPile(5)}</div>
-    <div class="sh-vip"><span class="sh-rib">${vipOn ? 'АКТИВЕН' : 'ХИТ'}</span>
-      <div class="sh-vtop"><svg class="sh-crown"><use href="#i-crowng"/></svg><div><b>Золотой статус</b><span>${vipOn ? 'Ещё ' + vipLeft() + ' дн.' : '30 дней · ' + perDay + ' в день'}</span></div></div>
-      <div class="sh-perks"><span>${IC('chest')}<i>Сундук каждый день</i></span><span>${IC('pct')}<i>+15% к продаже</i></span><span>${IC('clock')}<i>Открытие раз в 2 часа</i></span><span>${IC('wheel')}<i>2 прокрута колеса</i></span></div>
-      <button class="sh-vbtn" data-act="item" data-item="vip" ${spend}>${vipOn ? 'Продлить' : 'Получить'} · ${STAR}${STAR_COST.vip}</button></div>
+    <div class="sec">Подписка</div>
+    <div class="sh-seg">${[1, 2, 3].map(t => `<button class="t${t} ${st === t ? 'on' : ''}" data-act="shopTier" data-t="${t}">${IC('crown', 'sm')}<span>${VIP[t].n}</span><small>${STAR}${STAR_COST[KEYS[t]]}</small></button>`).join('')}</div>
+    <div class="sh-vip t${st}"><span class="sh-rib">${cur === st ? 'АКТИВНА' : st === 2 ? 'ХИТ' : st === 3 ? 'ТОП' : ''}</span>
+      <div class="sh-vtop"><svg class="sh-crown"><use href="#i-crown${CR[st]}"/></svg><div><b>${T.n}</b><span>${cur === st ? 'Ещё ' + vipLeft() + ' дн.' : '30 дней, около ' + perDay.replace('.', ',') + ' Звезды в день'}</span></div></div>
+      <div class="sh-perks${st === 3 ? ' five' : ''}">${perks.map(([ic, t]) => `<span>${ic}<i>${t}</i></span>`).join('')}</div>
+      <button class="sh-vbtn" data-act="item" data-item="${KEYS[st]}" ${cur > st ? 'disabled' : spend}>${label}${cur > st ? '' : ' · ' + STAR + cost}</button></div>
     ${first ? `<div class="sh-first">${IC('gift', 'lg')}<span><b>Первое пополнение ×2</b><small>Любой набор даст вдвое больше, один раз</small></span></div>` : ''}
     <div class="sec">Пополнить Звёзды</div>
     <div class="sh-packs">${STAR_PACKS.map(pk).join('')}</div>
@@ -1650,11 +1695,11 @@ async function buyItem(item, silent) {
   if (srv.stars < STAR_COST[item]) { needStars(item); return false; }
   buying = true;
   try {
-    const j = await api('spend', { item }); srv.stars = j.stars; srv.vip = j.vip;
+    const j = await api('spend', { item }); srv.stars = j.stars; srv.vip = j.vip; if (j.tier) srv.tier = j.tier;
   } catch (e) {
     buying = false;
     if (e.status === 402) { srv.stars = (e.data && e.data.stars) || 0; renderWallet(); needStars(item); }
-    else if (e.status === 403) syncServer(true); else toast('Нет связи с сервером');
+    else if (e.status === 403) syncServer(true); else if (e.status === 409) toast((e.data && e.data.error) || 'Сейчас нельзя', 3500); else toast('Нет связи с сервером');
     return false;
   }
   buying = false;
@@ -1663,7 +1708,7 @@ async function buyItem(item, silent) {
   else if (item === 'charm') { S.charm += CHARM_ROLLS; msg = `Талисман активен на ${CHARM_ROLLS} открытий`; }
   else if (item === 'epic') { S.epic++; msg = 'Эпик-пропуск готов'; }
   else if (item === 'slots') { S.slots++; msg = `Склад расширен до ${invCap()}`; }
-  else if (item === 'vip') msg = 'Золотой статус активен';
+  else if (item === 'vip' || item === 'vip_s' || item === 'vip_p') msg = 'Подписка ' + VIP[vipTier()].n + ' активна';
   else if (COIN_PACKS[item]) { S.coins += COIN_PACKS[item]; msg = `+${fmt(COIN_PACKS[item])} монет`; const [x, y] = centerOf($('#shopBody')); flyTo(x, y, $('#walCoin'), 8, 'coin'); }
   save(); renderAll(); if (!silent) { toast(msg); hap('n', 'success'); }
   return true;
@@ -1683,7 +1728,7 @@ function renderMore() {
   if (moreView === 'main') {
     const mine = prestige(S.top), done = ACH.filter(a => S.ach[a.id]).length, tot = S.counts.reduce((a, b) => a + b, 0) || 1;
     const nb = (dailyReady() ? 1 : 0) + (questsReady() ? 1 : 0);
-    h = `<div class="prof"><div class="avatar" style="${avGrad(myName)}">${avInner(myName, true)}</div><div class="meta"><b>${esc(myName)}${isVip() ? '<span class="tag vip">VIP</span>' : ''}</b><small>Уровень ${S.lvl} · Лига «${leagueOf(mine)}» · престиж ${mine}</small></div></div>
+    h = `<div class="prof"><div class="avatar" style="${avGrad(myName)}">${avInner(myName, true)}</div><div class="meta"><b>${esc(myName)}${vbadge(vipTier())}</b><small>Уровень ${S.lvl} · Лига «${leagueOf(mine)}» · престиж ${mine}</small></div></div>
       <div class="grid2"><div class="stat"><small>Открыто имён</small><b>${fmt(S.rolls)}</b></div><div class="stat"><small>Продано</small><b>${fmt(S.sold)}</b></div>
       <div class="stat"><small>Заработано</small><b>${COIN}${fmt(S.earned)}</b></div><div class="stat"><small>Серия дней</small><b>${S.streak}</b></div></div>
       <div class="card2" style="margin-top:10px"><small class="mut" style="font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:11.5px">Что выпадало</small>
@@ -1776,7 +1821,7 @@ function renderAdmin() {
       <button class="btn red wide" style="margin-top:10px" data-act="bcAsk">Отправить всем</button><div class="note" id="bcMsg"></div></div>
     <div class="sec">Игроки</div>
     <label class="field" style="margin-top:0"><span class="at">${IC('search', 'sm')}</span><input id="uq" placeholder="имя, @username или id" autocomplete="off" spellcheck="false"><button class="mini" data-act="userSearch">Найти</button></label>
-    <div style="margin-top:10px">${adm.users ? (adm.users.length ? adm.users.map(u => `<div class="urow"><div class="l1"><span>${esc(u.name)}${u.username ? ' <small class="mut">@' + esc(u.username) + '</small>' : ''}</span>${u.vip ? '<span class="tag vip">VIP</span>' : ''}${u.banned ? '<span class="tag" style="color:var(--bad)">БАН</span>' : ''}</div>
+    <div style="margin-top:10px">${adm.users ? (adm.users.length ? adm.users.map(u => `<div class="urow"><div class="l1"><span>${esc(u.name)}${u.username ? ' <small class="mut">@' + esc(u.username) + '</small>' : ''}</span>${u.vip ? vbadge(u.tier || 2) : ''}${u.banned ? '<span class="tag" style="color:var(--bad)">БАН</span>' : ''}</div>
       <div class="l2">id ${u.id} · ур. ${u.lvl} · престиж ${u.p} · открыто ${u.rolls} · Звёзд ${u.stars} · был ${ago(u.last)}</div>
       <div class="l3"><button class="btn sm" data-act="askGrant" data-id="${u.id}" data-name="${esc(u.name)}">${STAR}Выдать</button><button class="btn sm" data-act="vipGive" data-id="${u.id}" data-name="${esc(u.name)}">+VIP</button><button class="btn sm ${u.banned ? '' : 'ghost'}" data-act="banUser" data-id="${u.id}" data-on="${u.banned ? 0 : 1}">${u.banned ? 'Разбанить' : 'Забанить'}</button></div></div>`).join('') : `<div class="empty" style="padding:18px"><b>Никого не нашёл</b></div>`) : `<button class="btn wide" data-act="userSearch">Показать последних игроков</button>`}</div>`;
 }
@@ -1808,7 +1853,7 @@ function claimQ(i) {
 function openRules() {
   $('#sheetBody').innerHTML = `<h1 class="h1">Шансы и правила</h1>
     ${TIERS.map((t, i) => `<div class="orow" style="--c-rgb:${t.rgb}"><i></i><b>${t.ru}</b><span>${t.special ? 'особые имена' : t.min + '–' + (i < 5 ? TIERS[i + 1].min - 1 : 100) + ' оч.'} · ${fmt(PRICE_RANGE[i][0])}–${fmt(PRICE_RANGE[i][1])}</span><em>${ODDS[i]}%</em></div>`).join('')}
-    <ul class="how"><li>Открытие стоит ${ROLL_COST} монет. Раз в 3 часа есть бесплатное (раз в 2 часа с Золотым статусом).</li><li>Редкость считается по самому имени: длина, настоящее слово, чередование гласных, цифры, палиндромы.</li><li>Любое имя можно продать. Цена зависит от редкости, очков и дневного курса рынка.</li><li>Гарантия: 25-е открытие без Эпика будет Эпиком или выше.</li><li>Космические и Божественные имена выпадают очень редко и не считаются по очкам: это особые коллекционные названия. Имена знаменитостей и героев тут просто игровые слова, они не связаны с настоящими людьми и аккаунтами.</li><li>Звёзды нельзя получить в игре. Их можно только купить за Telegram Stars.</li><li>Свободно имя или занято, решает Telegram. Кнопка «Проверить» откроет t.me/имя.</li></ul>`;
+    <ul class="how"><li>Открытие стоит ${ROLL_COST} монет. Раз в 3 часа есть бесплатное открытие (с подпиской чаще).</li><li>Редкость считается по самому имени: длина, настоящее слово, чередование гласных, цифры, палиндромы.</li><li>Любое имя можно продать. Цена зависит от редкости, очков и дневного курса рынка.</li><li>Гарантия: 25-е открытие без Эпика будет Эпиком или выше.</li><li>Космические и Божественные имена выпадают очень редко и не считаются по очкам: это особые коллекционные названия. Имена знаменитостей и героев тут просто игровые слова, они не связаны с настоящими людьми и аккаунтами.</li><li>Звёзды нельзя получить в игре. Их можно только купить за Telegram Stars.</li><li>Свободно имя или занято, решает Telegram. Кнопка «Проверить» откроет t.me/имя.</li></ul>`;
   sheet(true);
 }
 function openAutoSheet() {
@@ -1819,7 +1864,7 @@ function openAutoSheet() {
   sheet(true);
 }
 function confirmBulk(level) {
-  const names = S.inv.filter(n => !S.fav.includes(n) && an(n).tier <= level), day = dayKey(), vip = isVip(); let c = 0; names.forEach(n => { c += priceOf(an(n), day, vip); });
+  const names = S.inv.filter(n => !S.fav.includes(n) && an(n).tier <= level), day = dayKey(), vip = vipBonus(); let c = 0; names.forEach(n => { c += priceOf(an(n), day, vip); });
   if (!names.length) { toast('Нечего продавать (закреплённые не трогаем)'); return; }
   if (!S.set.confirm) { sellNames(names, $('#bulk')); return; }
   $('#sheetBody').innerHTML = `<h1 class="h1">Продать ${names.length}?</h1><div class="sum">Выручка: ${COIN} <b>${fmt(c)}</b><br><span class="mut">Закреплённые сердечком останутся на складе. Вернуть проданное нельзя.</span></div>
@@ -1931,8 +1976,9 @@ document.addEventListener('click', async e => {
     catch (err) { toast((err.data && err.data.error) || 'Не получилось создать'); }
   }
   else if (a === 'promoDel') { try { await api('admin/promo_delete', { code: d.code }); toast('Код удалён'); await loadAdmin(); } catch (err) { toast('Не получилось'); } }
-  else if (a === 'vipGive') { $('#sheetBody').innerHTML = `<h1 class="h1">Выдать VIP</h1><p class="sub">Игроку ${esc(d.name)}.</p><label class="field" style="margin-top:0"><input id="vipD" type="number" inputmode="numeric" value="30" placeholder="дней"></label><div style="display:flex;gap:10px;margin-top:14px"><button class="btn wide" data-act="close">Отмена</button><button class="btn red wide" data-act="vipOk" data-id="${d.id}">Выдать</button></div>`; sheet(true); }
-  else if (a === 'vipOk') { const n = parseInt(($('#vipD') || {}).value, 10); if (!n) return toast('Введи число дней'); try { await api('admin/vip', { id: +d.id, days: n }); sheet(false); toast('Готово'); loadUsers(adm.q); } catch (err) { toast('Не получилось'); } }
+  else if (a === 'vipTierSel') { G_vipT = +d.t; $$('.vtopt').forEach(x => x.classList.toggle('on', +x.dataset.t === G_vipT)); }
+  else if (a === 'vipGive') { G_vipT = 2; $('#sheetBody').innerHTML = `<h1 class="h1">Выдать подписку</h1><p class="sub">Игроку ${esc(d.name)}.</p><div class="opts" style="margin:0 0 10px">${[1, 2, 3].map(t => `<button class="opt vtopt ${t === 2 ? 'on' : ''}" data-act="vipTierSel" data-t="${t}">${VIP[t].n}</button>`).join('')}</div><label class="field" style="margin-top:0"><input id="vipD" type="number" inputmode="numeric" value="30" placeholder="дней"></label><div style="display:flex;gap:10px;margin-top:14px"><button class="btn wide" data-act="close">Отмена</button><button class="btn red wide" data-act="vipOk" data-id="${d.id}">Выдать</button></div>`; sheet(true); }
+  else if (a === 'vipOk') { const n = parseInt(($('#vipD') || {}).value, 10); if (!n) return toast('Введи число дней'); try { await api('admin/vip', { id: +d.id, days: n, tier: G_vipT }); sheet(false); toast('Готово'); loadUsers(adm.q); } catch (err) { toast('Не получилось'); } }
   else if (a === 'bcAsk') { const t = (($('#bcText') || {}).value || '').trim(); if (t.length < 3) return toast('Впиши текст'); G_bc = t; $('#sheetBody').innerHTML = `<h1 class="h1">Отправить рассылку?</h1><div class="sum">${esc(t)}</div><p class="sub">Получат все игроки, запускавшие бота. Отменить отправку нельзя.</p><div style="display:flex;gap:10px"><button class="btn wide" data-act="close">Отмена</button><button class="btn red wide" data-act="bcGo">Отправить</button></div>`; sheet(true); }
   else if (a === 'bcGo') {
     sheet(false); const msg = $('#bcMsg'); let after = 0, sent = 0, fail = 0;
@@ -1985,7 +2031,7 @@ document.addEventListener('input', e => {
   const v = e.target.value.toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_]/g, ''); e.target.value = v;
   const errs = v ? validate(v) : []; $('#apErr').innerHTML = errs.map(esc).join('<br>');
   const ok = v && !errs.length, ac = $('#apCard'); $('#apStage').hidden = !ok; $('#apPrice').hidden = !ok;
-  if (ok) { const a = analyze(v); paint(ac, a, { animate: ac.dataset.n !== v }); setAmbient(a.tier); $('#apPrice').innerHTML = `Рыночная цена сегодня: ${COIN} <b>${fmt(priceOf(a, dayKey(), isVip()))}</b>. Свободно ли имя, покажет Telegram.`; }
+  if (ok) { const a = analyze(v); paint(ac, a, { animate: ac.dataset.n !== v }); setAmbient(a.tier); $('#apPrice').innerHTML = `Рыночная цена сегодня: ${COIN} <b>${fmt(priceOf(a, dayKey(), vipBonus()))}</b>. Свободно ли имя, покажет Telegram.`; }
 });
 
 
@@ -2020,7 +2066,7 @@ const upOptions = name => [1, 2].filter(d => an(name).tier + d <= TIERS.length -
 const backBtn = to => `<button class="back" data-act="moreGo" data-v="${to}">${IC('back', 'sm')}Назад</button>`;
 
 function gamesHTML(view) {
-  if (view === 'games') return backBtn('main') + `<h1 class="h1">Мини-игры</h1><p class="sub">Играют на монетах и именах. Звёзды в мини-играх не участвуют. VIP крутит колесо дважды в день. VIP крутит колесо дважды в день. VIP крутит колесо дважды в день.</p>
+  if (view === 'games') return backBtn('main') + `<h1 class="h1">Мини-игры</h1><p class="sub">Играют на монетах и именах. Звёзды в мини-играх не участвуют. Подписчики крутят колесо чаще. Подписчики крутят колесо чаще. Подписчики крутят колесо чаще.</p>
     <button class="gcard" data-act="gameGo" data-v="g_up"><span class="gi">${IC('up', 'lg')}</span><span><b>Апгрейд</b><small>Поставь имя на шанс получить редкость выше. Проиграешь, и имя сгорит.</small></span></button>
     <button class="gcard" data-act="gameGo" data-v="g_wheel"><span class="gi">${IC('gift', 'lg')}</span><span><b>Колесо удачи</b><small>Бесплатный прокрут раз в день: монеты, свободное открытие, талисман.</small></span></button>
 `;
@@ -2103,7 +2149,7 @@ const WHEEL = [
   { t: '50', c: 50, w: 22 }, { t: '150', c: 150, w: 18 }, { t: 'Открытие', f: 1, w: 12 }, { t: '250', c: 250, w: 14 },
   { t: '100', c: 100, w: 20 }, { t: 'Талисман', ch: 5, w: 8 }, { t: '500', c: 500, w: 5 }, { t: '1000', c: 1000, w: 1 },
 ];
-const wheelLimit = () => (isVip() ? 2 : 1);
+const wheelLimit = () => (vipTier() ? VIP[vipTier()].wheel : 1);
 const wheelDone = () => S.wheelDay === dayKey() && (S.wheelN || 0) >= wheelLimit();
 function wheelHTML() {
   const R = 140, cx = 145, cy = 145, n = WHEEL.length, seg = 360 / n, pt = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
@@ -2113,10 +2159,10 @@ function wheelHTML() {
     return `<path d="M${cx} ${cy} L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${fill}" stroke="rgba(255,255,255,.08)"/>
       <g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${mid})"><text text-anchor="middle" dy="5" fill="#fff" font-size="${w.t.length > 5 ? 12 : 19}" font-weight="800" font-family="inherit">${w.t}</text>${w.c ? `<use href="#i-coin" x="-8" y="10" width="16" height="16"/>` : ''}</g>`;
   }).join('');
-  return backBtn('games') + `<h1 class="h1">Колесо удачи</h1><p class="sub">Один бесплатный прокрут в день (два с Золотым статусом). Призы: монеты, бесплатное открытие, Талисман удачи.</p>
+  return backBtn('games') + `<h1 class="h1">Колесо удачи</h1><p class="sub">Один бесплатный прокрут в день (больше с подпиской). Призы: монеты, бесплатное открытие, Талисман удачи.</p>
     <div class="wheelbox"><svg viewBox="0 0 290 290" id="wheelSvg" style="transform:rotate(${G.wheel.rot}deg)">${paths}<circle cx="145" cy="145" r="143" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/></svg>
       <svg class="ptr" viewBox="0 0 26 34"><path d="M13 34 1 6A13 13 0 0 1 25 6z" fill="#ff5a3c" stroke="#fff" stroke-width="2"/></svg><div class="hub">${IC('star', 'lg')}</div></div>
-    <button class="btn red wide" style="height:56px;font-size:17px" data-act="wheelSpin" ${wheelDone() || G.wheel.busy ? 'disabled' : ''}>${wheelDone() ? 'Приходи завтра' : S.wheelDay === dayKey() && S.wheelN ? 'Крутить ещё раз (VIP)' : 'Крутить'}</button>
+    <button class="btn red wide" style="height:56px;font-size:17px" data-act="wheelSpin" ${wheelDone() || G.wheel.busy ? 'disabled' : ''}>${wheelDone() ? 'Приходи завтра' : S.wheelDay === dayKey() && S.wheelN ? 'Крутить ещё раз' : 'Крутить'}</button>
     <div class="note">Шанс 1% выбить 1000 монет, 5% на 500. Колесо обновляется каждый день.</div>`;
 }
 async function wheelSpin() {
@@ -2143,6 +2189,7 @@ document.addEventListener('click', e => {
   else if (a === 'upSel') { G.up.sel = d.n; G.up.d = 1; sheet(false); renderMore(); }
   else if (a === 'upTier') { G.up.d = +d.d; renderMore(); }
   else if (a === 'upRun') upRun();
+  else if (a === 'shopTier') { shopTier = +d.t; renderShop(); SND.click(); }
   else if (a === 'rigOpen') openRig();
   else if (a === 'rigSet') { S.rig = +d.t; save(); renderAll(); sheet(false); toast('Подкрутка: ' + TIERS[S.rig].ru); SND.click(); }
   else if (a === 'rigOff') { S.rig = null; save(); renderAll(); sheet(false); toast('Подкрутка выключена'); }
