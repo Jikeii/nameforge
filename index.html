@@ -11,7 +11,6 @@ if (/github\.io$/.test(location.hostname)) location.replace('https://usernamedro
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 :root{
   --bg:#040406; --s1:#0e0f15; --s2:#15161e; --s3:#1f212c; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.13);
   --text:#f4f6ff; --muted:#8d94b9; --dim:#5d6489;
@@ -121,23 +120,31 @@ button:disabled{cursor:default}
   background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 12px)}
 .card[data-r="none"]{--c-rgb:139,151,179;border-color:var(--line);box-shadow:none}
 .card .sheen{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0}
-.card .holo{position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;z-index:2;
-  background:conic-gradient(from var(--ang),#ff5c8a,#ffd166,#6ee7b7,#60a5fa,#c084fc,#ff5c8a);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* голографическая рамка: вращается слой (GPU), а не анимируемое свойство */
+.card .holo{position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;z-index:2;overflow:hidden;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.card .holo::before{content:"";position:absolute;left:50%;top:50%;width:220%;aspect-ratio:1;background:conic-gradient(#ff5c8a,#ffd166,#6ee7b7,#60a5fa,#c084fc,#ff5c8a);transform:translate(-50%,-50%);animation:rotz 5s linear infinite;will-change:transform}
+@keyframes rotz{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.card[data-r="mythic"] .holo,.card[data-r="divine"] .holo{opacity:1}
+.card .sheen::before{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;opacity:0;transform:translateX(-130%);will-change:transform}
+.card[data-r="legendary"] .sheen,.card[data-r="mythic"] .sheen,.card[data-r="cosmic"] .sheen,.card[data-r="divine"] .sheen{opacity:1}
+.card[data-r="legendary"] .sheen::before{opacity:1;background:linear-gradient(115deg,transparent,rgba(255,235,170,.26),transparent);animation:sheenmove 3.6s linear infinite}
+.card[data-r="mythic"] .sheen::before{opacity:1;background:linear-gradient(115deg,transparent,rgba(255,255,255,.22),rgba(255,120,200,.18),transparent);animation:sheenmove 3s linear infinite}
+.card[data-r="cosmic"] .sheen{background:radial-gradient(60% 50% at 50% 0%,rgba(0,229,255,.3),transparent 70%)}
+.card[data-r="cosmic"] .sheen::before{opacity:1;background:linear-gradient(115deg,transparent,rgba(120,250,255,.28),transparent);animation:sheenmove 2.8s linear infinite}
+.card[data-r="divine"] .sheen::before{opacity:1;background:linear-gradient(115deg,transparent,rgba(255,244,214,.36),transparent);animation:sheenmove 2.4s linear infinite}
+@keyframes sheenmove{to{transform:translateX(280%)}}
+.card.hint{animation:hintbeat .6s ease-in-out infinite}
+@keyframes hintbeat{50%{transform:scale(1.014)}}
+.openbtn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-130%);animation:shine 4s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(330%)}}
 .card[data-r="epic"] .sheen{opacity:1;background:radial-gradient(60% 50% at 50% 0%,rgba(var(--c-rgb),.3),transparent 70%);animation:breathe 3.2s ease-in-out infinite}
-.card[data-r="legendary"] .sheen{opacity:1;background:linear-gradient(115deg,transparent 30%,rgba(255,235,170,.24) 50%,transparent 70%);background-size:250% 100%;animation:sweep 3.4s linear infinite}
-.card[data-r="mythic"] .sheen{opacity:1;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.2) 45%,rgba(255,120,200,.18) 55%,transparent 75%);background-size:250% 100%;animation:sweep 2.6s linear infinite}
-.card[data-r="mythic"] .holo{opacity:1;animation:spin 5s linear infinite}
 .card[data-r="mythic"]{border-color:transparent;box-shadow:0 24px 70px -22px rgba(255,61,139,.75),0 0 40px -10px rgba(120,140,255,.5)}
 /* Космический: неон */
 .card[data-r="cosmic"]{border-color:rgba(0,229,255,.7);box-shadow:0 0 0 1px rgba(0,229,255,.2) inset,0 24px 70px -20px rgba(0,229,255,.7),0 0 36px -8px rgba(0,229,255,.5)}
-.card[data-r="cosmic"] .sheen{opacity:1;background:linear-gradient(115deg,transparent 28%,rgba(120,250,255,.26) 48%,transparent 68%),radial-gradient(60% 50% at 50% 0%,rgba(0,229,255,.3),transparent 70%);background-size:250% 100%,100% 100%;animation:sweep 2.8s linear infinite}
 .card[data-r="cosmic"] .uname .nm{text-shadow:0 0 30px rgba(0,229,255,.9),0 0 8px rgba(0,229,255,.6)}
 /* Божественный: золото, лучи и радужная рамка */
 .card[data-r="divine"]{border-color:transparent;background:radial-gradient(90% 70% at 50% 0%,rgba(255,240,200,.28),rgba(255,200,90,.08) 55%,transparent),var(--s1);box-shadow:0 26px 80px -18px rgba(255,214,120,.85),0 0 60px -6px rgba(255,255,255,.35)}
-.card[data-r="divine"] .holo{opacity:1;animation:spin 3.2s linear infinite}
-.card[data-r="divine"] .sheen{opacity:1;background:conic-gradient(from var(--ang),transparent 0 20deg,rgba(255,244,214,.34) 30deg,transparent 50deg 110deg,rgba(255,244,214,.28) 125deg,transparent 145deg 200deg,rgba(255,244,214,.3) 215deg,transparent 240deg 300deg,rgba(255,244,214,.26) 315deg,transparent 340deg);animation:spin 7s linear infinite}
 .card[data-r="divine"] .badge{color:#fff4d6;background:rgba(255,240,200,.14)}
 .card[data-r="divine"] .uname .nm{text-shadow:0 0 34px rgba(255,235,170,1),0 0 10px rgba(255,255,255,.8)}
 @keyframes sweep{from{background-position:130% 0}to{background-position:-130% 0}}
@@ -150,8 +157,6 @@ button:disabled{cursor:default}
 .card.rolling{border-color:rgba(var(--c-rgb),.55)}
 .card.rolling .actions,.card.rolling .sellrow,.card.rolling .traits{opacity:.25;pointer-events:none}
 .card.rolling .holo{opacity:0}
-.card.hint{animation:hintbeat .6s ease-in-out infinite}
-@keyframes hintbeat{50%{box-shadow:0 0 0 1px rgba(var(--c-rgb),.35) inset,0 0 56px -6px rgba(var(--c-rgb),.8)}}
 .c-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 11px;border-radius:12px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--c-rgb));background:rgba(var(--c-rgb),.14);border:1px solid rgba(var(--c-rgb),.35)}
 .badge i{width:8px;height:8px;border-radius:50%;background:rgb(var(--c-rgb));box-shadow:0 0 12px rgb(var(--c-rgb))}
@@ -175,7 +180,7 @@ button:disabled{cursor:default}
 @keyframes lock{0%{transform:translateY(-.18em) scale(1.3);opacity:.35}100%{transform:none;opacity:1}}
 .prog{height:3px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin:7px 0 0;opacity:0;transition:opacity .25s}
 .card.rolling .prog{opacity:1}
-.prog i{display:block;height:100%;width:0;background:rgb(var(--c-rgb));box-shadow:0 0 12px rgb(var(--c-rgb))}
+.prog i{display:block;height:100%;width:100%;background:rgb(var(--c-rgb));transform-origin:left;transform:scaleX(0);will-change:transform}
 .shock{position:absolute;left:50%;top:44%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid rgb(var(--c-rgb));opacity:0;pointer-events:none;z-index:1}
 .shock.go{animation:shock .9s var(--ease)}
 @keyframes shock{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(11)}}
@@ -214,8 +219,6 @@ button:disabled{cursor:default}
 .openbtn{position:relative;width:100%;height:64px;margin-top:14px;border-radius:20px;overflow:hidden;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;
   background:linear-gradient(180deg,var(--acc2),var(--acc));border-bottom:5px solid var(--acc-edge);box-shadow:0 14px 26px -14px rgba(255,90,60,.9),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .1s,border-width .1s,filter .2s}
 .openbtn:active{transform:translateY(3px);border-bottom-width:2px}
-.openbtn:not(:disabled){animation:glowpulse 2.8s ease-in-out infinite}
-.openbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);background-size:250% 100%;animation:sweep 3.6s linear infinite;pointer-events:none}
 .openbtn:disabled{filter:saturate(.3) brightness(.7)}
 .openbtn .cost{display:inline-flex;align-items:center;gap:6px;font-size:15px;padding:5px 11px;border-radius:12px;background:rgba(0,0,0,.22)}
 .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
@@ -304,8 +307,6 @@ button:disabled{cursor:default}
 .pack{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px 12px;border-radius:20px;background:var(--s1);border:1px solid var(--line);text-align:center;transition:transform .12s,border-color .2s}
 .pack:active{transform:scale(.96)}
 .pack{animation:stag .5s var(--ease) both}
-.pack.best{animation:stag .5s var(--ease) both,glowpulse2 3s ease-in-out infinite}
-@keyframes glowpulse2{0%,100%{box-shadow:0 0 0 0 rgba(255,191,58,0)}50%{box-shadow:0 0 28px -4px rgba(255,191,58,.45)}}
 .pack:disabled{opacity:.5}
 .pack.best{border-color:rgba(255,191,58,.6);background:linear-gradient(180deg,rgba(255,191,58,.12),var(--s1))}
 .pack .stk{display:flex;height:34px;align-items:center;justify-content:center;margin-bottom:2px}
@@ -320,6 +321,9 @@ button:disabled{cursor:default}
 .item .ico.g{background:rgba(255,191,58,.16);color:var(--gold)}
 .item .tx{flex:1;min-width:0}
 .item .tx b{display:block;font-size:15px;letter-spacing:-.01em}
+/* длинные списки не анимируем целиком */
+.list .row:nth-child(n+10),.list .lrow:nth-child(n+12){animation:none}
+.row,.item,.lrow,.pack,.mrow{contain:layout paint}
 .item .tx small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
 .price{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 13px;border-radius:12px;font-weight:800;font-size:14.5px;background:var(--s3);border-bottom:3px solid rgba(0,0,0,.35);transition:transform .1s,border-width .1s,opacity .2s;flex:none;white-space:nowrap}
 .price:active{transform:translateY(2px);border-bottom-width:1px}
@@ -399,7 +403,7 @@ button:disabled{cursor:default}
 
 /* ---------- tabbar / sheet / toast ---------- */
 .tabbar{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sab));width:min(456px,calc(100% - 20px));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:24px;
-  background:rgba(9,10,15,.88);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--line2);box-shadow:0 18px 40px -16px #000}
+  background:rgba(9,10,15,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line2);box-shadow:0 18px 40px -16px #000}
 .tb{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 7px;border-radius:18px;font-size:11px;font-weight:700;color:var(--muted);transition:.3s var(--ease)}
 .tb .ic{width:23px;height:23px;transition:transform .3s var(--ease)}
 .tb.on{color:#fff;background:var(--s3)}
@@ -407,7 +411,7 @@ button:disabled{cursor:default}
 .tb:active{transform:scale(.94)}
 .tb .n{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;text-align:center;font-size:10px;line-height:17px;font-weight:800;border-radius:9px;background:var(--acc);color:#fff;padding:0 4px}
 .tb .n.z{display:none}
-.shade{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.3s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.shade{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.68);opacity:0;pointer-events:none;transition:opacity .3s}
 .shade.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;z-index:41;left:50%;bottom:0;width:min(480px,100%);max-height:88dvh;overflow:auto;transform:translate(-50%,105%);transition:transform .55s cubic-bezier(.32,1.2,.4,1);padding:10px 18px calc(24px + var(--sab));border-radius:28px 28px 0 0;background:var(--s1);border:1px solid var(--line2);border-bottom:0}
 .sheet.on{transform:translate(-50%,0)}
@@ -461,6 +465,46 @@ button:disabled{cursor:default}
 .gate .steps i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--s3);font-weight:800;font-size:13px;flex:none}
 .offline{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:rgba(255,90,110,.12);border:1px solid rgba(255,90,110,.4);font-size:13px;color:#ffc2ca;display:none}
 .offline.on{display:block}
+/* ---------- shop (new) ---------- */
+.sh-hero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#3b3f9e,#6b4bd9 60%,#9a5cf0);overflow:hidden;position:relative}
+.sh-hero small{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.7)}
+.sh-hero .sh-num{display:flex;align-items:center;gap:10px;margin:4px 0}
+.sh-hero .sh-num b{font-size:40px;font-weight:900;letter-spacing:-.03em;color:#fff}
+.sh-hero .sh-num .cur{width:36px;height:36px}
+.sh-hero p{margin:0;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.78);max-width:170px}
+.sh-hero .pile{width:120px;height:84px;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.sh-vip{position:relative;overflow:hidden;margin-top:12px;padding:16px;border-radius:24px;background:linear-gradient(140deg,#ffe29a,#ffb36b 60%,#ff9a7a);color:#3a2000}
+.sh-rib{position:absolute;top:12px;right:-26px;transform:rotate(35deg);background:#3a2000;color:#ffd47a;font-size:10px;font-weight:900;letter-spacing:.08em;padding:4px 32px}
+.sh-vtop{display:flex;align-items:center;gap:12px}
+.sh-crown{width:56px;height:50px;flex:none;filter:drop-shadow(0 4px 8px rgba(120,60,0,.35))}
+.sh-vtop b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em}
+.sh-vtop span{font-size:13px;font-weight:700;opacity:.75}
+.sh-perks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.sh-perks span{display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;background:rgba(255,255,255,.4);font-size:12.5px;font-weight:800;line-height:1.2}
+.sh-perks .ic{width:20px;height:20px;flex:none;color:#7a3d00}
+.sh-perks i{font-style:normal}
+.sh-vbtn{width:100%;height:50px;border-radius:16px;background:#2a1600;color:#ffd47a;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.sh-vbtn:active{transform:scale(.97)}.sh-vbtn:disabled{opacity:.5}
+.sh-first{display:flex;align-items:center;gap:12px;margin-top:12px;padding:13px 14px;border-radius:18px;background:rgba(47,211,138,.14);border:1px solid rgba(47,211,138,.4);color:#bff5dc}
+.sh-first b{display:block;font-size:14.5px;color:#fff}.sh-first small{font-size:12.5px;opacity:.85}
+.sh-packs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh-pack{position:relative;display:flex;flex-direction:column;align-items:center;padding:14px 10px 12px;border-radius:22px;color:#fff;overflow:hidden;animation:stag .5s var(--ease) both;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.sh-pack:active{transform:scale(.96)}.sh-pack:disabled{opacity:.55}
+.sh-pack:last-child:nth-child(odd){grid-column:1/-1}
+.sh-pack .pile{width:96px;height:66px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.25))}
+.sh-pack b{font-size:26px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+.sh-pack small{font-size:12px;font-weight:700;opacity:.85}.sh-pack small s{opacity:.7;margin-right:4px}
+.sh-pr{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;width:100%;border-radius:13px;background:rgba(255,255,255,.95);color:#1b1530;font-weight:900;font-size:15px}
+.sh-tag{position:absolute;top:10px;right:10px;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.28);font-size:10.5px;font-weight:900;letter-spacing:.04em}
+.sh-test{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--s1);border:1px dashed var(--line2);font-weight:700;font-size:13.5px;color:var(--muted)}
+.sh-test span{flex:1;text-align:left}.sh-test b{display:flex;align-items:center;gap:5px;color:#fff}
+.sh-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh-tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border-radius:20px;background:var(--s1);border:1px solid var(--line);text-align:left;animation:stag .5s var(--ease) both;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.sh-tile:active{transform:scale(.96)}.sh-tile:disabled{opacity:.55}
+.sh-ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;margin-bottom:6px;color:#fff;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.sh-ic .cpile{width:36px;height:30px}
+.sh-tile b{font-size:15px;letter-spacing:-.01em}.sh-tile small{font-size:12px;color:var(--muted);line-height:1.3;min-height:16px}
+.sh-cost{margin-top:8px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:11px;background:var(--s3);font-weight:900;font-size:14px}
 /* ---------- games ---------- */
 .gcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--s1);border:1px solid var(--line);width:100%;text-align:left;margin-bottom:10px;transition:transform .1s}
 .gcard:active{transform:scale(.985)}
@@ -506,6 +550,8 @@ button:disabled{cursor:default}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="gCoin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#e59a12"/></linearGradient>
+  <linearGradient id="gCrown" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#f08a10"/></linearGradient>
+  <symbol id="i-crowng" viewBox="0 0 64 56"><path d="M6 18 18 30 32 8l14 22 12-12-4 30H10z" fill="url(#gCrown)" stroke="rgba(150,80,0,.5)" stroke-width="1.5" stroke-linejoin="round"/><rect x="10" y="44" width="44" height="6" rx="3" fill="#e08a10"/><circle cx="32" cy="8" r="3.5" fill="#fff6c8"/><circle cx="6" cy="18" r="3" fill="#fff6c8"/><circle cx="58" cy="18" r="3" fill="#fff6c8"/><circle cx="22" cy="40" r="2.6" fill="#ff6b8b"/><circle cx="32" cy="38" r="3" fill="#7ee0ff"/><circle cx="42" cy="40" r="2.6" fill="#7cf0b2"/></symbol>
   <linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a3"/><stop offset=".55" stop-color="#ffc633"/><stop offset="1" stop-color="#f08a10"/></linearGradient>
   <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#gCoin)"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="rgba(120,70,0,.5)" stroke-width="1.5"/><path d="M8.6 9.4c.8-1.4 4.6-1.6 5.4.1M15.4 14.6c-.8 1.4-4.6 1.6-5.4-.1" fill="none" stroke="rgba(120,70,0,.55)" stroke-width="1.4" stroke-linecap="round"/><path d="M6 7a8 8 0 0 1 5-3" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 1.8 3.1 6.5 7.1 1-5.2 5 1.3 7.1L12 17.9 5.7 21.4 7 14.3 1.8 9.3l7.1-1z" fill="url(#gStar)" stroke="rgba(150,80,0,.45)" stroke-width=".8" stroke-linejoin="round"/><path d="M12 4.6 14 9M7 9.6l3.4-.5" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.3" stroke-linecap="round"/></symbol>
@@ -543,6 +589,9 @@ button:disabled{cursor:default}
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></symbol>
+  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.5 11V8a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v3z"/><rect x="3.5" y="11" width="17" height="9" rx="2"/><path d="M12 11v9M10 14.5h4"/></symbol>
+  <symbol id="i-pct" viewBox="0 0 24 24"><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M18 5.5 6 18.5"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v6.5M12 14v6.5M3.5 12H10M14 12h6.5M6 6l4.6 4.6M13.4 13.4 18 18M18 6l-4.6 4.6M10.6 13.4 6 18"/></symbol>
   <symbol id="i-vip" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor" stroke="none"/></symbol>
 </defs></svg>
 
@@ -629,13 +678,13 @@ const TIERS = [
   { id:'cosmic',    ru:'Космический', en:'Cosmic',    min:101, rgb:'0,229,255', special:1 },
   { id:'divine',    ru:'Божественный', en:'Divine',   min:102, rgb:'255,240,200', special:1 },
 ];
-const ODDS = [46.2, 26, 16, 8, 3, 0.55, 0.2, 0.05];
+const ODDS = [58.14, 24, 12, 4.5, 0.95, 0.22, 0.15, 0.04];
 const PITY_AT = 25;
 
 /* ---- economy ---- */
 const ROLL_COST = 120, X5 = 5, FREE_CD = 3 * 3600 * 1000, FREE_CD_VIP = 2 * 3600 * 1000;
 const INV_BASE = 150, SLOT_PACK = 50, CHARM_ROLLS = 10, VIP_BONUS = 0.15;
-const BASE_PRICE = [14, 30, 80, 230, 800, 2600, 7000, 25000];
+const BASE_PRICE = [14, 45, 110, 300, 950, 3200, 7000, 28000];   // типичная цена редкости (для расчёта шансов апгрейда)
 /* Цены в Звёздах. Должны совпадать с SHOP в bot.py: сервер списывает по своему списку, клиент только показывает. */
 const STAR_COST = { premium: 5, charm: 8, epic: 12, slots: 15, coins_s: 5, coins_m: 20, coins_l: 50, vip: 99 };
 const COIN_PACKS = { coins_s: 600, coins_m: 2600, coins_l: 7000 };
@@ -653,12 +702,18 @@ const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() +
 function hash32(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
 const rand01 = s => hash32(s) / 4294967295;
 const marketMult = (t, day) => Math.round((0.85 + rand01(day + ':' + t) * 0.45) * 20) / 20;
+/* Диапазон цены по редкости: внутри него цена зависит от качества имени (очки) и дневного курса рынка. */
+const PRICE_RANGE = [[8, 30], [25, 90], [60, 250], [200, 700], [600, 2200], [2000, 7000], [4000, 14000], [15000, 60000]];
+function baseOf(res) {
+  const t = res.tier, [lo, hi] = PRICE_RANGE[t];
+  let q;
+  if (TIERS[t].special) q = (hash32(res.name) % 1000) / 999;   // у особых имён нет очков: цену задаёт «характер» имени
+  else { const a = TIERS[t].min, b = t < 5 ? TIERS[t + 1].min - 1 : 100; q = Math.max(0, Math.min(1, (res.score - a) / Math.max(1, b - a))); }
+  return lo + (hi - lo) * Math.pow(q, 1.35);
+}
 function priceOf(res, day = dayKey(), vip = false) {
-  if (TIERS[res.tier].special) return Math.round(BASE_PRICE[res.tier] * marketMult(res.tier, day) * (vip ? 1 + VIP_BONUS : 1) / 50) * 50;
-  const lo = TIERS[res.tier].min, hi = res.tier < 5 ? TIERS[res.tier + 1].min - 1 : 100;
-  const frac = Math.max(0, Math.min(1, (res.score - lo) / Math.max(1, hi - lo)));
-  const base = BASE_PRICE[res.tier] * (0.9 + 0.2 * frac) * marketMult(res.tier, day) * (vip ? 1 + VIP_BONUS : 1);
-  return Math.max(5, Math.round(base / 5) * 5);
+  const v = baseOf(res) * marketMult(res.tier, day) * (vip ? 1 + VIP_BONUS : 1), step = v < 100 ? 5 : v < 1000 ? 10 : v < 10000 ? 50 : 100;
+  return Math.max(step, Math.round(v / step) * step);
 }
 const xpNeed = l => 80 + 45 * (l - 1);
 const prestige = top => top.reduce((a, b) => a + b.score, 0);
@@ -1248,7 +1303,7 @@ function reveal(res, fast) {
     (function tick(now) {
       el += (now - prev) * skip; prev = now;
       const p = Math.min(1, el / dur), lp = Math.max(0, Math.min(1, (p - .4) / .6)), nl = Math.floor(Math.pow(lp, 1.15) * len + (lp >= 1 ? 1 : 0));
-      bar.style.width = (p * 100) + '%';
+      bar.style.transform = `scaleX(${p.toFixed(3)})`;
       if (nl > locked) {
         for (let k = locked; k < Math.min(len, nl); k++) { const e = spans[k]; e.className = 'ch lk' + (/[\d_]/.test(res.name[k]) ? ' n' : ''); e.textContent = res.name[k]; SND.lock(k); }
         locked = Math.min(len, nl); hap('i', 'light');
@@ -1528,38 +1583,47 @@ function renderTop() {
 }
 
 /* ---------- shop ---------- */
-const stackStars = n => Array.from({ length: n }, (_, i) => `<svg style="width:${26 + i * 2}px;height:${26 + i * 2}px"><use href="#i-star"/></svg>`).join('');
+/* стопка Звёзд: каждая картинка нарисована отдельно, чем больше набор, тем богаче куча */
+const PILE = {
+  1: [[50, 34, 34]],
+  2: [[34, 38, 28], [64, 34, 32]],
+  3: [[26, 42, 24], [74, 42, 24], [50, 30, 36]],
+  4: [[22, 44, 22], [78, 44, 22], [38, 32, 30], [62, 28, 32]],
+  5: [[20, 46, 20], [80, 46, 20], [36, 34, 28], [64, 34, 28], [50, 20, 36]],
+};
+const starPile = n => `<svg viewBox="0 0 100 70" class="pile">${PILE[n].map(([x, y, sz]) => `<use href="#i-star" x="${x - sz / 2}" y="${y - sz / 2}" width="${sz}" height="${sz}"/>`).join('')}
+  <g fill="#fff" opacity=".85"><path d="M12 14v8M8 18h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M90 10v6M87 13h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g></svg>`;
+const coinPile = n => `<svg viewBox="0 0 48 40" class="cpile">${[[24, 26], [12, 30], [36, 30]].slice(0, n).map(([x, y]) => `<use href="#i-coin" x="${x - 11}" y="${y - 11}" width="22" height="22"/>`).join('')}</svg>`;
+const PACK_BG = ['linear-gradient(150deg,#2f80ed,#56ccf2)', 'linear-gradient(150deg,#6a5cff,#b388ff)', 'linear-gradient(150deg,#f857a6,#ff8a65)', 'linear-gradient(150deg,#f7971e,#ffd200)', 'linear-gradient(150deg,#11998e,#38ef7d)'];
 function renderShop() {
   const can = srv.ok && tg && tg.initData && tg.openInvoice, dis = can && !buying ? '' : 'disabled', spend = srv.ok && !buying ? '' : 'disabled', first = srv.ok && srv.first;
   const pk = ([id, pay, get], i) => { const real = first ? get * 2 : get, bonus = Math.round((real / pay - 1) * 100);
-    return `<button class="pack ${id === 'p250' ? 'best' : ''}" data-act="buy" data-pack="${id}" ${dis} style="animation-delay:${i * 50}ms">${bonus > 0 ? `<span class="tagb">${first ? 'ПЕРВЫЙ ×2' : id === 'p250' ? 'ВЫГОДНО' : '+' + bonus + '%'}</span>` : ''}
-      <span class="stk">${stackStars(Math.min(5, i + 1))}</span><b>${real}</b><small>${first ? '<s style="opacity:.6">' + get + '</s> Звёзд' : 'Звёзд'}</small><span class="pr">${STAR}${pay}</span></button>`; };
-  const it = (item, ico, title, sub, gold, i = 0) => `<div class="item" style="animation-delay:${i * 40}ms"><div class="ico ${gold ? 'g' : ''}">${ico}</div><div class="tx"><b>${title}</b><small>${sub}</small></div><button class="price" data-act="item" data-item="${item}" ${spend}>${STAR}${STAR_COST[item]}</button></div>`;
+    return `<button class="sh-pack" data-act="buy" data-pack="${id}" ${dis} style="background:${PACK_BG[i]};animation-delay:${i * 50}ms">${bonus > 0 ? `<span class="sh-tag">${first ? 'ПЕРВЫЙ ×2' : '+' + bonus + '%'}</span>` : ''}
+      ${starPile(i + 1)}<b>${real}</b><small>${first ? '<s>' + get + '</s> Звёзд' : 'Звёзд'}</small><span class="sh-pr">${STAR}${pay}</span></button>`; };
+  const tile = (item, art, bg, title, sub, i) => `<button class="sh-tile" data-act="item" data-item="${item}" ${spend} style="animation-delay:${i * 40}ms"><span class="sh-ic" style="background:${bg}">${art}</span><b>${title}</b><small>${sub}</small><span class="sh-cost">${STAR}${STAR_COST[item]}</span></button>`;
   const vipOn = isVip(), perDay = (STAR_COST.vip / 30).toFixed(1);
   setHTML($('#shopBody'), `
     <h1 class="h1">Магазин</h1>
-    <div class="hero"><svg class="glow"><use href="#i-star"/></svg><small class="mut" style="font-weight:700;letter-spacing:.06em">ТВОИ ЗВЁЗДЫ</small>
-      <div class="big"><svg class="cur"><use href="#i-star"/></svg><b>${srv.ok ? fmt(srv.stars) : '—'}</b></div>
-      <p>Звёзды можно только купить за Telegram Stars. В игре их получить нельзя.</p></div>
-    <div class="sec">Подписка</div>
-    <div class="vip"><span class="ribbon">${vipOn ? 'АКТИВЕН' : 'ХИТ'}</span><h3>${IC('crown')}Золотой статус</h3>
-      <div class="vp"><b>${vipOn ? 'Ещё ' + vipLeft() + ' дн.' : STAR_COST.vip + ' Звёзд'}</b><span>${vipOn ? 'можно продлить заранее, дни сложатся' : `на 30 дней, всего ${perDay} в день`}</span></div>
-      <ul><li><b>Золотой сундук каждый день:</b> 500 монет, а через день ещё и Премиум-открытие</li><li>+15% к цене при каждой продаже имён</li><li>Бесплатное открытие каждые 2 часа вместо 3</li><li>Два прокрута Колеса удачи в день вместо одного</li><li>Золотая метка в мировом рейтинге</li></ul>
-      <div class="vsave">Один только сундук приносит 15 000 монет за месяц и Премиум-открытия на 75 Звёзд</div>
-      <button class="btn gold wide" data-act="item" data-item="vip" ${spend}>${vipOn ? 'Продлить на 30 дней' : 'Получить Золотой статус'} · ${STAR}${STAR_COST.vip}</button></div>
-    ${first ? `<div class="firstb"><span class="fi">${IC('gift', 'lg')}</span><span><b>Первое пополнение в два раза больше</b><small>Любой набор ниже даст двойное количество Звёзд, один раз.</small></span></div>` : ''}
+    <div class="sh-hero"><div><small>ТВОИ ЗВЁЗДЫ</small><div class="sh-num"><svg class="cur"><use href="#i-star"/></svg><b>${srv.ok ? fmt(srv.stars) : '—'}</b></div><p>Покупаются за Telegram Stars, в игре их не заработать</p></div>${starPile(5)}</div>
+    <div class="sh-vip"><span class="sh-rib">${vipOn ? 'АКТИВЕН' : 'ХИТ'}</span>
+      <div class="sh-vtop"><svg class="sh-crown"><use href="#i-crowng"/></svg><div><b>Золотой статус</b><span>${vipOn ? 'Ещё ' + vipLeft() + ' дн.' : '30 дней · ' + perDay + ' в день'}</span></div></div>
+      <div class="sh-perks"><span>${IC('chest')}<i>Сундук каждый день</i></span><span>${IC('pct')}<i>+15% к продаже</i></span><span>${IC('clock')}<i>Открытие раз в 2 часа</i></span><span>${IC('wheel')}<i>2 прокрута колеса</i></span></div>
+      <button class="sh-vbtn" data-act="item" data-item="vip" ${spend}>${vipOn ? 'Продлить' : 'Получить'} · ${STAR}${STAR_COST.vip}</button></div>
+    ${first ? `<div class="sh-first">${IC('gift', 'lg')}<span><b>Первое пополнение ×2</b><small>Любой набор даст вдвое больше, один раз</small></span></div>` : ''}
     <div class="sec">Пополнить Звёзды</div>
-    <div class="packs">${STAR_PACKS.map(pk).join('')}</div>
-    ${srv.admin ? `<div class="item" style="margin-top:10px"><div class="ico g">${IC('shield')}</div><div class="tx"><b>Тестовый платёж</b><small>Только для админа: 1 Telegram Star = 1 Звезда</small></div><button class="price" data-act="buy" data-pack="test" ${dis}>${STAR}1</button></div>` : ''}
+    <div class="sh-packs">${STAR_PACKS.map(pk).join('')}</div>
+    ${srv.admin ? `<button class="sh-test" data-act="buy" data-pack="test" ${dis}>${IC('shield')}<span>Тестовый платёж админа</span><b>${STAR}1</b></button>` : ''}
     <div class="sec">Потратить Звёзды</div>
-    ${it('premium', IC('spark'), 'Премиум-открытие', 'Гарантированно Редкое или выше', false, 0)}
-    ${it('epic', IC('crown'), 'Эпик-пропуск', 'Следующее открытие будет Эпическим или выше', false, 1)}
-    ${it('charm', IC('bolt'), 'Талисман удачи', `Шансы на Редкое и выше ×1.6 на ${CHARM_ROLLS} открытий`, false, 2)}
-    ${it('slots', IC('layers'), `+${SLOT_PACK} мест на складе`, `Сейчас ${invCap()}, станет ${invCap() + SLOT_PACK}`, false, 3)}
-    ${it('coins_s', `<svg class="cur"><use href="#i-coin"/></svg>`, `${fmt(COIN_PACKS.coins_s)} монет`, 'Небольшая горсть', true, 4)}
-    ${it('coins_m', `<svg class="cur"><use href="#i-coin"/></svg>`, `${fmt(COIN_PACKS.coins_m)} монет`, 'Выгоднее на 8%', true, 5)}
-    ${it('coins_l', `<svg class="cur"><use href="#i-coin"/></svg>`, `${fmt(COIN_PACKS.coins_l)} монет`, 'Выгоднее на 17%', true, 6)}
-    <div class="note">${!tg || !tg.initData ? 'Покупки работают только внутри Telegram.' : srv.ok ? 'Платёж проверяет сервер, Звёзды приходят на баланс автоматически. Вернуть Telegram Stars можно командой /refund в чате с ботом.' : 'Сервер не отвечает. Покупки появятся, как только он включится.'}</div>`);
+    <div class="sh-tiles">
+      ${tile('premium', IC('spark', 'lg'), 'linear-gradient(135deg,#ff7eb3,#ff758c)', 'Премиум', 'Редкое или выше', 0)}
+      ${tile('epic', IC('crown', 'lg'), 'linear-gradient(135deg,#a18cd1,#fbc2eb)', 'Эпик-пропуск', 'Эпик или выше', 1)}
+      ${tile('charm', IC('bolt', 'lg'), 'linear-gradient(135deg,#43e97b,#38f9d7)', 'Талисман', `Удача ×1.6, ${CHARM_ROLLS} раз`, 2)}
+      ${tile('slots', IC('layers', 'lg'), 'linear-gradient(135deg,#4facfe,#00f2fe)', `+${SLOT_PACK} мест`, `Склад ${invCap()} → ${invCap() + SLOT_PACK}`, 3)}
+      ${tile('coins_s', coinPile(1), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_s)} монет`, 'Горсть', 4)}
+      ${tile('coins_m', coinPile(2), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_m)} монет`, 'Выгоднее на 8%', 5)}
+      ${tile('coins_l', coinPile(3), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_l)} монет`, 'Выгоднее на 17%', 6)}
+    </div>
+    <div class="note">${!tg || !tg.initData ? 'Покупки работают только внутри Telegram.' : srv.ok ? 'Платёж проверяет сервер, Звёзды приходят автоматически. Вернуть Telegram Stars можно командой /refund в чате с ботом.' : 'Сервер не отвечает. Покупки появятся, как только он включится.'}</div>`);
 }
 async function buyPack(id) {
   if (buying) return;
@@ -1743,7 +1807,7 @@ function claimQ(i) {
 }
 function openRules() {
   $('#sheetBody').innerHTML = `<h1 class="h1">Шансы и правила</h1>
-    ${TIERS.map((t, i) => `<div class="orow" style="--c-rgb:${t.rgb}"><i></i><b>${t.ru}</b><span>${t.special ? 'особые имена' : t.min + '–' + (i < 5 ? TIERS[i + 1].min - 1 : 100) + ' оч.'} · от ${fmt(BASE_PRICE[i])}</span><em>${ODDS[i]}%</em></div>`).join('')}
+    ${TIERS.map((t, i) => `<div class="orow" style="--c-rgb:${t.rgb}"><i></i><b>${t.ru}</b><span>${t.special ? 'особые имена' : t.min + '–' + (i < 5 ? TIERS[i + 1].min - 1 : 100) + ' оч.'} · ${fmt(PRICE_RANGE[i][0])}–${fmt(PRICE_RANGE[i][1])}</span><em>${ODDS[i]}%</em></div>`).join('')}
     <ul class="how"><li>Открытие стоит ${ROLL_COST} монет. Раз в 3 часа есть бесплатное (раз в 2 часа с Золотым статусом).</li><li>Редкость считается по самому имени: длина, настоящее слово, чередование гласных, цифры, палиндромы.</li><li>Любое имя можно продать. Цена зависит от редкости, очков и дневного курса рынка.</li><li>Гарантия: 25-е открытие без Эпика будет Эпиком или выше.</li><li>Космические и Божественные имена выпадают очень редко и не считаются по очкам: это особые коллекционные названия. Имена знаменитостей и героев тут просто игровые слова, они не связаны с настоящими людьми и аккаунтами.</li><li>Звёзды нельзя получить в игре. Их можно только купить за Telegram Stars.</li><li>Свободно имя или занято, решает Telegram. Кнопка «Проверить» откроет t.me/имя.</li></ul>`;
   sheet(true);
 }
@@ -1930,14 +1994,14 @@ document.addEventListener('input', e => {
   const cv = $('#sky'), c = cv.getContext('2d'); let W = 0, Hh = 0, stars = [], last = 0, still = false;
   function size() {
     const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; Hh = innerHeight; cv.width = W * d; cv.height = Hh * d; c.setTransform(d, 0, 0, d, 0, 0);
-    const n = Math.min(120, Math.round(W * Hh / 8000));
+    const n = Math.min(55, Math.round(W * Hh / 16000));
     stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * Hh, r: Math.random() * 1.2 + .3, s: Math.random() * .16 + .03, a: Math.random() * 6.28, t: Math.random() * .025 + .005, c: Math.random() < .2 ? '255,214,170' : '190,205,255' }));
     still = false;
   }
   size(); addEventListener('resize', size);
   (function frame(ts) {
     requestAnimationFrame(frame);
-    if (document.hidden || ts - last < 33 || (quick() && still)) return; last = ts; still = quick();
+    if (document.hidden || ts - last < 50 || (quick() && still) || $('#sheet').classList.contains('on')) return; last = ts; still = quick();
     c.clearRect(0, 0, W, Hh);
     for (const s of stars) {
       if (!quick()) { s.y -= s.s; if (s.y < -2) { s.y = Hh + 2; s.x = Math.random() * W; } s.a += s.t; }
@@ -1949,7 +2013,7 @@ document.addEventListener('input', e => {
 /* ---------- мини-игры ---------- */
 const G = { up: { sel: null, d: 1, busy: false, ang: 0 }, wheel: { busy: false, rot: 0 } };
 const rnd2 = (a, b) => a + Math.random() * (b - a);
-const baseVal = a => { if (TIERS[a.tier].special) return BASE_PRICE[a.tier]; const lo = TIERS[a.tier].min, hi = a.tier < 5 ? TIERS[a.tier + 1].min - 1 : 100; return BASE_PRICE[a.tier] * (0.9 + 0.2 * Math.max(0, Math.min(1, (a.score - lo) / Math.max(1, hi - lo)))); };
+const baseVal = a => baseOf(a);
 const upChance = (name, t) => Math.max(.05, Math.min(.85, baseVal(an(name)) / BASE_PRICE[t] * .7));
 const upRefund = name => Math.max(5, Math.round(baseVal(an(name)) * .35 / 5) * 5);
 const upOptions = name => [1, 2].filter(d => an(name).tier + d <= TIERS.length - 1);
