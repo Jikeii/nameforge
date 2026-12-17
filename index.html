@@ -65,8 +65,17 @@ button:disabled{cursor:default}
 .fly svg{width:100%;height:100%;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 
 /* ---------- common ---------- */
-.tab{display:none}.tab.active{display:block;animation:tabIn .4s var(--ease)}
+.tab{display:none}.tab.active{display:block}
+.tab.active>*{animation:stag .55s var(--ease) both}
+.tab.active>*:nth-child(2){animation-delay:.04s}.tab.active>*:nth-child(3){animation-delay:.08s}.tab.active>*:nth-child(4){animation-delay:.12s}.tab.active>*:nth-child(5){animation-delay:.16s}.tab.active>*:nth-child(6){animation-delay:.2s}.tab.active>*:nth-child(7){animation-delay:.24s}.tab.active>*:nth-child(n+8){animation-delay:.28s}
+@keyframes stag{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.7)}55%{transform:scale(1.22)}100%{transform:scale(1.08)}}
+@keyframes glowpulse{0%,100%{box-shadow:0 14px 26px -14px rgba(255,90,60,.9),inset 0 1px 0 rgba(255,255,255,.35)}50%{box-shadow:0 14px 40px -8px rgba(255,110,60,1),inset 0 1px 0 rgba(255,255,255,.45)}}
+@keyframes wavejump{0%{transform:translateY(0)}35%{transform:translateY(-.14em);text-shadow:0 0 22px rgba(var(--c-rgb),1)}100%{transform:none}}
+@keyframes floatup{0%{opacity:0;transform:translate(-50%,0) scale(.7)}20%{opacity:1;transform:translate(-50%,-10px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-44px) scale(1)}}
+.ftext{position:fixed;z-index:75;pointer-events:none;font-weight:900;font-size:16px;color:var(--gold);text-shadow:0 2px 10px rgba(0,0,0,.7);animation:floatup 1.1s var(--ease) forwards}
+.uname .wv{display:inline-block;animation:wavejump .55s var(--ease) both}
 .h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:4px 0 4px}
 .sub{color:var(--muted);font-size:14px;line-height:1.45;margin:0 0 14px}
 .sec{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:22px 2px 10px;display:flex;align-items:center;justify-content:space-between}
@@ -83,7 +92,9 @@ button:disabled{cursor:default}
 .field input::placeholder{color:var(--dim);font-weight:500}
 .field .mini{font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;background:var(--s3)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:15px;font-weight:800;font-size:15px;background:var(--s2);border-bottom:3px solid rgba(0,0,0,.35);transition:transform .1s,border-width .1s,opacity .2s}
-.btn:active{transform:translateY(2px);border-bottom-width:1px}
+.btn{transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-width .1s,opacity .2s,filter .2s}
+.btn:active{transform:translateY(2px) scale(.98);border-bottom-width:1px}
+@media (hover:hover){.btn:hover,.pack:hover,.gcard:hover,.mrow:hover{filter:brightness(1.12)}}
 .btn:disabled{opacity:.45}
 .btn.gold{background:var(--gold);color:#241700;border-bottom-color:#b07d10}
 .btn.red{background:var(--acc);color:#fff;border-bottom-color:var(--acc-edge)}
@@ -203,6 +214,8 @@ button:disabled{cursor:default}
 .openbtn{position:relative;width:100%;height:64px;margin-top:14px;border-radius:20px;overflow:hidden;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;
   background:linear-gradient(180deg,var(--acc2),var(--acc));border-bottom:5px solid var(--acc-edge);box-shadow:0 14px 26px -14px rgba(255,90,60,.9),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .1s,border-width .1s,filter .2s}
 .openbtn:active{transform:translateY(3px);border-bottom-width:2px}
+.openbtn:not(:disabled){animation:glowpulse 2.8s ease-in-out infinite}
+.openbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);background-size:250% 100%;animation:sweep 3.6s linear infinite;pointer-events:none}
 .openbtn:disabled{filter:saturate(.3) brightness(.7)}
 .openbtn .cost{display:inline-flex;align-items:center;gap:6px;font-size:15px;padding:5px 11px;border-radius:12px;background:rgba(0,0,0,.22)}
 .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
@@ -289,7 +302,10 @@ button:disabled{cursor:default}
 .packs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .packs .pack:last-child:nth-child(odd){grid-column:1/-1}
 .pack{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px 12px;border-radius:20px;background:var(--s1);border:1px solid var(--line);text-align:center;transition:transform .12s,border-color .2s}
-.pack:active{transform:scale(.97)}
+.pack:active{transform:scale(.96)}
+.pack{animation:stag .5s var(--ease) both}
+.pack.best{animation:stag .5s var(--ease) both,glowpulse2 3s ease-in-out infinite}
+@keyframes glowpulse2{0%,100%{box-shadow:0 0 0 0 rgba(255,191,58,0)}50%{box-shadow:0 0 28px -4px rgba(255,191,58,.45)}}
 .pack:disabled{opacity:.5}
 .pack.best{border-color:rgba(255,191,58,.6);background:linear-gradient(180deg,rgba(255,191,58,.12),var(--s1))}
 .pack .stk{display:flex;height:34px;align-items:center;justify-content:center;margin-bottom:2px}
@@ -310,6 +326,13 @@ button:disabled{cursor:default}
 .price:disabled{opacity:.4}
 .vip{position:relative;overflow:hidden;border-radius:22px;padding:16px;background:linear-gradient(140deg,#3a2a08,#1a1430 70%);border:1px solid rgba(255,191,58,.5)}
 .vip h3{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px;color:#ffe29a}
+.vip .ribbon{position:absolute;top:12px;right:-30px;transform:rotate(35deg);background:var(--gold);color:#2a1a00;font-size:10px;font-weight:900;letter-spacing:.08em;padding:4px 34px}
+.vip .vp{margin:6px 0 2px}.vip .vp b{font-size:26px;font-weight:900;letter-spacing:-.02em;color:#fff;margin-right:8px}.vip .vp span{color:#c9bb94;font-size:13px}
+.vip .vsave{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:rgba(255,191,58,.12);color:#ffe29a;font-size:12.5px;font-weight:600}
+.vip li b{color:#fff}
+.firstb{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(47,211,138,.2),rgba(47,211,138,.05));border:1px solid rgba(47,211,138,.5)}
+.firstb .fi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(47,211,138,.2);color:var(--ok);flex:none}
+.firstb b{display:block;font-size:15px}.firstb small{color:#a9e8cc;font-size:12.5px;line-height:1.35}
 .vip ul{margin:8px 0 14px;padding:0;list-style:none;color:#e6dcc0;font-size:13.5px;line-height:1.7}
 .vip li{padding-left:22px;position:relative}
 .vip li::before{content:"";position:absolute;left:3px;top:.55em;width:9px;height:5px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
@@ -380,13 +403,13 @@ button:disabled{cursor:default}
 .tb{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 7px;border-radius:18px;font-size:11px;font-weight:700;color:var(--muted);transition:.3s var(--ease)}
 .tb .ic{width:23px;height:23px;transition:transform .3s var(--ease)}
 .tb.on{color:#fff;background:var(--s3)}
-.tb.on .ic{transform:translateY(-1px) scale(1.08)}
+.tb.on .ic{transform:translateY(-1px) scale(1.08);animation:pop .45s var(--ease)}
 .tb:active{transform:scale(.94)}
 .tb .n{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;text-align:center;font-size:10px;line-height:17px;font-weight:800;border-radius:9px;background:var(--acc);color:#fff;padding:0 4px}
 .tb .n.z{display:none}
 .shade{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.3s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .shade.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;z-index:41;left:50%;bottom:0;width:min(480px,100%);max-height:88dvh;overflow:auto;transform:translate(-50%,105%);transition:transform .45s var(--ease);padding:10px 18px calc(24px + var(--sab));border-radius:28px 28px 0 0;background:var(--s1);border:1px solid var(--line2);border-bottom:0}
+.sheet{position:fixed;z-index:41;left:50%;bottom:0;width:min(480px,100%);max-height:88dvh;overflow:auto;transform:translate(-50%,105%);transition:transform .55s cubic-bezier(.32,1.2,.4,1);padding:10px 18px calc(24px + var(--sab));border-radius:28px 28px 0 0;background:var(--s1);border:1px solid var(--line2);border-bottom:0}
 .sheet.on{transform:translate(-50%,0)}
 .grab{width:42px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);margin:4px auto 14px}
 .orow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -449,7 +472,12 @@ button:disabled{cursor:default}
 .slot.empty small{color:var(--muted);text-transform:none;font-size:13px;letter-spacing:0;font-weight:600}
 .dial{position:relative;width:230px;height:230px;margin:16px auto 6px}
 .dial svg{width:100%;height:100%}
-.dial .hand{transform-origin:115px 115px;transition:transform 3.4s cubic-bezier(.12,.7,.12,1)}
+.dial{transition:transform .6s cubic-bezier(.2,.9,.2,1),filter .5s}
+.dial .hand{transform-origin:115px 115px}
+.dial.spin{filter:drop-shadow(0 0 26px rgba(47,211,138,.4));z-index:3}
+.dial.win{animation:winpop .9s var(--ease)}
+.dial.lose{animation:shake .6s}
+@keyframes winpop{0%{transform:scale(1.2);filter:drop-shadow(0 0 40px rgba(47,211,138,.9))}60%{transform:scale(.97)}100%{transform:scale(1)}}
 .dial .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
 .dial .mid b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em}
 .dial .mid small{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
@@ -533,6 +561,7 @@ button:disabled{cursor:default}
   </header>
 
   <section class="tab active" id="tab-drop">
+    <div class="autorow" id="newsRow" hidden style="margin:0 0 12px"></div>
     <button class="autorow" id="giftRow" data-act="openDaily" hidden style="margin:0 0 12px;width:100%;text-align:left"></button>
     <div class="chips" id="styleChips"></div>
     <label class="field"><span class="at">@</span>
@@ -700,7 +729,7 @@ function validate(n) {
 const COSMIC = W(`bitcoin satoshi ethereum toncoin openai chatgpt tiktok youtube netflix spacex nasa_x matrix_neo jedi_master darkvader starwars
  minecraft fortnite pokemon pikachu mario_bros zelda_link batman spiderman ironman deadpool thanos hogwarts gandalf sherlock terminator godzilla
  dragonball goku_ssj naruto itachi luffy_king gta_vice cyberpunk witcher_3 doom_slayer kratos halflife steam_deck playstation`);
-const DIVINE = W(`durov missed_durov pavel_durov elonmusk mrbeast messi ronaldo neymar mbappe drake eminem kanye snoopdogg billgates zuckerberg
+const DIVINE = W(`durov missed_durov missed pavel_durov elonmusk mrbeast messi ronaldo neymar mbappe drake eminem kanye snoopdogg billgates zuckerberg
  jeffbezos stevejobs einstein nikola_tesla mozart picasso davinci shakespeare kobe_bryant lebron tyson khabib pewdiepie markiplier taylorswift
  rihanna beyonce shakira adele jackie_chan bruce_lee arnold keanureeves tomcruise willsmith morgan_freeman`);
 const SPECIAL = new Map([...COSMIC.map(x => [x, 6]), ...DIVINE.map(x => [x, 7])]);
@@ -841,9 +870,17 @@ const hap = (k, v) => { try { if (!H || !S.set.haptic) return; if (k === 's') { 
 const SND = (() => {
   let ctx = null, master = null, lastTick = 0;
   const on = () => S.set.sound !== false;
-  const init = () => { try { if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); master = ctx.createGain(); master.gain.value = .55; master.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); } catch (e) {} };
+  const unlock = () => {   // на iPhone WebAudio молчит при выключенном звонке: переводим звук в режим воспроизведения
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; const el = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='); el.volume = .01; el.play().catch(() => {}); } catch (e) {}
+  };
+  const init = () => { try { if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); master = ctx.createGain(); master.gain.value = 1; const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination); unlock(); } if (ctx.state !== 'running') ctx.resume(); } catch (e) {} };
   function tone(f, d = .12, type = 'sine', v = .07, at = 0, to = 0) {
     if (!ctx || !on()) return;
+    v *= 3;
+    v *= 3;
+    v *= 3;
+    v *= 3;
+    v *= 3;
     try {
       const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
       o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(Math.max(30, to), t + d);
@@ -872,7 +909,8 @@ const SND = (() => {
     coin() { tone(1250, .08, 'sine', .06); tone(1880, .16, 'sine', .06, .07); },
     err() { tone(220, .22, 'sawtooth', .05, 0, 110); },
     whoosh() { tone(180, .7, 'sawtooth', .03, 0, 1100); },
-    spinTick() { tone(900, .03, 'square', .025); },
+    spinTick(k = 0) { tone(700 + k * 500, .03, 'square', .03); },
+    thud() { tone(90, .35, 'sine', .12, 0, 40); },
   };
 })();
 addEventListener('pointerdown', () => SND.init(), { passive: true });
@@ -889,7 +927,7 @@ const pickR = a => a[Math.floor(Math.random() * a.length)];
 /* ---------- state ---------- */
 const LS = 'usernamedrop_v3';
 const fresh = () => ({ v: 3, ts: 0, coins: 600, xp: 0, lvl: 1, rolls: 0, counts: [0,0,0,0,0,0,0,0], pity: 0, inv: [], fav: [], top: [], streak: 0, lastClaim: '',
-  freeAt: 0, charm: 0, epic: 0, prem: 0, slots: 0, wheelDay: '', q: { d: '', p: [0,0,0], c: [0,0,0] }, sold: 0, earned: 0, mode: 'mix', kw: '', hist: [], ach: {}, fl: {},
+  freeAt: 0, charm: 0, epic: 0, prem: 0, slots: 0, wheelDay: '', wheelN: 0, vipDay: '', vipN: 0, newsSeen: '', wheelN: 0, vipDay: '', vipN: 0, newsSeen: '', wheelN: 0, vipDay: '', vipN: 0, newsSeen: '', wheelN: 0, vipDay: '', vipN: 0, newsSeen: '', wheelN: 0, vipDay: '', vipN: 0, newsSeen: '', q: { d: '', p: [0,0,0], c: [0,0,0] }, sold: 0, earned: 0, mode: 'mix', kw: '', hist: [], ach: {}, fl: {},
   set: { auto: false, autoMax: 0, haptic: true, sound: true, fast: false, confirm: true }, refSeen: 0, okAt: 0 });
 let S = fresh();
 const merge = o => { const d = fresh(); const r = Object.assign(d, o); r.set = Object.assign(d.set, (o && o.set) || {}); while (r.counts.length < TIERS.length) r.counts.push(0); return r; };
@@ -941,7 +979,7 @@ function cloudLoad(done) {
 }
 
 /* ---------- server ---------- */
-let srv = { ok: false, stars: 0, vip: 0, skew: 0, gate: null, admin: false, bot: '', top: [], rank: 0, banned: false, id: 0 };
+let srv = { ok: false, stars: 0, vip: 0, skew: 0, gate: null, admin: false, bot: '', top: [], rank: 0, banned: false, id: 0, news: '', first: false };
 const isVip = () => srv.ok && srv.vip * 1000 > Date.now() + srv.skew;
 const vipLeft = () => Math.max(0, Math.ceil((srv.vip * 1000 - Date.now() - srv.skew) / 864e5));
 const quick = () => sysReduced || S.set.fast;
@@ -963,7 +1001,7 @@ function syncServer(fresh) {
     try {
       const j = await api('sync', { p: prestige(S.top), rolls: S.rolls, counts: S.counts, lvl: S.lvl, fresh: !!fresh });
       const was = srv.stars;
-      srv = { ok: true, stars: j.stars, vip: j.vip, skew: j.now * 1000 - Date.now(), gate: j.gate, admin: !!j.admin, bot: j.bot, top: j.top, rank: j.rank, banned: !!j.banned, id: j.id };
+      srv = { ok: true, stars: j.stars, vip: j.vip, skew: j.now * 1000 - Date.now(), gate: j.gate, admin: !!j.admin, bot: j.bot, top: j.top, rank: j.rank, banned: !!j.banned, id: j.id, news: j.news || '', first: !!j.first };
       if (!(j.gate && !j.gate.ok) && !j.banned) S.okAt = Date.now();
       const d = j.bonus - (S.refSeen || 0);
       if (d > 0) { S.coins += d; toast(`Бонус за приглашение: +${d} монет`); }
@@ -995,7 +1033,14 @@ function tween(el, to, ms = 800) {
   const id = (el._id = (el._id || 0) + 1), t0 = performance.now();
   (function step(t) { if (el._id !== id) return; const p = Math.min(1, (t - t0) / ms); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
   const w = el.closest('.pill'); if (w) { w.classList.remove('bump'); void w.offsetWidth; w.classList.add('bump'); }
+  if (w && to > from && from > 0 && to - from >= 5) floatText(w, '+' + fmt(to - from));
 }
+function floatText(host, text) {
+  if (quick()) return;
+  const r = host.getBoundingClientRect(), d = document.createElement('div'); d.className = 'ftext'; d.textContent = text;
+  d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.bottom - 4) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1200);
+}
+function setHTML(el, html) { if (el._h === html) return false; el._h = html; el.innerHTML = html; return true; }
 const avGrad = s => { const h = hash32(String(s)) % 360; return `--a1:hsl(${h} 70% 52%);--a2:hsl(${(h + 55) % 360} 72% 48%)`; };
 const avInner = (name, me) => me && tuser && tuser.photo_url ? `<img src="${esc(tuser.photo_url)}" alt="">` : esc((String(name)[0] || '?').toUpperCase());
 function renderWallet() {
@@ -1077,7 +1122,7 @@ function initCard(card, sellable = true) {
     <div class="stamp" data-f="stamp">ПРОДАНО</div>`;
 }
 const f = (card, k) => card.querySelector(`[data-f="${k}"]`);
-const nameHTML = n => [...n].map(c => (/[\d_]/.test(c) ? `<span class="dim">${c}</span>` : esc(c))).join('');
+const nameHTML = (n, wave) => [...n].map((c, i) => { const st = wave ? ` style="animation-delay:${i * 45}ms"` : ''; return `<span class="${/[\d_]/.test(c) ? 'dim ' : ''}${wave ? 'wv' : ''}"${st}>${esc(c)}</span>`; }).join('');
 function fit(card) {
   const u = card.querySelector('.uname'), nm = f(card, 'nm'); if (!u) return;
   const len = nm.textContent.length + 1, w = u.clientWidth || 300;
@@ -1090,7 +1135,7 @@ function paint(card, res, { animate = false } = {}) {
   card._res = res; card.dataset.n = res.name; card.dataset.r = TIERS[res.tier].id;
   card.classList.remove('sold', 'rolling', 'hint'); card.style.setProperty('--c-rgb', TIERS[res.tier].rgb);
   f(card, 'tier').textContent = `${TIERS[res.tier].ru} · ${TIERS[res.tier].en}`;
-  f(card, 'nm').innerHTML = nameHTML(res.name); fit(card);
+  f(card, 'nm').innerHTML = nameHTML(res.name, animate && !quick()); fit(card);
   const rf = card.querySelector('.rf'); rf.style.transition = 'none'; rf.style.strokeDashoffset = 169.65; void rf.getBoundingClientRect(); rf.style.transition = '';
   requestAnimationFrame(() => { rf.style.strokeDashoffset = 169.65 * (1 - res.score / 100); });
   const sc = f(card, 'score'); if (animate && !quick()) { sc.textContent = 0; countUp(sc, res.score); } else sc.textContent = res.score;
@@ -1266,6 +1311,7 @@ function checkAch() {
   if (any) { save(); renderWallet(); }
 }
 
+let G_bc = '';
 let pressing = false;
 addEventListener('pointerdown', () => { pressing = true; }, { passive: true });
 addEventListener('pointerup', () => { setTimeout(() => { pressing = false; }, 250); }, { passive: true });
@@ -1277,6 +1323,7 @@ const AUTO_LBL = ['Обычные', 'До Необычных', 'До Редки�
 const timeLeft = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 const ago = ts => { const s = Math.max(0, Date.now() / 1000 - ts); if (s < 90) return 'сейчас'; if (s < 3600) return Math.round(s / 60) + ' мин назад'; if (s < 86400) return Math.round(s / 3600) + ' ч назад'; return Math.round(s / 86400) + ' дн назад'; };
 const dailyReady = () => S.lastClaim !== dayKey();
+const chestReady = () => isVip() && S.vipDay !== dayKey();
 const questsReady = () => { ensureDaily(); return QUESTS.some((q, i) => S.q.p[i] >= q.n && !S.q.c[i]); };
 function setButtons() {
   const free = Date.now() >= S.freeAt, cant = !!whyNot('coin');
@@ -1289,10 +1336,39 @@ function setButtons() {
   renderGift();
 }
 function renderGift() {
-  const g = $('#giftRow'), d = dailyReady(), q = questsReady();
-  g.hidden = !(d || q);
-  const key = d + '|' + q; if (renderGift._k === key) return; renderGift._k = key;
-  if (!g.hidden) g.innerHTML = `<span class="ic" style="color:var(--gold)">${IC('gift', 'lg')}</span><span class="tx"><b>${d ? 'Бонус дня готов' : 'Задание выполнено'}</b><small>${d ? 'Забери награду за вход' : 'Забери награду за задание'}</small></span><span class="lim">Забрать</span>`;
+  const g = $('#giftRow'), d = dailyReady(), q = questsReady(), ch = chestReady();
+  g.hidden = !(d || q || ch);
+  const key = d + '|' + q + '|' + ch; if (renderGift._k === key) return; renderGift._k = key;
+  g.dataset.act = ch && !d && !q ? 'claimChest' : 'openDaily';
+  if (!g.hidden) g.innerHTML = ch && !d && !q
+    ? `<span class="ic" style="color:var(--gold)">${IC('crown', 'lg')}</span><span class="tx"><b>Золотой сундук ждёт</b><small>Ежедневная награда Золотого статуса</small></span><span class="lim">Открыть</span>`
+    : `<span class="ic" style="color:var(--gold)">${IC('gift', 'lg')}</span><span class="tx"><b>${d ? 'Бонус дня готов' : 'Задание выполнено'}</b><small>${d ? 'Забери награду за вход' : 'Забери награду за задание'}</small></span><span class="lim">Забрать</span>`;
+}
+function renderNews() {
+  const n = $('#newsRow'), t = srv.ok && srv.news ? srv.news : '';
+  n.hidden = !t || S.newsSeen === t; if (!n.hidden) setHTML(n, `<span class="ic" style="color:var(--acc2)">${IC('mega', 'lg')}</span><span class="tx"><b>Новости</b><small>${esc(t)}</small></span><button class="ib" data-act="newsClose" aria-label="Скрыть">${IC('close', 'sm')}</button>`);
+}
+function claimChest() {
+  if (!chestReady()) return;
+  S.vipDay = dayKey(); S.vipN = (S.vipN || 0) + 1; S.coins += 500; const prem = S.vipN % 2 === 0; if (prem) S.prem++;
+  const [x, y] = centerOf($('#giftRow')); flyTo(x, y, $('#walCoin'), 8, 'coin'); SND.coin(); SND.win(3); hap('n', 'success'); burst(innerWidth / 2, innerHeight * .4, 3);
+  banner(IC('crown', 'lg'), 'Золотой сундук', prem ? '+500 монет и Премиум-открытие' : '+500 монет'); save(); renderAll();
+}
+function openPromo() {
+  $('#sheetBody').innerHTML = `<h1 class="h1">Промокод</h1><p class="sub">Введи код из канала или от друзей. Каждый код можно использовать один раз.</p>
+    <label class="field" style="margin-top:0"><input id="promoIn" placeholder="КОД" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase"></label>
+    <button class="btn red wide" style="margin-top:14px" data-act="promoOk">Активировать</button><div class="note" id="promoMsg" style="text-align:center"></div>`;
+  sheet(true); setTimeout(() => { const i = $('#promoIn'); i && i.focus(); }, 400);
+}
+async function promoOk() {
+  const code = (($('#promoIn') || {}).value || '').trim(); const msg = $('#promoMsg'); if (!code) return;
+  if (!srv.ok) { if (msg) { msg.style.color = 'var(--bad)'; msg.textContent = 'Сервер не отвечает'; } return; }
+  try {
+    const j = await api('promo', { code });
+    S.coins += j.coins || 0; srv.stars = j.stars; save(); renderAll(); sheet(false); SND.win(3); hap('n', 'success');
+    const [x, y] = centerOf($('#sheet')); if (j.coins) flyTo(x, y, $('#walCoin'), 8, 'coin'); if (j.addStars) flyTo(x, y, $('#walStar'), 6, 'star');
+    banner(IC('gift', 'lg'), 'Промокод активирован', [j.coins ? '+' + fmt(j.coins) + ' монет' : '', j.addStars ? '+' + j.addStars + ' Звёзд' : ''].filter(Boolean).join(' и '));
+  } catch (e) { SND.err(); if (msg) { msg.style.color = 'var(--bad)'; msg.textContent = (e.data && e.data.error) || 'Не получилось'; } }
 }
 function renderChips() { $('#styleChips').innerHTML = MODES.map(([k, l]) => `<button class="chip ${S.mode === k ? 'on' : ''}" data-mode="${k}">${l}</button>`).join(''); }
 function renderPity() {
@@ -1363,33 +1439,36 @@ function renderTop() {
 /* ---------- shop ---------- */
 const stackStars = n => Array.from({ length: n }, (_, i) => `<svg style="width:${26 + i * 2}px;height:${26 + i * 2}px"><use href="#i-star"/></svg>`).join('');
 function renderShop() {
-  const can = srv.ok && tg && tg.initData && tg.openInvoice, dis = can && !buying ? '' : 'disabled', spend = srv.ok && !buying ? '' : 'disabled';
-  const pk = ([id, pay, get], i) => { const bonus = Math.round((get / pay - 1) * 100);
-    return `<button class="pack ${id === 'p250' ? 'best' : ''}" data-act="buy" data-pack="${id}" ${dis}>${bonus > 0 ? `<span class="tagb">${id === 'p250' ? 'ВЫГОДНО' : '+' + bonus + '%'}</span>` : ''}
-      <span class="stk">${stackStars(Math.min(5, i + 1))}</span><b>${get}</b><small>Звёзд</small><span class="pr">${STAR}${pay}</span></button>`; };
-  const it = (item, ico, title, sub, gold) => `<div class="item"><div class="ico ${gold ? 'g' : ''}">${ico}</div><div class="tx"><b>${title}</b><small>${sub}</small></div><button class="price" data-act="item" data-item="${item}" ${spend}>${STAR}${STAR_COST[item]}</button></div>`;
-  const vipOn = isVip();
-  $('#shopBody').innerHTML = `
+  const can = srv.ok && tg && tg.initData && tg.openInvoice, dis = can && !buying ? '' : 'disabled', spend = srv.ok && !buying ? '' : 'disabled', first = srv.ok && srv.first;
+  const pk = ([id, pay, get], i) => { const real = first ? get * 2 : get, bonus = Math.round((real / pay - 1) * 100);
+    return `<button class="pack ${id === 'p250' ? 'best' : ''}" data-act="buy" data-pack="${id}" ${dis} style="animation-delay:${i * 50}ms">${bonus > 0 ? `<span class="tagb">${first ? 'ПЕРВЫЙ ×2' : id === 'p250' ? 'ВЫГОДНО' : '+' + bonus + '%'}</span>` : ''}
+      <span class="stk">${stackStars(Math.min(5, i + 1))}</span><b>${real}</b><small>${first ? '<s style="opacity:.6">' + get + '</s> Звёзд' : 'Звёзд'}</small><span class="pr">${STAR}${pay}</span></button>`; };
+  const it = (item, ico, title, sub, gold, i = 0) => `<div class="item" style="animation-delay:${i * 40}ms"><div class="ico ${gold ? 'g' : ''}">${ico}</div><div class="tx"><b>${title}</b><small>${sub}</small></div><button class="price" data-act="item" data-item="${item}" ${spend}>${STAR}${STAR_COST[item]}</button></div>`;
+  const vipOn = isVip(), perDay = (STAR_COST.vip / 30).toFixed(1);
+  setHTML($('#shopBody'), `
     <h1 class="h1">Магазин</h1>
     <div class="hero"><svg class="glow"><use href="#i-star"/></svg><small class="mut" style="font-weight:700;letter-spacing:.06em">ТВОИ ЗВЁЗДЫ</small>
       <div class="big"><svg class="cur"><use href="#i-star"/></svg><b>${srv.ok ? fmt(srv.stars) : '—'}</b></div>
       <p>Звёзды можно только купить за Telegram Stars. В игре их получить нельзя.</p></div>
+    <div class="sec">Подписка</div>
+    <div class="vip"><span class="ribbon">${vipOn ? 'АКТИВЕН' : 'ХИТ'}</span><h3>${IC('crown')}Золотой статус</h3>
+      <div class="vp"><b>${vipOn ? 'Ещё ' + vipLeft() + ' дн.' : STAR_COST.vip + ' Звёзд'}</b><span>${vipOn ? 'можно продлить заранее, дни сложатся' : `на 30 дней, всего ${perDay} в день`}</span></div>
+      <ul><li><b>Золотой сундук каждый день:</b> 500 монет, а через день ещё и Премиум-открытие</li><li>+15% к цене при каждой продаже имён</li><li>Бесплатное открытие каждые 2 часа вместо 3</li><li>Два прокрута Колеса удачи в день вместо одного</li><li>Золотая метка в мировом рейтинге</li></ul>
+      <div class="vsave">Один только сундук приносит 15 000 монет за месяц и Премиум-открытия на 75 Звёзд</div>
+      <button class="btn gold wide" data-act="item" data-item="vip" ${spend}>${vipOn ? 'Продлить на 30 дней' : 'Получить Золотой статус'} · ${STAR}${STAR_COST.vip}</button></div>
+    ${first ? `<div class="firstb"><span class="fi">${IC('gift', 'lg')}</span><span><b>Первое пополнение в два раза больше</b><small>Любой набор ниже даст двойное количество Звёзд, один раз.</small></span></div>` : ''}
     <div class="sec">Пополнить Звёзды</div>
     <div class="packs">${STAR_PACKS.map(pk).join('')}</div>
     ${srv.admin ? `<div class="item" style="margin-top:10px"><div class="ico g">${IC('shield')}</div><div class="tx"><b>Тестовый платёж</b><small>Только для админа: 1 Telegram Star = 1 Звезда</small></div><button class="price" data-act="buy" data-pack="test" ${dis}>${STAR}1</button></div>` : ''}
-    <div class="sec">Золотой статус</div>
-    <div class="vip"><h3>${IC('crown')}Золотой статус</h3><div class="mut" style="color:#c9bb94;font-size:13px">${vipOn ? `Активен ещё ${vipLeft()} дн.` : '30 дней'}</div>
-      <ul><li>+15% к цене при продаже имён</li><li>Бесплатное открытие каждые 2 часа вместо 3</li><li>Золотая метка в мировом рейтинге</li></ul>
-      <button class="btn gold wide" data-act="item" data-item="vip" ${spend}>${vipOn ? 'Продлить на 30 дней' : 'Получить на 30 дней'} · ${STAR}${STAR_COST.vip}</button></div>
     <div class="sec">Потратить Звёзды</div>
-    ${it('premium', IC('spark'), 'Премиум-открытие', 'Гарантированно Редкое или выше')}
-    ${it('epic', IC('crown'), 'Эпик-пропуск', 'Следующее открытие будет Эпическим или выше')}
-    ${it('charm', IC('bolt'), 'Талисман удачи', `Шансы на Редкое и выше ×1.6 на ${CHARM_ROLLS} открытий`)}
-    ${it('slots', IC('layers'), `+${SLOT_PACK} мест на складе`, `Сейчас ${invCap()}, станет ${invCap() + SLOT_PACK}`)}
-    ${it('coins_s', `<svg class="cur"><use href="#i-coin"/></svg>`, `${fmt(COIN_PACKS.coins_s)} монет`, 'Небольшая горсть', true)}
-    ${it('coins_m', `<svg class="cur"><use href="#i-coin"/></svg>`, `${fmt(COIN_PACKS.coins_m)} монет`, 'Выгоднее на 8%', true)}
-    ${it('coins_l', `<svg class="cur"><use href="#i-coin"/></svg>`, `${fmt(COIN_PACKS.coins_l)} монет`, 'Выгоднее на 17%', true)}
-    <div class="note">${!tg || !tg.initData ? 'Покупки работают только внутри Telegram.' : srv.ok ? 'Платёж проверяет сервер, Звёзды приходят на баланс автоматически. Вернуть Telegram Stars можно командой /refund в чате с ботом.' : 'Сервер не отвечает. Покупки появятся, как только он включится.'}</div>`;
+    ${it('premium', IC('spark'), 'Премиум-открытие', 'Гарантированно Редкое или выше', false, 0)}
+    ${it('epic', IC('crown'), 'Эпик-пропуск', 'Следующее открытие будет Эпическим или выше', false, 1)}
+    ${it('charm', IC('bolt'), 'Талисман удачи', `Шансы на Редкое и выше ×1.6 на ${CHARM_ROLLS} открытий`, false, 2)}
+    ${it('slots', IC('layers'), `+${SLOT_PACK} мест на складе`, `Сейчас ${invCap()}, станет ${invCap() + SLOT_PACK}`, false, 3)}
+    ${it('coins_s', `<svg class="cur"><use href="#i-coin"/></svg>`, `${fmt(COIN_PACKS.coins_s)} монет`, 'Небольшая горсть', true, 4)}
+    ${it('coins_m', `<svg class="cur"><use href="#i-coin"/></svg>`, `${fmt(COIN_PACKS.coins_m)} монет`, 'Выгоднее на 8%', true, 5)}
+    ${it('coins_l', `<svg class="cur"><use href="#i-coin"/></svg>`, `${fmt(COIN_PACKS.coins_l)} монет`, 'Выгоднее на 17%', true, 6)}
+    <div class="note">${!tg || !tg.initData ? 'Покупки работают только внутри Telegram.' : srv.ok ? 'Платёж проверяет сервер, Звёзды приходят на баланс автоматически. Вернуть Telegram Stars можно командой /refund в чате с ботом.' : 'Сервер не отвечает. Покупки появятся, как только он включится.'}</div>`);
 }
 async function buyPack(id) {
   if (buying) return;
@@ -1458,7 +1537,9 @@ function renderMore() {
       <div class="menu">
         <button class="mrow" data-act="openDaily"><span class="ico" style="color:var(--gold)">${IC('gift')}</span><span class="tx"><b>Бонусы и задания</b><small>${nb ? 'Есть награды, забери' : 'Серия ' + S.streak + ' дн.'}</small></span><span class="go">${IC('chev', 'sm')}</span></button>
         <button class="mrow" data-act="moreGo" data-v="ach"><span class="ico">${IC('trophy')}</span><span class="tx"><b>Достижения</b><small>${done} из ${ACH.length}</small></span><span class="go">${IC('chev', 'sm')}</span></button>
-        <button class="mrow" data-act="moreGo" data-v="games"><span class="ico" style="color:var(--acc2)">${IC('bolt')}</span><span class="tx"><b>Мини-игры</b><small>Апгрейд, колесо удачи, монетка</small></span><span class="go">${IC('chev', 'sm')}</span></button>
+        <button class="mrow" data-act="moreGo" data-v="games"><span class="ico" style="color:var(--acc2)">${IC('bolt')}</span><span class="tx"><b>Мини-игры</b><small>Апгрейд и колесо удачи</small></span><span class="go">${IC('chev', 'sm')}</span></button>
+        <button class="mrow" data-act="promo"><span class="ico">${IC('gift')}</span><span class="tx"><b>Промокод</b><small>Введи код и получи награду</small></span><span class="go">${IC('chev', 'sm')}</span></button>
+        ${isVip() ? `<button class="mrow" data-act="claimChest" ${chestReady() ? '' : 'disabled'}><span class="ico" style="color:var(--gold)">${IC('crown')}</span><span class="tx"><b>Золотой сундук</b><small>${chestReady() ? 'Забери сегодняшнюю награду' : 'Уже получен, приходи завтра'}</small></span><span class="go">${IC('chev', 'sm')}</span></button>` : ''}
         <button class="mrow" data-act="moreGo" data-v="appr"><span class="ico">${IC('search')}</span><span class="tx"><b>Оценить юзернейм</b><small>Редкость и цена любого имени</small></span><span class="go">${IC('chev', 'sm')}</span></button>
         <button class="mrow" data-act="invite"><span class="ico">${IC('users')}</span><span class="tx"><b>Пригласить друга</b><small>+300 монет вам обоим</small></span><span class="go">${IC('chev', 'sm')}</span></button>
         <button class="mrow" data-act="moreGo" data-v="set"><span class="ico">${IC('gear')}</span><span class="tx"><b>Настройки</b><small>Автопродажа, вибрация, анимации</small></span><span class="go">${IC('chev', 'sm')}</span></button>
@@ -1483,14 +1564,13 @@ function renderMore() {
       sw('sound', 'Звуки', 'Звуки открытия, продажи и мини-игр') + sw('haptic', 'Вибрация', 'Отклик при открытии и покупках') + sw('fast', 'Быстрые анимации', 'Короткое раскрытие имён и без конфетти') + sw('confirm', 'Подтверждать массовую продажу', 'Спрашивать перед продажей пачки имён');
   } else if (moreView === 'admin') h = back('Админ-панель') + renderAdmin();
   else if (moreView.startsWith('g')) h = gamesHTML(moreView);
-  body.innerHTML = h;
-  if (moreView === 'appr') { initCard($('#apCard')); }
+  if (setHTML(body, h) && moreView === 'appr') initCard($('#apCard'));
 }
 
 /* ---------- admin ---------- */
-let adm = { data: null, users: null, q: '', err: '' };
+let adm = { data: null, users: null, promos: null, q: '', err: '' };
 async function loadAdmin() {
-  try { adm.data = await api('admin/stats'); adm.err = ''; } catch (e) { adm.err = e.status === 403 ? 'Нет доступа' : 'Не удалось загрузить статистику'; }
+  try { adm.data = await api('admin/stats'); adm.promos = (await api('admin/promo_list')).promos; adm.err = ''; } catch (e) { adm.err = e.status === 403 ? 'Нет доступа' : 'Не удалось загрузить статистику'; }
   if (moreView === 'admin') renderMore();
 }
 async function loadUsers(q) {
@@ -1524,11 +1604,25 @@ function renderAdmin() {
     <div class="sec">Последние платежи</div>
     ${d.recent.length ? d.recent.map(p => `<div class="lrow2"><span class="nm">${esc(p.n || 'Игрок')}</span><small>${ago(p.ts)}</small><b class="${p.ref ? 'badtxt' : 'ok'}" style="display:inline-flex;align-items:center;gap:4px">${p.ref ? 'возврат ' : '+'}${p.stars}${STAR}</b></div>`).join('') : `<div class="empty" style="padding:18px"><b>Платежей пока нет</b></div>`}
     ${d.spenders.length ? `<div class="sec">Больше всех донатят</div>` + d.spenders.map((p, i) => `<div class="lrow2"><span class="mut">${i + 1}</span><span class="nm">${esc(p.n || 'Игрок')}</span><b style="display:inline-flex;align-items:center;gap:4px">${p.stars}${STAR}</b></div>`).join('') : ''}
+    <div class="sec">Промокоды</div>
+    <div class="card2"><div class="mut" style="font-size:13px;margin-bottom:10px">Создай код с наградой. Игрок вводит его в Ещё → Промокод.</div>
+      <div class="chrow"><label class="field"><input id="pCode" placeholder="КОД (пусто = случайный)" maxlength="24" autocomplete="off" style="text-transform:uppercase"></label></div>
+      <div class="chrow"><label class="field"><span class="at">${COIN}</span><input id="pCoins" type="number" inputmode="numeric" placeholder="монет"></label><label class="field"><span class="at">${STAR}</span><input id="pStars" type="number" inputmode="numeric" placeholder="звёзд"></label></div>
+      <div class="chrow"><label class="field"><input id="pMax" type="number" inputmode="numeric" placeholder="сколько раз (100)"></label><label class="field"><input id="pDays" type="number" inputmode="numeric" placeholder="дней (0 = без срока)"></label></div>
+      <button class="btn red wide" style="margin-top:10px" data-act="promoCreate">Создать код</button></div>
+    ${adm.promos && adm.promos.length ? adm.promos.map(p => `<div class="lrow2"><span class="nm" style="font-family:ui-monospace,monospace">${esc(p.code)}</span><small>${p.used}/${p.max_uses}${p.coins ? ' · ' + fmt(p.coins) + ' мон.' : ''}${p.stars ? ' · ' + p.stars + ' зв.' : ''}${p.expires ? ' · до ' + new Date(p.expires * 1000).toLocaleDateString('ru-RU') : ''}</small><button class="ib" data-act="promoDel" data-code="${esc(p.code)}" aria-label="Удалить">${IC('close', 'sm')}</button></div>`).join('') : ''}
+    <div class="sec">Новости в игре</div>
+    <div class="card2"><div class="mut" style="font-size:13px">Короткое сообщение, которое видят все игроки на главной вкладке.</div>
+      <div class="chrow"><label class="field"><input id="newsIn" maxlength="140" placeholder="например: завтра розыгрыш Звёзд" value="${esc(d.news || '')}" autocomplete="off"></label><button class="btn red sm" data-act="newsSave">Сохранить</button></div></div>
+    <div class="sec">Рассылка в бота</div>
+    <div class="card2"><div class="mut" style="font-size:13px">Сообщение получат игроки, которые запускали бота. Остальным Telegram не даст его доставить.</div>
+      <label class="field" style="height:auto;padding:10px 14px;margin-top:10px"><textarea id="bcText" rows="3" maxlength="900" placeholder="Текст рассылки" style="flex:1;background:none;border:0;outline:0;color:var(--text);font:500 15px var(--font);resize:none;-webkit-user-select:text;user-select:text"></textarea></label>
+      <button class="btn red wide" style="margin-top:10px" data-act="bcAsk">Отправить всем</button><div class="note" id="bcMsg"></div></div>
     <div class="sec">Игроки</div>
     <label class="field" style="margin-top:0"><span class="at">${IC('search', 'sm')}</span><input id="uq" placeholder="имя, @username или id" autocomplete="off" spellcheck="false"><button class="mini" data-act="userSearch">Найти</button></label>
     <div style="margin-top:10px">${adm.users ? (adm.users.length ? adm.users.map(u => `<div class="urow"><div class="l1"><span>${esc(u.name)}${u.username ? ' <small class="mut">@' + esc(u.username) + '</small>' : ''}</span>${u.vip ? '<span class="tag vip">VIP</span>' : ''}${u.banned ? '<span class="tag" style="color:var(--bad)">БАН</span>' : ''}</div>
       <div class="l2">id ${u.id} · ур. ${u.lvl} · престиж ${u.p} · открыто ${u.rolls} · Звёзд ${u.stars} · был ${ago(u.last)}</div>
-      <div class="l3"><button class="btn sm" data-act="askGrant" data-id="${u.id}" data-name="${esc(u.name)}">${STAR}Выдать</button><button class="btn sm ${u.banned ? '' : 'ghost'}" data-act="banUser" data-id="${u.id}" data-on="${u.banned ? 0 : 1}">${u.banned ? 'Разбанить' : 'Забанить'}</button></div></div>`).join('') : `<div class="empty" style="padding:18px"><b>Никого не нашёл</b></div>`) : `<button class="btn wide" data-act="userSearch">Показать последних игроков</button>`}</div>`;
+      <div class="l3"><button class="btn sm" data-act="askGrant" data-id="${u.id}" data-name="${esc(u.name)}">${STAR}Выдать</button><button class="btn sm" data-act="vipGive" data-id="${u.id}" data-name="${esc(u.name)}">+VIP</button><button class="btn sm ${u.banned ? '' : 'ghost'}" data-act="banUser" data-id="${u.id}" data-on="${u.banned ? 0 : 1}">${u.banned ? 'Разбанить' : 'Забанить'}</button></div></div>`).join('') : `<div class="empty" style="padding:18px"><b>Никого не нашёл</b></div>`) : `<button class="btn wide" data-act="userSearch">Показать последних игроков</button>`}</div>`;
 }
 
 /* ---------- sheets / daily ---------- */
@@ -1671,6 +1765,25 @@ document.addEventListener('click', async e => {
   else if (a === 'openChannel') { if (srv.gate && srv.gate.url) openTg(srv.gate.url); else toast('Ссылка на канал не задана'); }
   else if (a === 'checkSub') { const st = $('#gateSt'); if (st) st.textContent = 'Проверяю…'; await syncServer(true); const s2 = $('#gateSt'); if (s2 && srv.gate && !srv.gate.ok) s2.textContent = 'Подписка не найдена. Подпишись на канал и нажми ещё раз.'; else if (!srv.ok) { const s3 = $('#gateSt'); if (s3) s3.textContent = 'Нет связи с сервером, попробуй ещё раз.'; } }
   else if (a === 'admReload') { adm.err = ''; renderMore(); loadAdmin(); }
+  else if (a === 'claimChest') claimChest();
+  else if (a === 'promo') openPromo(); else if (a === 'promoOk') promoOk();
+  else if (a === 'newsClose') { S.newsSeen = srv.news; save(); renderNews(); }
+  else if (a === 'newsSave') { try { await api('admin/news', { text: (($('#newsIn') || {}).value || '').trim() }); toast('Новость сохранена'); await loadAdmin(); syncServer(true); } catch (err) { toast('Не получилось'); } }
+  else if (a === 'promoCreate') {
+    const v = id => ($('#' + id) || {}).value || '';
+    try { const r = await api('admin/promo_create', { code: v('pCode'), coins: +v('pCoins') || 0, stars: +v('pStars') || 0, max_uses: +v('pMax') || 100, days: +v('pDays') || 0 }); toast('Код создан: ' + r.code); copyText(r.code); await loadAdmin(); }
+    catch (err) { toast((err.data && err.data.error) || 'Не получилось создать'); }
+  }
+  else if (a === 'promoDel') { try { await api('admin/promo_delete', { code: d.code }); toast('Код удалён'); await loadAdmin(); } catch (err) { toast('Не получилось'); } }
+  else if (a === 'vipGive') { $('#sheetBody').innerHTML = `<h1 class="h1">Выдать VIP</h1><p class="sub">Игроку ${esc(d.name)}.</p><label class="field" style="margin-top:0"><input id="vipD" type="number" inputmode="numeric" value="30" placeholder="дней"></label><div style="display:flex;gap:10px;margin-top:14px"><button class="btn wide" data-act="close">Отмена</button><button class="btn red wide" data-act="vipOk" data-id="${d.id}">Выдать</button></div>`; sheet(true); }
+  else if (a === 'vipOk') { const n = parseInt(($('#vipD') || {}).value, 10); if (!n) return toast('Введи число дней'); try { await api('admin/vip', { id: +d.id, days: n }); sheet(false); toast('Готово'); loadUsers(adm.q); } catch (err) { toast('Не получилось'); } }
+  else if (a === 'bcAsk') { const t = (($('#bcText') || {}).value || '').trim(); if (t.length < 3) return toast('Впиши текст'); G_bc = t; $('#sheetBody').innerHTML = `<h1 class="h1">Отправить рассылку?</h1><div class="sum">${esc(t)}</div><p class="sub">Получат все игроки, запускавшие бота. Отменить отправку нельзя.</p><div style="display:flex;gap:10px"><button class="btn wide" data-act="close">Отмена</button><button class="btn red wide" data-act="bcGo">Отправить</button></div>`; sheet(true); }
+  else if (a === 'bcGo') {
+    sheet(false); const msg = $('#bcMsg'); let after = 0, sent = 0, fail = 0;
+    try { for (let k = 0; k < 400; k++) { const j = await api('admin/broadcast', { text: G_bc, after }); sent += j.sent; fail += j.failed; after = j.next; if (msg) { msg.style.color = ''; msg.textContent = `Отправляю… доставлено ${sent}, не доставлено ${fail}`; } if (j.done) break; }
+      if (msg) { msg.style.color = 'var(--ok)'; msg.textContent = `Готово: доставлено ${sent}, не доставлено ${fail}`; } SND.win(2); }
+    catch (err) { if (msg) { msg.style.color = 'var(--bad)'; msg.textContent = 'Рассылка прервалась: ' + sent + ' доставлено'; } }
+  }
   else if (a === 'userSearch') loadUsers(($('#uq') && $('#uq').value) || '');
   else if (a === 'askGrant') askGrant(d.id, d.name);
   else if (a === 'grantOk') { const n = parseInt(($('#grN') || {}).value, 10); if (!n) return toast('Введи число'); try { await api('admin/grant', { id: +d.id, stars: n }); sheet(false); toast('Готово'); loadUsers(adm.q); } catch (err) { toast('Не получилось'); } }
@@ -1742,7 +1855,7 @@ document.addEventListener('input', e => {
 })();
 
 /* ---------- мини-игры ---------- */
-const G = { up: { sel: null, d: 1, busy: false, ang: 0 }, wheel: { busy: false, rot: 0 }, flip: { stake: 100, side: 'o', busy: false, rot: 0 } };
+const G = { up: { sel: null, d: 1, busy: false, ang: 0 }, wheel: { busy: false, rot: 0 } };
 const rnd2 = (a, b) => a + Math.random() * (b - a);
 const baseVal = a => { if (TIERS[a.tier].special) return BASE_PRICE[a.tier]; const lo = TIERS[a.tier].min, hi = a.tier < 5 ? TIERS[a.tier + 1].min - 1 : 100; return BASE_PRICE[a.tier] * (0.9 + 0.2 * Math.max(0, Math.min(1, (a.score - lo) / Math.max(1, hi - lo)))); };
 const upChance = (name, t) => Math.max(.04, Math.min(.8, baseVal(an(name)) / BASE_PRICE[t] * .9));
@@ -1750,13 +1863,12 @@ const upOptions = name => [1, 2].filter(d => an(name).tier + d <= TIERS.length -
 const backBtn = to => `<button class="back" data-act="moreGo" data-v="${to}">${IC('back', 'sm')}Назад</button>`;
 
 function gamesHTML(view) {
-  if (view === 'games') return backBtn('main') + `<h1 class="h1">Мини-игры</h1><p class="sub">Играют на монетах и именах. Звёзды в мини-играх не участвуют.</p>
+  if (view === 'games') return backBtn('main') + `<h1 class="h1">Мини-игры</h1><p class="sub">Играют на монетах и именах. Звёзды в мини-играх не участвуют. VIP крутит колесо дважды в день. VIP крутит колесо дважды в день. VIP крутит колесо дважды в день.</p>
     <button class="gcard" data-act="gameGo" data-v="g_up"><span class="gi">${IC('up', 'lg')}</span><span><b>Апгрейд</b><small>Поставь имя на шанс получить редкость выше. Проиграешь, и имя сгорит.</small></span></button>
     <button class="gcard" data-act="gameGo" data-v="g_wheel"><span class="gi">${IC('gift', 'lg')}</span><span><b>Колесо удачи</b><small>Бесплатный прокрут раз в день: монеты, свободное открытие, талисман.</small></span></button>
-    <button class="gcard" data-act="gameGo" data-v="g_flip"><span class="gi"><svg class="cur" style="width:30px;height:30px"><use href="#i-coin"/></svg></span><span><b>Монетка</b><small>Угадай сторону и получи удвоенную ставку.</small></span></button>`;
+`;
   if (view === 'g_up') return upHTML();
   if (view === 'g_wheel') return wheelHTML();
-  if (view === 'g_flip') return flipHTML();
   return backBtn('main');
 }
 
@@ -1790,21 +1902,35 @@ async function upRun() {
   const g = G.up, name = g.sel; if (!name || g.busy || !S.inv.includes(name)) return;
   const src = an(name), t = src.tier + g.d, p = upChance(name, t), win = Math.random() < p, m = 6;
   const a = win ? rnd2(Math.min(m, p * 180), Math.max(p * 360 - m, p * 180)) : rnd2(Math.min(360 * p + m, 360 - m), 360 - m);
-  const final = g.ang - (g.ang % 360) + 360 * 5 + a; g.ang = final; g.busy = true;
-  const hand = $('#upHand'); if (hand) hand.style.transform = `rotate(${final}deg)`;
-  SND.whoosh(); let at = 0; for (let i = 0; i < 34; i++) { at += 60 + i * 7; setTimeout(() => SND.spinTick(), at); }
-  $('[data-act=upRun]') && ($('[data-act=upRun]').disabled = true);
-  await sleep(3600);
+  const start = g.ang, final = start - (start % 360) + 360 * 6 + a, total = final - start; g.ang = final; g.busy = true;
+  const dial = $('.dial'), hand = $('#upHand'), btn = $('[data-act=upRun]'); if (btn) btn.disabled = true;
+  if (dial) { dial.classList.remove('win', 'lose'); dial.classList.add('spin'); }
+  SND.whoosh(); hap('i', 'medium');
+  const DUR = quick() ? 900 : 5200, t0 = performance.now(); let lastK = -1;
+  await new Promise(done => {
+    (function frame(now) {
+      const x = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - x, 4), ang = start + total * e;
+      if (hand) hand.style.transform = `rotate(${ang}deg)`;
+      const zoom = 1 + .2 * Math.min(1, x * 5) + .12 * Math.pow(Math.max(0, x - .7) / .3, 2);   // наезжаем камерой к концу
+      if (dial) dial.style.transform = `scale(${zoom.toFixed(3)})`;
+      const k = Math.floor(ang / 9); if (k !== lastK) { lastK = k; SND.spinTick(1 - x); if (x > .8) hap('s'); }
+      if (x < 1) requestAnimationFrame(frame); else done();
+    })(t0);
+  });
+  await sleep(quick() ? 100 : 450);   // пауза на интриге
   S.inv = S.inv.filter(x => x !== name); S.fav = S.fav.filter(x => x !== name); g.sel = null; g.busy = false;
+  if (dial) { dial.classList.remove('spin'); dial.classList.add(win ? 'win' : 'lose'); dial.style.transform = ''; }
   if (win) {
     let res; for (let k = 0; k < 4; k++) { res = generate(t, { mode: 'mix', avoid: new Set(S.inv) }); if (res && res.tier >= t) break; }
     S.inv.unshift(res.name); AC.set(res.name, res); bumpTop(res); xpGain(8 + t * 6); save(); renderAll(); checkAch();
     SND.win(res.tier); hap('n', 'success'); burst(innerWidth / 2, innerHeight * .4, res.tier); flash(res.tier);
+    await sleep(quick() ? 0 : 650);
     $('#sheetBody').innerHTML = `<h1 class="h1">Апгрейд удался</h1><div class="slot on" style="--c-rgb:${TIERS[res.tier].rgb}"><span><b>@${esc(res.name)}</b><small>${TIERS[res.tier].ru} · ${res.score}</small></span></div>
       <p class="sub" style="margin-top:12px">Имя @${esc(name)} превратилось в новое. Оно уже на складе.</p><button class="btn red wide" data-act="close">Отлично</button>`;
     sheet(true);
   } else {
-    save(); renderAll(); SND.err(); hap('n', 'error'); toast(`Не повезло: @${name} сгорело`, 3000);
+    save(); renderAll(); SND.thud(); SND.err(); hap('n', 'error'); toast(`Не повезло: @${name} сгорело`, 3000);
+    await sleep(quick() ? 0 : 700);
   }
   if (moreView === 'g_up') renderMore();
 }
@@ -1814,7 +1940,8 @@ const WHEEL = [
   { t: '50', c: 50, w: 22 }, { t: '150', c: 150, w: 18 }, { t: 'Открытие', f: 1, w: 12 }, { t: '250', c: 250, w: 14 },
   { t: '100', c: 100, w: 20 }, { t: 'Талисман', ch: 5, w: 8 }, { t: '500', c: 500, w: 5 }, { t: '1000', c: 1000, w: 1 },
 ];
-const wheelDone = () => S.wheelDay === dayKey();
+const wheelLimit = () => (isVip() ? 2 : 1);
+const wheelDone = () => S.wheelDay === dayKey() && (S.wheelN || 0) >= wheelLimit();
 function wheelHTML() {
   const R = 140, cx = 145, cy = 145, n = WHEEL.length, seg = 360 / n, pt = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
   const paths = WHEEL.map((w, i) => {
@@ -1823,17 +1950,17 @@ function wheelHTML() {
     return `<path d="M${cx} ${cy} L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${fill}" stroke="rgba(255,255,255,.08)"/>
       <g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${mid})"><text text-anchor="middle" dy="5" fill="#fff" font-size="${w.t.length > 5 ? 12 : 19}" font-weight="800" font-family="inherit">${w.t}</text>${w.c ? `<use href="#i-coin" x="-8" y="10" width="16" height="16"/>` : ''}</g>`;
   }).join('');
-  return backBtn('games') + `<h1 class="h1">Колесо удачи</h1><p class="sub">Один бесплатный прокрут в день. Призы: монеты, бесплатное открытие, Талисман удачи.</p>
+  return backBtn('games') + `<h1 class="h1">Колесо удачи</h1><p class="sub">Один бесплатный прокрут в день (два с Золотым статусом). Призы: монеты, бесплатное открытие, Талисман удачи.</p>
     <div class="wheelbox"><svg viewBox="0 0 290 290" id="wheelSvg" style="transform:rotate(${G.wheel.rot}deg)">${paths}<circle cx="145" cy="145" r="143" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/></svg>
       <svg class="ptr" viewBox="0 0 26 34"><path d="M13 34 1 6A13 13 0 0 1 25 6z" fill="#ff5a3c" stroke="#fff" stroke-width="2"/></svg><div class="hub">${IC('star', 'lg')}</div></div>
-    <button class="btn red wide" style="height:56px;font-size:17px" data-act="wheelSpin" ${wheelDone() || G.wheel.busy ? 'disabled' : ''}>${wheelDone() ? 'Приходи завтра' : 'Крутить'}</button>
+    <button class="btn red wide" style="height:56px;font-size:17px" data-act="wheelSpin" ${wheelDone() || G.wheel.busy ? 'disabled' : ''}>${wheelDone() ? 'Приходи завтра' : S.wheelDay === dayKey() && S.wheelN ? 'Крутить ещё раз (VIP)' : 'Крутить'}</button>
     <div class="note">Шанс 1% выбить 1000 монет, 5% на 500. Колесо обновляется каждый день.</div>`;
 }
 async function wheelSpin() {
   const gw = G.wheel; if (gw.busy || wheelDone()) return;
   let r = Math.random() * WHEEL.reduce((a, w) => a + w.w, 0), idx = 0; for (let i = 0; i < WHEEL.length; i++) { if ((r -= WHEEL[i].w) < 0) { idx = i; break; } }
   const seg = 360 / WHEEL.length, need = ((360 - (idx * seg + seg / 2) + rnd2(-seg * .3, seg * .3)) % 360 + 360) % 360;
-  const final = gw.rot - (gw.rot % 360) + 360 * 6 + need; gw.rot = final; gw.busy = true; S.wheelDay = dayKey(); save();
+  const final = gw.rot - (gw.rot % 360) + 360 * 6 + need; gw.rot = final; gw.busy = true; if (S.wheelDay !== dayKey()) { S.wheelDay = dayKey(); S.wheelN = 0; } S.wheelN = (S.wheelN || 0) + 1; save();
   const svg = $('#wheelSvg'); if (svg) svg.style.transform = `rotate(${final}deg)`;
   SND.whoosh(); let at = 0; for (let i = 0; i < 40; i++) { at += 55 + i * 6; setTimeout(() => SND.spinTick(), at); }
   $('[data-act=wheelSpin]') && ($('[data-act=wheelSpin]').disabled = true);
@@ -1846,32 +1973,6 @@ async function wheelSpin() {
   banner(IC('gift', 'lg'), 'Колесо удачи', txt); save(); renderAll(); if (moreView === 'g_wheel') renderMore();
 }
 
-/* ----- монетка ----- */
-function flipHTML() {
-  const g = G.flip;
-  return backBtn('games') + `<h1 class="h1">Монетка</h1><p class="sub">Выбери сторону и ставку. Угадал: получаешь удвоенную ставку, нет: теряешь её.</p>
-    <div class="coinwrap"><div class="bigcoin" id="bigcoin" style="transform:rotateY(${g.rot}deg)"><div class="f">О</div><div class="f b">Р</div></div></div>
-    <div class="tgt" style="--c-rgb:255,191,58"><button class="${g.side === 'o' ? 'on' : ''}" data-act="flipSide" data-s="o">Орёл</button><button class="${g.side === 'r' ? 'on' : ''}" data-act="flipSide" data-s="r">Решка</button></div>
-    <div class="stakes">${[50, 100, 250, 500, 1000].map(v => `<button class="${g.stake === v ? 'on' : ''}" data-act="flipStake" data-v="${v}">${v}</button>`).join('')}</div>
-    <button class="btn gold wide" style="height:56px;font-size:17px" data-act="flipGo" ${g.busy ? 'disabled' : ''}>Бросить · ${COIN}${g.stake}</button>
-    <div id="flipRes" class="note" style="text-align:center;font-size:14px;min-height:20px"></div>
-    <div class="note">Шанс выигрыша 48%: небольшое преимущество у игры, как в любом казино. Играй только на лишние монеты.</div>`;
-}
-async function flipGo() {
-  const g = G.flip; if (g.busy) return;
-  if (S.coins < g.stake) { toast('Не хватает монет'); SND.err(); return; }
-  S.coins -= g.stake; g.busy = true; renderWallet(); save();
-  const win = Math.random() < .48, res = win ? g.side : (g.side === 'o' ? 'r' : 'o');
-  const final = g.rot - (g.rot % 360) + 360 * 4 + (res === 'o' ? 0 : 180); g.rot = final;
-  const c = $('#bigcoin'); if (c) c.style.transform = `rotateY(${final}deg)`; SND.whoosh();
-  const btn = $('[data-act=flipGo]'); if (btn) btn.disabled = true;
-  await sleep(1500); g.busy = false;
-  const out = $('#flipRes');
-  if (win) { S.coins += g.stake * 2; SND.coin(); hap('n', 'success'); if (out) { out.style.color = 'var(--ok)'; out.textContent = `${res === 'o' ? 'Выпал Орёл' : 'Выпала Решка'}: +${fmt(g.stake)} монет`; } const [x, y] = centerOf(c); flyTo(x, y, $('#walCoin'), 5, 'coin'); }
-  else { SND.err(); hap('n', 'error'); if (out) { out.style.color = 'var(--bad)'; out.textContent = `${res === 'o' ? 'Выпал Орёл' : 'Выпала Решка'}: минус ${fmt(g.stake)}`; } }
-  save(); renderWallet(); const b2 = $('[data-act=flipGo]'); if (b2) b2.disabled = false;
-}
-
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act, d = el.dataset;
   if (a === 'gameGo') { moreView = d.v; hap('s'); renderMore(); window.scrollTo({ top: 0 }); }
@@ -1880,13 +1981,10 @@ document.addEventListener('click', e => {
   else if (a === 'upTier') { G.up.d = +d.d; renderMore(); }
   else if (a === 'upRun') upRun();
   else if (a === 'wheelSpin') wheelSpin();
-  else if (a === 'flipSide') { if (!G.flip.busy) { G.flip.side = d.s; renderMore(); } }
-  else if (a === 'flipStake') { if (!G.flip.busy) { G.flip.stake = +d.v; renderMore(); } }
-  else if (a === 'flipGo') flipGo();
 });
 /* ---------- init ---------- */
 function renderAll() {
-  ensureDaily(); renderWallet(); renderChips(); renderBuffs(); renderPity(); renderHist(); renderAuto(); setButtons();
+  ensureDaily(); renderWallet(); renderNews(); renderChips(); renderBuffs(); renderPity(); renderHist(); renderAuto(); setButtons();
   const t = $('.tab.active').id.slice(4); if (t === 'inv') renderInv(); if (t === 'top') renderTop(); if (t === 'shop') renderShop(); if (t === 'more' && moreView !== 'appr') renderMore();
   refreshFav();
 }
