@@ -249,7 +249,7 @@ button:disabled{cursor:default}
 .mk i{width:7px;height:7px;border-radius:50%;background:rgb(var(--c-rgb))}
 .mk em{font-style:normal;color:#6fe3ae;display:inline-flex;align-items:center;gap:2px}.mk em.dn{color:#ff8a98}
 .bulk{display:flex;gap:8px;margin:12px 0 0}
-.bulk .btn{flex:1;height:44px;font-size:13px}
+.bulk .btn{flex:1;min-width:0;height:44px;font-size:12.5px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
 .row{display:flex;align-items:center;gap:6px;padding:10px 8px 10px 14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);border-left:4px solid rgb(var(--c-rgb));animation:trIn .4s both;transition:opacity .3s,transform .35s var(--ease)}
 .row.out{opacity:0;transform:translateX(40px) scale(.96)}
@@ -437,6 +437,7 @@ button:disabled{cursor:default}
 .res{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:13px;background:var(--s2);border:1px solid var(--line);border-left:4px solid rgb(var(--c-rgb));margin-bottom:7px;font-weight:700;font-size:14.5px}
 .res span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .res small{color:rgb(var(--c-rgb));font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+.res.on{outline:2px solid rgb(var(--c-rgb))}
 .res .sd{color:var(--gold);display:inline-flex;align-items:center;gap:4px;font-size:13px}
 
 #toast{position:fixed;z-index:80;left:50%;bottom:calc(96px + var(--sab));transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:11px 16px;border-radius:14px;font-size:13.5px;font-weight:600;background:var(--s3);border:1px solid var(--line2);box-shadow:0 12px 30px -10px #000;transition:.35s var(--ease);max-width:calc(100% - 40px);text-align:center}
@@ -557,7 +558,7 @@ button:disabled{cursor:default}
 .tgt button.on{background:var(--s3);color:#fff;border-color:var(--line2)}
 .tgt button i{display:block;width:8px;height:8px;border-radius:50%;background:rgb(var(--c-rgb));margin:0 auto 6px;box-shadow:0 0 8px rgb(var(--c-rgb))}
 .tgt button small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
-.wheelbox{position:relative;width:290px;height:290px;margin:14px auto}
+.wheelbox{position:relative;width:min(290px,100%);aspect-ratio:1;margin:14px auto}
 .wheelbox svg{width:100%;height:100%;transition:transform 4.6s cubic-bezier(.12,.7,.1,1)}
 .wheelbox .ptr{position:absolute;left:50%;top:-8px;margin-left:-13px;width:26px;height:34px;z-index:2;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
 .wheelbox .hub{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--s2);border:3px solid var(--line2);display:grid;place-items:center;z-index:2}
@@ -1120,8 +1121,13 @@ function save() {
   saveT = setTimeout(() => {
     try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
     const { inv, fav, hist, ...rest } = S;
-    cloud('inv', inv.join(',').slice(0, 3900)); cloud('fav', fav.join(',').slice(0, 3900)); cloud('st', JSON.stringify(rest).slice(0, 4000));
+    cloud('inv', inv.join(',').slice(0, 3900)); cloud('fav', fav.join(',').slice(0, 3900)); cloud('st', packState(rest));
   }, 400);
+}
+function packState(rest) {   // Telegram CloudStorage держит до 4096 знаков: при нехватке места выкидываем второстепенное, а не режем JSON
+  let o = Object.assign({}, rest), s = JSON.stringify(o);
+  for (const k of ['fl', 'q', 'top', 'ach']) { if (s.length <= 3900) break; delete o[k]; s = JSON.stringify(o); }
+  return s.length <= 4090 ? s : JSON.stringify({ v: o.v, ts: o.ts, coins: o.coins, xp: o.xp, lvl: o.lvl, rolls: o.rolls, counts: o.counts, pity: o.pity, streak: o.streak, set: o.set });
 }
 const cloudOK = () => tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9');
 function cloud(k, v) { try { if (cloudOK()) tg.CloudStorage.setItem(k, v); } catch (e) {} }
@@ -1145,7 +1151,7 @@ function cloudLoad(done) {
 }
 
 /* ---------- server ---------- */
-let srv = { ok: false, stars: 0, vip: 0, tier: 0, skew: 0, gate: null, admin: false, bot: '', top: [], rank: 0, banned: false, id: 0, news: '', first: false };
+let srv = { ok: false, stars: 0, vip: 0, tier: 0, skew: 0, gate: null, admin: false, bot: '', top: [], rank: 0, banned: false, id: 0, news: '', first: false, gift: null, maint: '', maintOn: false };
 const vipTier = () => (srv.ok && srv.vip * 1000 > Date.now() + srv.skew ? Math.max(1, srv.tier || 2) : 0);
 const isVip = () => vipTier() > 0, vipBonus = () => (vipTier() ? VIP[vipTier()].bonus : 0);
 const vbadge = t => { t = t === true ? 2 : (t | 0); return t >= 1 && t <= 3 ? `<span class="vb vb${t}">${IC('crown', 'sm')}${VIP[t].n}</span>` : ''; };
@@ -1169,7 +1175,7 @@ function syncServer(fresh) {
     try {
       const j = await api('sync', { p: prestige(S.top), rolls: S.rolls, counts: S.counts, lvl: S.lvl, fresh: !!fresh });
       const was = srv.stars;
-      srv = { ok: true, stars: j.stars, vip: j.vip, tier: j.tier || 0, skew: j.now * 1000 - Date.now(), gate: j.gate, admin: !!j.admin, bot: j.bot, top: j.top, rank: j.rank, banned: !!j.banned, id: j.id, news: j.news || '', first: !!j.first };
+      srv = { ok: true, stars: j.stars, vip: j.vip, tier: j.tier || 0, skew: j.now * 1000 - Date.now(), gate: j.gate, admin: !!j.admin, bot: j.bot, top: j.top, rank: j.rank, banned: !!j.banned, id: j.id, news: j.news || '', first: !!j.first, gift: j.gift || null, maint: j.maint || '', maintOn: !!j.maintOn };
       if (!(j.gate && !j.gate.ok) && !j.banned) S.okAt = Date.now();
       const d = j.bonus - (S.refSeen || 0);
       if (d > 0) { S.coins += d; toast(`Бонус за приглашение: +${d} монет`); }
@@ -1383,7 +1389,11 @@ function qAdd(i, n = 1) { ensureDaily(); S.q.p[i] = Math.min(QUESTS[i].n, S.q.p[
 
 /* одно открытие: подбор имени, раскрытие, автопродажа, статистика */
 async function openOnce(kind, { fast = false, last = true } = {}) {
-  const kw = cleanKw(S.kw), tier = pickTier(kind), res = generate(tier, { mode: S.mode, kw, avoid: new Set(S.inv) });
+  let gifted = null;
+  if (srv.ok && srv.gift && srv.gift.n > 0) {   // подарок от админа: сервер сам решает, выдавать ли гарантированную редкость
+    try { const g = await api('gift_take'); if (g.taken) gifted = g.tier; srv.gift = g.n > 0 ? { tier: g.tier, n: g.n } : null; } catch (e) {}
+  }
+  const kw = cleanKw(S.kw), tier = gifted != null ? gifted : pickTier(kind), res = generate(tier, { mode: S.mode, kw: gifted != null ? '' : kw, avoid: new Set(S.inv) });
   if (S.epic > 0) S.epic--;
   hap('i', 'soft');
   await reveal(res, fast);
@@ -1481,7 +1491,7 @@ function checkAch() {
   if (any) { save(); renderWallet(); }
 }
 
-let G_bc = '', G_vipT = 2;
+let G_bc = '', G_vipT = 2, G_gT = 7, G_gN = 1;
 let pressing = false;
 addEventListener('pointerdown', () => { pressing = true; }, { passive: true });
 addEventListener('pointerup', () => { setTimeout(() => { pressing = false; }, 250); }, { passive: true });
@@ -1518,6 +1528,14 @@ function renderNews() {
   const n = $('#newsRow'), t = srv.ok && srv.news ? srv.news : '';
   n.hidden = !t || S.newsSeen === t; if (!n.hidden) setHTML(n, `<span class="ic" style="color:var(--acc2)">${IC('mega', 'lg')}</span><span class="tx"><b>Новости</b><small>${esc(t)}</small></span><button class="ib" data-act="newsClose" aria-label="Скрыть">${IC('close', 'sm')}</button>`);
 }
+function openGift(id, name) {
+  G_gT = 7; G_gN = 1;
+  $('#sheetBody').innerHTML = `<h1 class="h1">Подарок игроку</h1><p class="sub">${esc(name)} получит гарантированную редкость на ближайшие открытия. Игрок увидит в игре сообщение, что это подарок от админа.</p>
+    ${TIERS.map((t, i) => `<button class="res gt ${i === 7 ? 'on' : ''}" style="--c-rgb:${t.rgb};width:100%;text-align:left" data-act="giftTier" data-t="${i}"><span>${t.ru}</span><small>${t.en}</small></button>`).join('')}
+    <div class="opts" style="grid-template-columns:repeat(4,1fr);margin:8px 0 12px">${[1, 3, 5, 10].map(n => `<button class="opt gn ${n === 1 ? 'on' : ''}" data-act="giftN" data-n="${n}">${n} раз</button>`).join('')}</div>
+    <div style="display:flex;gap:10px"><button class="btn wide" data-act="giftOk" data-id="${id}" data-clear="1">Снять подарок</button><button class="btn red wide" data-act="giftOk" data-id="${id}" data-clear="0">Отправить</button></div>`;
+  sheet(true);
+}
 function claimChest() {
   if (!chestReady()) return;
   const t = vipTier(), T = VIP[t];
@@ -1553,10 +1571,18 @@ function renderBuffs() {
   if (isVip()) b.push(`<span class="buff">${vbadge(vipTier())}ещё ${vipLeft()} дн</span>`);
   if (S.charm > 0) b.push(`<span class="buff">${IC('bolt')}Талисман: ${S.charm} открытий</span>`);
   if (S.epic > 0) b.push(`<span class="buff">${IC('crown')}Эпик-пропуск ×${S.epic}</span>`);
+  if (srv.ok && srv.gift && srv.gift.n > 0) b.push(`<span class="buff" style="color:rgb(${TIERS[srv.gift.tier].rgb})">${IC('gift')}Подарок: ${TIERS[srv.gift.tier].ru} ×${srv.gift.n}</span>`);
   if (srv.admin && S.rig != null) b.push(`<span class="buff" style="color:rgb(${TIERS[S.rig].rgb})">${IC('shield')}Подкрутка: ${TIERS[S.rig].ru}${S.rigHold ? ' (все)' : ''}</span>`);
   $('#buffs').innerHTML = b.join(''); $('#buffs').style.display = b.length ? '' : 'none';
 }
+let giftKey = '';
+function announceGift() {
+  const k = srv.gift && srv.gift.n > 0 ? srv.gift.tier + ':' + srv.gift.n : '';
+  if (k && k !== giftKey && S.giftSeen !== k) { S.giftSeen = k; save(); const g = { tier: srv.gift.tier, n: srv.gift.n }; setTimeout(() => { banner(IC('gift', 'lg'), 'Подарок от админа', `Следующие открытия: ${TIERS[g.tier].ru} ×${g.n}`, 4500); SND.win(3); hap('n', 'success'); }, 700); }
+  giftKey = k;
+}
 function renderRig() {
+  announceGift();
   const r = $('#rigRow'); r.hidden = !srv.admin; if (r.hidden) return;
   setHTML(r, `<span class="ic" style="color:var(--ok)">${IC('shield', 'lg')}</span><span class="tx"><b>Подкрутка (только для тебя)</b><small>${S.rig != null ? 'Следующее открытие: ' + TIERS[S.rig].ru + (S.rigHold ? ', на все открытия' : '') : 'Выключена'}</small></span><span class="lim">Выбрать</span>`);
 }
@@ -1795,6 +1821,8 @@ function renderAdmin() {
       <div class="chart">${d.series.map((s, i) => `<div class="col ${i === d.series.length - 1 ? 'today' : ''}"><small style="font-size:10px;color:var(--muted)">${s.active || ''}</small><i style="height:${Math.max(3, s.active / max * 78)}px"></i><span>${s.d.slice(3)}</span></div>`).join('')}</div></div>
     <div class="card2" style="margin-top:10px"><b>Что выпадает игрокам</b><div class="rar">${d.rarity.map((c, i) => `<i style="width:${c / tot * 100}%;background:rgb(${TIERS[i].rgb})"></i>`).join('')}</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--muted)">${TIERS.map((t, i) => `<span>${t.ru} ${fmt(d.rarity[i])}</span>`).join('')}</div></div>
+    <div class="card2" style="margin-top:10px"><div style="display:flex;align-items:center;gap:12px"><span style="flex:1"><b style="display:block">Технические работы</b><small class="mut" style="font-size:12.5px">${d.maint ? 'Игра остановлена для игроков, ты можешь заходить' : 'Игра работает. Включи, чтобы остановить её на время обновления'}</small></span><button class="sw ${d.maint ? 'on' : ''}" data-act="maintToggle" aria-label="Технические работы"></button></div>
+      <label class="field"><input id="maintIn" placeholder="Сообщение игрокам" maxlength="200" value="${esc(d.maint || '')}" autocomplete="off"></label></div>
     <button class="mrow" style="margin-top:10px" data-act="rigOpen"><span class="ico" style="color:var(--ok)">${IC('shield')}</span><span class="tx"><b>Подкрутка редкости</b><small>${S.rig != null ? 'Включена: ' + TIERS[S.rig].ru : 'Выбери, что выпадет на следующем открытии'}</small></span><span class="go">${IC('chev', 'sm')}</span></button>
     <div class="sec">Обязательная подписка</div>
     <div class="card2"><b>${ch ? 'Включена: ' + esc(d.channel.title || d.channel.id) : 'Выключена'}</b>
@@ -1822,8 +1850,8 @@ function renderAdmin() {
     <div class="sec">Игроки</div>
     <label class="field" style="margin-top:0"><span class="at">${IC('search', 'sm')}</span><input id="uq" placeholder="имя, @username или id" autocomplete="off" spellcheck="false"><button class="mini" data-act="userSearch">Найти</button></label>
     <div style="margin-top:10px">${adm.users ? (adm.users.length ? adm.users.map(u => `<div class="urow"><div class="l1"><span>${esc(u.name)}${u.username ? ' <small class="mut">@' + esc(u.username) + '</small>' : ''}</span>${u.vip ? vbadge(u.tier || 2) : ''}${u.banned ? '<span class="tag" style="color:var(--bad)">БАН</span>' : ''}</div>
-      <div class="l2">id ${u.id} · ур. ${u.lvl} · престиж ${u.p} · открыто ${u.rolls} · Звёзд ${u.stars} · был ${ago(u.last)}</div>
-      <div class="l3"><button class="btn sm" data-act="askGrant" data-id="${u.id}" data-name="${esc(u.name)}">${STAR}Выдать</button><button class="btn sm" data-act="vipGive" data-id="${u.id}" data-name="${esc(u.name)}">+VIP</button><button class="btn sm ${u.banned ? '' : 'ghost'}" data-act="banUser" data-id="${u.id}" data-on="${u.banned ? 0 : 1}">${u.banned ? 'Разбанить' : 'Забанить'}</button></div></div>`).join('') : `<div class="empty" style="padding:18px"><b>Никого не нашёл</b></div>`) : `<button class="btn wide" data-act="userSearch">Показать последних игроков</button>`}</div>`;
+      <div class="l2">${u.gift ? `<b style="color:rgb(${TIERS[u.gift.tier].rgb})">Подарок: ${TIERS[u.gift.tier].ru} ×${u.gift.n}</b><br>` : ''}id ${u.id} · ур. ${u.lvl} · престиж ${u.p} · открыто ${u.rolls} · Звёзд ${u.stars} · был ${ago(u.last)}</div>
+      <div class="l3"><button class="btn sm" data-act="askGrant" data-id="${u.id}" data-name="${esc(u.name)}">${STAR}Выдать</button><button class="btn sm" data-act="vipGive" data-id="${u.id}" data-name="${esc(u.name)}">+VIP</button><button class="btn sm" data-act="giftOpen" data-id="${u.id}" data-name="${esc(u.name)}">Подарок</button><button class="btn sm ${u.banned ? '' : 'ghost'}" data-act="banUser" data-id="${u.id}" data-on="${u.banned ? 0 : 1}">${u.banned ? 'Разбанить' : 'Забанить'}</button></div></div>`).join('') : `<div class="empty" style="padding:18px"><b>Никого не нашёл</b></div>`) : `<button class="btn wide" data-act="userSearch">Показать последних игроков</button>`}</div>`;
 }
 
 /* ---------- sheets / daily ---------- */
@@ -1892,6 +1920,7 @@ const BLOCKS = {
   tg:     { icon: 'lock', h: 'Открой игру в Telegram', p: 'Эта игра работает только внутри Telegram. Найди бота и нажми «Играть».' },
   api:    { icon: 'lock', h: 'Открой игру через бота', p: 'Запускай игру кнопкой «Играть» в чате с ботом: так она узнаёт адрес сервера.' },
   server: { icon: 'clock', h: 'Сервер не отвечает', p: 'Попробуй ещё раз через минуту. Если не помогает, напиши администратору.', btn: ['Повторить', 'retry'] },
+  maint:  { icon: 'gear', h: 'Технические работы', p: '', btn: ['Проверить', 'retry'] },
   banned: { icon: 'ban', h: 'Доступ закрыт', p: 'Администратор закрыл тебе доступ к игре.' },
 };
 let blockKind = '';
@@ -1904,7 +1933,7 @@ function showBlock(kind) {
       <button class="btn red wide" data-act="openChannel">Открыть канал</button><button class="btn wide" data-act="checkSub">Я подписался</button><div class="st" id="gateSt"></div>`;
     return;
   }
-  const b = BLOCKS[kind];
+  const b = kind === 'maint' ? Object.assign({}, BLOCKS.maint, { p: srv.maint || 'Мы обновляем игру, скоро вернёмся.' }) : BLOCKS[kind];
   $('#gateIn').innerHTML = `<div class="big">${IC(b.icon)}</div><h2>${b.h}</h2><p>${b.p}</p>${b.btn ? `<button class="btn red wide" data-act="${b.btn[1]}">${b.btn[0]}</button>` : ''}`;
 }
 function hideBlock() { $('#gate').classList.remove('on'); blockKind = ''; }
@@ -1918,6 +1947,7 @@ function applyGate(failed) {
   }
   off.classList.remove('on');
   if (srv.banned) return showBlock('banned');
+  if (srv.maint) { if (blockKind !== 'maint') showBlock('maint'); return; }
   if (srv.gate && !srv.gate.ok) { if (blockKind !== 'sub') showBlock('sub'); return; }
   hideBlock();
 }
@@ -1976,6 +2006,14 @@ document.addEventListener('click', async e => {
     catch (err) { toast((err.data && err.data.error) || 'Не получилось создать'); }
   }
   else if (a === 'promoDel') { try { await api('admin/promo_delete', { code: d.code }); toast('Код удалён'); await loadAdmin(); } catch (err) { toast('Не получилось'); } }
+  else if (a === 'maintToggle') {
+    const on = !(adm.data && adm.data.maint), text = (($('#maintIn') || {}).value || '').trim();
+    try { await api('admin/maint', { on, text }); toast(on ? 'Игра остановлена для игроков' : 'Игра снова работает'); await loadAdmin(); } catch (err) { toast('Не получилось'); }
+  }
+  else if (a === 'giftOpen') openGift(d.id, d.name);
+  else if (a === 'giftTier') { G_gT = +d.t; $$('.gt').forEach(x => x.classList.toggle('on', +x.dataset.t === G_gT)); }
+  else if (a === 'giftN') { G_gN = +d.n; $$('.gn').forEach(x => x.classList.toggle('on', +x.dataset.n === G_gN)); }
+  else if (a === 'giftOk') { try { await api('admin/gift', { id: +d.id, tier: G_gT, n: +d.clear ? 0 : G_gN }); sheet(false); toast(+d.clear ? 'Подарок снят' : 'Подарок отправлен игроку'); SND.coin(); loadUsers(adm.q); } catch (err) { toast('Не получилось'); } }
   else if (a === 'vipTierSel') { G_vipT = +d.t; $$('.vtopt').forEach(x => x.classList.toggle('on', +x.dataset.t === G_vipT)); }
   else if (a === 'vipGive') { G_vipT = 2; $('#sheetBody').innerHTML = `<h1 class="h1">Выдать подписку</h1><p class="sub">Игроку ${esc(d.name)}.</p><div class="opts" style="margin:0 0 10px">${[1, 2, 3].map(t => `<button class="opt vtopt ${t === 2 ? 'on' : ''}" data-act="vipTierSel" data-t="${t}">${VIP[t].n}</button>`).join('')}</div><label class="field" style="margin-top:0"><input id="vipD" type="number" inputmode="numeric" value="30" placeholder="дней"></label><div style="display:flex;gap:10px;margin-top:14px"><button class="btn wide" data-act="close">Отмена</button><button class="btn red wide" data-act="vipOk" data-id="${d.id}">Выдать</button></div>`; sheet(true); }
   else if (a === 'vipOk') { const n = parseInt(($('#vipD') || {}).value, 10); if (!n) return toast('Введи число дней'); try { await api('admin/vip', { id: +d.id, days: n, tier: G_vipT }); sheet(false); toast('Готово'); loadUsers(adm.q); } catch (err) { toast('Не получилось'); } }
