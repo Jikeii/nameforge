@@ -1623,7 +1623,7 @@ function renderShop() {
       ${tile('coins_m', coinPile(2), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_m)} монет`, 'Выгоднее на 8%', 5)}
       ${tile('coins_l', coinPile(3), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_l)} монет`, 'Выгоднее на 17%', 6)}
     </div>
-    <div class="note">${!tg || !tg.initData ? 'Покупки работают только внутри Telegram.' : srv.ok ? 'Платёж проверяет сервер, Звёзды приходят автоматически. Вернуть Telegram Stars можно командой /refund в чате с ботом.' : 'Сервер не отвечает. Покупки появятся, как только он включится.'}</div>`);
+    <div class="note">${!tg || !tg.initData ? 'Покупки работают только внутри Telegram.' : srv.ok ? 'Платёж проверяет сервер, Звёзды приходят автоматически.' : 'Сервер не отвечает. Покупки появятся, как только он включится.'}</div>`);
 }
 async function buyPack(id) {
   if (buying) return;
