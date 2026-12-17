@@ -645,9 +645,6 @@ button:disabled{cursor:default}
     <div class="autorow" id="newsRow" hidden style="margin:0 0 12px"></div>
     <button class="autorow" id="giftRow" data-act="openDaily" hidden style="margin:0 0 12px;width:100%;text-align:left"></button>
     <div class="chips" id="styleChips"></div>
-    <label class="field"><span class="at">@</span>
-      <input id="kw" maxlength="14" placeholder="своё слово или имя (необязательно)" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="latin">
-      <button class="mini" id="myName" hidden>моё имя</button></label>
     <div class="stage"><div class="card" id="card" data-r="none"></div></div>
     <div class="buffs" id="buffs"></div>
     <div class="pity" id="pity"><div class="prow"><span id="pityTxt"></span><button id="rulesBtn">Шансы и правила</button></div><div class="bar"><i id="pityBar"></i></div></div>
@@ -1114,6 +1111,7 @@ function bumpTop(a) {
     }
   } catch (e) {}
 })();
+S.kw = '';
 function ensureDaily() { const d = dayKey(); if (S.q.d !== d) S.q = { d, p: [0,0,0], c: [0,0,0] }; }
 let saveT;
 function save() {
@@ -1393,7 +1391,7 @@ async function openOnce(kind, { fast = false, last = true } = {}) {
   if (srv.ok && srv.gift && srv.gift.n > 0) {   // подарок от админа: сервер сам решает, выдавать ли гарантированную редкость
     try { const g = await api('gift_take'); if (g.taken) gifted = g.tier; srv.gift = g.n > 0 ? { tier: g.tier, n: g.n } : null; } catch (e) {}
   }
-  const kw = cleanKw(S.kw), tier = gifted != null ? gifted : pickTier(kind), res = generate(tier, { mode: S.mode, kw: gifted != null ? '' : kw, avoid: new Set(S.inv) });
+  const kw = '', tier = gifted != null ? gifted : pickTier(kind), res = generate(tier, { mode: S.mode, kw, avoid: new Set(S.inv) });
   if (S.epic > 0) S.epic--;
   hap('i', 'soft');
   await reveal(res, fast);
@@ -1424,7 +1422,7 @@ async function doOpen(kind) {
   const why = whyNot(kind); if (why) { toast(why); hap('n', 'warning'); return; }
   if (kind === 'coin') S.coins -= ROLL_COST; else if (kind === 'free') S.freeAt = Date.now() + freeCd();
   rolling = true; setButtons(); renderWallet(); if (document.activeElement) document.activeElement.blur();
-  const kw = cleanKw(S.kw);
+  const kw = '';
   const r = await openOnce(kind);
   save(); rolling = false; renderAll(); checkAch(); syncSoon();
   if (kw && r.res.tier < r.want) toast('Твоё слово ограничивает редкость. Убери его для более крутых имён', 3200);
@@ -2059,9 +2057,6 @@ $('#freeBtn').addEventListener('click', () => doOpen('free'));
 $('#premBtn').addEventListener('click', openPremium);
 
 /* keyword */
-$('#kw').value = S.kw;
-$('#kw').addEventListener('input', e => { S.kw = e.target.value.replace(/[^\p{L}\p{N}]/gu, ''); e.target.value = S.kw; save(); });
-if (tuser && tuser.first_name && cleanKw(tuser.first_name).length >= 3) { const mb = $('#myName'); mb.hidden = false; mb.addEventListener('click', e => { e.preventDefault(); S.kw = cleanKw(tuser.first_name); $('#kw').value = S.kw; save(); hap('s'); toast(`Ключ: ${S.kw}`); }); }
 
 /* appraise (lives on the "more" tab) */
 document.addEventListener('input', e => {
