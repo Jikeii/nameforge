@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#090a12">
+<meta name="theme-color" content="#040406">
 <title>UsernameDrop</title>
 <script>
 /* Старый адрес на GitHub Pages ведёт на основной (Cloudflare), вместе с данными Telegram из адреса. */
@@ -13,14 +13,14 @@ if (/github\.io$/.test(location.hostname)) location.replace('https://usernamedro
 <style>
 @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 :root{
-  --bg:#090a12; --s1:#14172e; --s2:#1c2040; --s3:#262b52; --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.14);
+  --bg:#040406; --s1:#0e0f15; --s2:#15161e; --s3:#1f212c; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.13);
   --text:#f4f6ff; --muted:#8d94b9; --dim:#5d6489;
   --acc:#ff5a3c; --acc2:#ff7d4a; --acc-edge:#b83219;
   --gold:#ffbf3a; --ok:#2fd38a; --bad:#ff5a6e;
   --c-rgb:139,151,179;
   --font:"SF Pro Display","Segoe UI Variable Display",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
-  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sat:calc(env(safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)); --sab:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font)}
@@ -37,10 +37,11 @@ button:disabled{cursor:default}
 
 /* ---------- background ---------- */
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:
-  radial-gradient(120% 60% at 50% -10%,rgba(var(--c-rgb),.26),transparent 62%),
-  radial-gradient(80% 50% at 100% 100%,rgba(70,60,160,.18),transparent 70%),var(--bg);transition:background .9s}
-.bg::after{content:"";position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+  radial-gradient(120% 55% at 50% -12%,rgba(var(--c-rgb),.2),transparent 62%),
+  radial-gradient(80% 45% at 50% 115%,rgba(86,64,190,.2),transparent 70%),
+  radial-gradient(50% 30% at 100% 40%,rgba(30,110,160,.08),transparent 70%),var(--bg);transition:background .9s}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
 #app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(10px + var(--sat)) 14px calc(112px + var(--sab))}
 
 /* ---------- top bar ---------- */
@@ -122,7 +123,7 @@ button:disabled{cursor:default}
 @keyframes spin{to{--ang:360deg}}
 @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
 .card.reveal{animation:cardIn .9s var(--ease)}
-@keyframes cardIn{0%{transform:translateY(22px) scale(.93) rotateX(12deg);filter:brightness(2.2) blur(3px);opacity:.4}45%{transform:translateY(-4px) scale(1.03);filter:brightness(1.3) blur(0)}100%{transform:none;filter:none;opacity:1}}
+@keyframes cardIn{0%{transform:translateY(22px) scale(.93);filter:brightness(1.8);opacity:.45}45%{transform:translateY(-4px) scale(1.03);filter:brightness(1.25)}100%{transform:none;filter:none;opacity:1}}
 .card.shake{animation:shake .5s}
 @keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 .card.rolling{border-color:rgba(var(--c-rgb),.55)}
@@ -148,9 +149,9 @@ button:disabled{cursor:default}
 .card.sold .uname .nm{text-decoration:line-through;text-decoration-thickness:3px;opacity:.5}
 .uname .ch{display:inline-block;min-width:.6em;text-align:center}
 .uname .ch.sc{color:rgba(255,255,255,.28)}
-.uname .ch.lk{color:#fff;text-shadow:0 0 24px rgba(var(--c-rgb),.6);animation:lock .38s var(--ease)}
+.uname .ch.lk{color:#fff;animation:lock .32s var(--ease)}
 .uname .ch.lk.n{color:rgba(255,255,255,.5)}
-@keyframes lock{0%{transform:translateY(-.22em) scale(1.35);filter:blur(5px);opacity:.3}100%{transform:none;filter:none;opacity:1}}
+@keyframes lock{0%{transform:translateY(-.18em) scale(1.3);opacity:.35}100%{transform:none;opacity:1}}
 .prog{height:3px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin:7px 0 0;opacity:0;transition:opacity .25s}
 .card.rolling .prog{opacity:1}
 .prog i{display:block;height:100%;width:0;background:rgb(var(--c-rgb));box-shadow:0 0 12px rgb(var(--c-rgb))}
@@ -269,7 +270,7 @@ button:disabled{cursor:default}
 .lrow .pt{font-weight:800}
 
 /* ---------- shop ---------- */
-.hero{position:relative;overflow:hidden;border-radius:22px;padding:18px;background:linear-gradient(150deg,#2a2150,#171a3a 60%);border:1px solid var(--line2)}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:18px;background:linear-gradient(150deg,#1d1a33,#0d0e14 62%);border:1px solid var(--line2)}
 .hero .big{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
 .hero .big b{font-size:38px;font-weight:900;letter-spacing:-.03em}
 .hero .big .cur{width:40px;height:40px}
@@ -365,7 +366,7 @@ button:disabled{cursor:default}
 
 /* ---------- tabbar / sheet / toast ---------- */
 .tabbar{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sab));width:min(456px,calc(100% - 20px));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:24px;
-  background:rgba(18,20,40,.86);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--line2);box-shadow:0 18px 40px -16px #000}
+  background:rgba(9,10,15,.88);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--line2);box-shadow:0 18px 40px -16px #000}
 .tb{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 7px;border-radius:18px;font-size:11px;font-weight:700;color:var(--muted);transition:.3s var(--ease)}
 .tb .ic{width:23px;height:23px;transition:transform .3s var(--ease)}
 .tb.on{color:#fff;background:var(--s3)}
@@ -401,9 +402,9 @@ button:disabled{cursor:default}
 .res small{color:rgb(var(--c-rgb));font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
 .res .sd{color:var(--gold);display:inline-flex;align-items:center;gap:4px;font-size:13px}
 
-#toast{position:fixed;z-index:80;left:50%;bottom:calc(96px + var(--sab));transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:11px 16px;border-radius:14px;font-size:13.5px;font-weight:600;background:#262b52;border:1px solid var(--line2);box-shadow:0 12px 30px -10px #000;transition:.35s var(--ease);max-width:calc(100% - 40px);text-align:center}
+#toast{position:fixed;z-index:80;left:50%;bottom:calc(96px + var(--sab));transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:11px 16px;border-radius:14px;font-size:13.5px;font-weight:600;background:var(--s3);border:1px solid var(--line2);box-shadow:0 12px 30px -10px #000;transition:.35s var(--ease);max-width:calc(100% - 40px);text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#banner{position:fixed;z-index:90;left:50%;top:calc(12px + var(--sat));transform:translate(-50%,-140%);width:min(420px,calc(100% - 28px));padding:14px 16px;border-radius:18px;background:#262b52;border:1px solid var(--line2);box-shadow:0 20px 50px -14px rgba(0,0,0,.8);transition:transform .6s var(--ease);display:flex;align-items:center;gap:12px;pointer-events:none}
+#banner{position:fixed;z-index:90;left:50%;top:calc(12px + var(--sat));transform:translate(-50%,-140%);width:min(420px,calc(100% - 28px));padding:14px 16px;border-radius:18px;background:var(--s3);border:1px solid var(--line2);box-shadow:0 20px 50px -14px rgba(0,0,0,.8);transition:transform .6s var(--ease);display:flex;align-items:center;gap:12px;pointer-events:none}
 #banner.on{transform:translate(-50%,0)}
 #banner .bi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--s3);font-weight:900;font-size:18px;color:var(--gold)}
 #banner b{display:block;font-size:15px}#banner small{color:#c3c8ee;font-size:12.5px}
@@ -427,6 +428,37 @@ button:disabled{cursor:default}
 .gate .steps i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--s3);font-weight:800;font-size:13px;flex:none}
 .offline{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:rgba(255,90,110,.12);border:1px solid rgba(255,90,110,.4);font-size:13px;color:#ffc2ca;display:none}
 .offline.on{display:block}
+/* ---------- games ---------- */
+.gcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--s1);border:1px solid var(--line);width:100%;text-align:left;margin-bottom:10px;transition:transform .1s}
+.gcard:active{transform:scale(.985)}
+.gcard .gi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--s3);color:#fff}
+.gcard b{display:block;font-size:16px}.gcard small{color:var(--muted);font-size:13px;line-height:1.35}
+.slot{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--s1);border:1px dashed var(--line2);width:100%;text-align:left;min-height:68px}
+.slot.on{border-style:solid;border-left:4px solid rgb(var(--c-rgb))}
+.slot b{display:block;font-size:17px;letter-spacing:-.02em}.slot small{color:rgb(var(--c-rgb));font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:11.5px}
+.slot.empty small{color:var(--muted);text-transform:none;font-size:13px;letter-spacing:0;font-weight:600}
+.dial{position:relative;width:230px;height:230px;margin:16px auto 6px}
+.dial svg{width:100%;height:100%}
+.dial .hand{transform-origin:115px 115px;transition:transform 3.4s cubic-bezier(.12,.7,.12,1)}
+.dial .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.dial .mid b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em}
+.dial .mid small{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tgt{display:flex;gap:8px;margin:12px 0}
+.tgt button{flex:1;padding:11px 8px;border-radius:14px;background:var(--s1);border:1px solid var(--line);font-weight:700;font-size:13.5px;color:var(--muted);transition:.2s}
+.tgt button.on{background:var(--s3);color:#fff;border-color:var(--line2)}
+.tgt button i{display:block;width:8px;height:8px;border-radius:50%;background:rgb(var(--c-rgb));margin:0 auto 6px;box-shadow:0 0 8px rgb(var(--c-rgb))}
+.tgt button small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.wheelbox{position:relative;width:290px;height:290px;margin:14px auto}
+.wheelbox svg{width:100%;height:100%;transition:transform 4.6s cubic-bezier(.12,.7,.1,1)}
+.wheelbox .ptr{position:absolute;left:50%;top:-8px;margin-left:-13px;width:26px;height:34px;z-index:2;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.wheelbox .hub{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--s2);border:3px solid var(--line2);display:grid;place-items:center;z-index:2}
+.coinwrap{perspective:700px;display:grid;place-items:center;height:150px}
+.bigcoin{width:112px;height:112px;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.bigcoin .f{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;font-weight:900;font-size:30px;color:#4a2c00;border:5px solid #b9770f;background:radial-gradient(circle at 35% 30%,#fff3b0,#f5b53b 55%,#c98512)}
+.bigcoin .b{transform:rotateY(180deg)}
+.stakes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stakes button{flex:1;min-width:58px;height:42px;border-radius:12px;background:var(--s1);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--muted)}
+.stakes button.on{background:var(--s3);color:#fff;border-color:var(--line2)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -474,6 +506,7 @@ button:disabled{cursor:default}
 </defs></svg>
 
 <div class="bg" id="bg"></div>
+<canvas id="sky"></canvas>
 <div id="flash"></div>
 <canvas id="fx"></canvas>
 <div id="banner"><div class="bi" id="banI">1</div><div><b id="banT"></b><small id="banS"></small></div></div>
@@ -770,10 +803,47 @@ try {
 if (!API && /\.workers\.dev$/.test(location.hostname)) API = location.origin;
 
 try { if (tg) { tg.ready(); tg.expand(); tg.disableVerticalSwipes && tg.disableVerticalSwipes();
-  tg.setHeaderColor && tg.setHeaderColor('#090a12'); tg.setBackgroundColor && tg.setBackgroundColor('#090a12'); } } catch (e) {}
+  tg.setHeaderColor && tg.setHeaderColor('#040406'); tg.setBackgroundColor && tg.setBackgroundColor('#040406'); } } catch (e) {}
 const H = tg && tg.HapticFeedback;
 let lastHap = 0;
 const hap = (k, v) => { try { if (!H || !S.set.haptic) return; if (k === 's') { const n = performance.now(); if (n - lastHap < 45) return; lastHap = n; H.selectionChanged(); } else if (k === 'n') H.notificationOccurred(v); else H.impactOccurred(v); } catch (e) {} };
+/* ---------- звуки: синтез на лету, без файлов ---------- */
+const SND = (() => {
+  let ctx = null, master = null, lastTick = 0;
+  const on = () => S.set.sound !== false;
+  const init = () => { try { if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); master = ctx.createGain(); master.gain.value = .55; master.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); } catch (e) {} };
+  function tone(f, d = .12, type = 'sine', v = .07, at = 0, to = 0) {
+    if (!ctx || !on()) return;
+    try {
+      const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(Math.max(30, to), t + d);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + d + .03);
+    } catch (e) {}
+  }
+  const PENT = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28];
+  const nf = i => 392 * Math.pow(2, (PENT[Math.min(i, PENT.length - 1)]) / 12);
+  return {
+    init,
+    click() { tone(620, .05, 'triangle', .05); },
+    tick() { const n = performance.now(); if (n - lastTick < 90) return; lastTick = n; tone(1500 + Math.random() * 300, .025, 'square', .018); },
+    lock(i) { tone(nf(i), .16, 'triangle', .06); },
+    hint() { tone(300, .5, 'sawtooth', .03, 0, 900); },
+    win(t) {
+      if (t === 0) tone(330, .2, 'triangle', .07);
+      else if (t === 1) { tone(392, .14, 'triangle', .07); tone(494, .22, 'triangle', .07, .09); }
+      else if (t === 2) [392, 494, 587].forEach((f, i) => tone(f, .24, 'triangle', .07, i * .08));
+      else if (t === 3) { [392, 494, 587, 784].forEach((f, i) => tone(f, .3, 'triangle', .07, i * .08)); tone(1568, .5, 'sine', .03, .35); }
+      else if (t === 4) { [523, 659, 784, 1047].forEach((f, i) => tone(f, .4, 'triangle', .075, i * .09)); [523, 784].forEach(f => tone(f, .9, 'sine', .05, .4)); tone(2093, .6, 'sine', .025, .45); }
+      else { tone(160, 1, 'sawtooth', .05, 0, 1400); [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .5, 'triangle', .08, .5 + i * .09)); [523, 784, 1047].forEach(f => tone(f, 1.2, 'sine', .05, 1)); }
+    },
+    coin() { tone(1250, .08, 'sine', .06); tone(1880, .16, 'sine', .06, .07); },
+    err() { tone(220, .22, 'sawtooth', .05, 0, 110); },
+    whoosh() { tone(180, .7, 'sawtooth', .03, 0, 1100); },
+    spinTick() { tone(900, .03, 'square', .025); },
+  };
+})();
+addEventListener('pointerdown', () => SND.init(), { passive: true });
 const fmt = n => Math.round(n).toLocaleString('ru-RU');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -787,8 +857,8 @@ const pickR = a => a[Math.floor(Math.random() * a.length)];
 /* ---------- state ---------- */
 const LS = 'usernamedrop_v3';
 const fresh = () => ({ v: 3, ts: 0, coins: 600, xp: 0, lvl: 1, rolls: 0, counts: [0,0,0,0,0,0], pity: 0, inv: [], fav: [], top: [], streak: 0, lastClaim: '',
-  freeAt: 0, charm: 0, epic: 0, prem: 0, slots: 0, q: { d: '', p: [0,0,0], c: [0,0,0] }, sold: 0, earned: 0, mode: 'mix', kw: '', hist: [], ach: {}, fl: {},
-  set: { auto: false, autoMax: 0, haptic: true, fast: false, confirm: true }, refSeen: 0, okAt: 0 });
+  freeAt: 0, charm: 0, epic: 0, prem: 0, slots: 0, wheelDay: '', q: { d: '', p: [0,0,0], c: [0,0,0] }, sold: 0, earned: 0, mode: 'mix', kw: '', hist: [], ach: {}, fl: {},
+  set: { auto: false, autoMax: 0, haptic: true, sound: true, fast: false, confirm: true }, refSeen: 0, okAt: 0 });
 let S = fresh();
 const merge = o => { const d = fresh(); const r = Object.assign(d, o); r.set = Object.assign(d.set, (o && o.set) || {}); return r; };
 function bumpTop(a) {
@@ -1017,21 +1087,21 @@ function reveal(res, fast) {
   card.style.setProperty('--c-rgb', '150,156,176');
   f(card, 'tier').textContent = 'Открываем'; f(card, 'traits').innerHTML = ''; f(card, 'score').textContent = '0';
   const rf = card.querySelector('.rf'); rf.style.transition = 'none'; rf.style.strokeDashoffset = 169.65; void rf.getBoundingClientRect(); rf.style.transition = '';
-  nm.innerHTML = [...res.name].map(() => chHTML('_', 'sc')).join(''); fit(card);
+  const spans = [...res.name].map(() => { const e = document.createElement('i'); e.className = 'ch sc'; e.textContent = '_'; return e; });
+  nm.replaceChildren(...spans); fit(card);
   skip = 1; let el = 0, prev = performance.now(), locked = 0, last = 0;
   return new Promise(done => {
     (function tick(now) {
       el += (now - prev) * skip; prev = now;
       const p = Math.min(1, el / dur), lp = Math.max(0, Math.min(1, (p - .4) / .6)), nl = Math.floor(Math.pow(lp, 1.15) * len + (lp >= 1 ? 1 : 0));
       bar.style.width = (p * 100) + '%';
-      if (nl > locked) { locked = Math.min(len, nl); hap('i', 'light'); }
-      if (now - last > 60 || locked >= len) {
-        last = now; let h = '';
-        for (let k = 0; k < len; k++) h += k < locked ? chHTML(res.name[k], 'lk') : chHTML(CH[Math.floor(Math.random() * CH.length)], 'sc');
-        nm.innerHTML = h;
+      if (nl > locked) {
+        for (let k = locked; k < Math.min(len, nl); k++) { const e = spans[k]; e.className = 'ch lk' + (/[\d_]/.test(res.name[k]) ? ' n' : ''); e.textContent = res.name[k]; SND.lock(k); }
+        locked = Math.min(len, nl); hap('i', 'light');
       }
+      if (now - last > 70) { last = now; SND.tick(); for (let k = locked; k < len; k++) spans[k].textContent = CH[Math.floor(Math.random() * CH.length)]; }
       if (res.tier >= 2 && p > .55 && !card.classList.contains('hint')) {
-        card.style.setProperty('--c-rgb', TIERS[res.tier].rgb); card.classList.add('hint'); hap('i', 'medium'); setAmbient(res.tier);
+        card.style.setProperty('--c-rgb', TIERS[res.tier].rgb); card.classList.add('hint'); hap('i', 'medium'); setAmbient(res.tier); SND.hint();
       }
       if (p >= 1) { card.classList.remove('hint'); return done(); }
       requestAnimationFrame(tick);
@@ -1074,7 +1144,7 @@ async function openOnce(kind, { fast = false, last = true } = {}) {
   const t = res.tier, auto = autoOn(res), day = dayKey(); let value = 0;
   if (auto) { value = priceOf(res, day, isVip()); S.coins += value; S.sold++; S.earned += value; ensureDaily(); qAdd(2); }
   else S.inv.unshift(res.name);
-  paint(card, res, { animate: last || !fast }); setAmbient(t);
+  paint(card, res, { animate: last || !fast }); setAmbient(t); if (last || t >= 2) SND.win(t);
   if (auto) { f(card, 'stamp').textContent = 'АВТОПРОДАЖА'; }
   if (last || t >= 3) {
     const r = card.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .3, t); flash(t);
@@ -1129,7 +1199,7 @@ function sellNames(names, origin) {
   ensureDaily(); S.coins += c; S.sold += k; S.earned += c; qAdd(2, k);
   $$('.card').forEach(cd => { if (names.includes(cd.dataset.n) && !cd.classList.contains('nosell')) cd.classList.add('sold'); });
   const [x, y] = centerOf(origin); flyTo(x, y, $('#walCoin'), Math.min(10, 3 + Math.floor(k * 1.5)), 'coin');
-  hap('n', 'success'); toast(`Продано ${k}: +${fmt(c)} монет`);
+  hap('n', 'success'); SND.coin(); toast(`Продано ${k}: +${fmt(c)} монет`);
   save(); renderAll(); checkAch(); return k;
 }
 
@@ -1156,10 +1226,15 @@ function checkAch() {
   for (const a of ACH) {
     if (S.ach[a.id] || a.n() < a.g) continue;
     S.ach[a.id] = 1; S.coins += a.r; any = true;
-    setTimeout(() => { banner(IC('check', 'lg'), a.t, `Достижение: +${fmt(a.r)} монет`); hap('n', 'success'); }, 600);
+    setTimeout(() => { banner(IC('check', 'lg'), a.t, `Достижение: +${fmt(a.r)} монет`); hap('n', 'success'); SND.win(3); }, 600);
   }
   if (any) { save(); renderWallet(); }
 }
+
+let pressing = false;
+addEventListener('pointerdown', () => { pressing = true; }, { passive: true });
+addEventListener('pointerup', () => { setTimeout(() => { pressing = false; }, 250); }, { passive: true });
+addEventListener('pointercancel', () => { pressing = false; }, { passive: true });
 
 /* ---------- renders: drop ---------- */
 const MODES = [['mix','Микс'],['words','Слова'],['sound','Звучные'],['game','Гейм'],['aes','Эстетик']];
@@ -1174,12 +1249,14 @@ function setButtons() {
   $('#openBtn').style.filter = !rolling && cant ? 'saturate(.5) brightness(.85)' : '';
   $('#x5Btn').disabled = rolling; $('#freeBtn').disabled = rolling; $('#premBtn').disabled = rolling;
   $('#freeBtn').classList.toggle('ready', free); $('#freeTxt').textContent = free ? 'Забрать' : timeLeft(S.freeAt - Date.now());
-  $('#premBtn').innerHTML = `<span>Премиум</span><b>${S.prem > 0 ? 'в запасе ×' + S.prem : STAR + STAR_COST.premium}</b>`;
+  const pb = `<span>Премиум</span><b>${S.prem > 0 ? 'в запасе ×' + S.prem : STAR + STAR_COST.premium}</b>`;
+  if (setButtons._pb !== pb) { setButtons._pb = pb; $('#premBtn').innerHTML = pb; }   // не пересобираем каждую секунду: иначе тап может потеряться
   renderGift();
 }
 function renderGift() {
   const g = $('#giftRow'), d = dailyReady(), q = questsReady();
   g.hidden = !(d || q);
+  const key = d + '|' + q; if (renderGift._k === key) return; renderGift._k = key;
   if (!g.hidden) g.innerHTML = `<span class="ic" style="color:var(--gold)">${IC('gift', 'lg')}</span><span class="tx"><b>${d ? 'Бонус дня готов' : 'Задание выполнено'}</b><small>${d ? 'Забери награду за вход' : 'Забери награду за задание'}</small></span><span class="lim">Забрать</span>`;
 }
 function renderChips() { $('#styleChips').innerHTML = MODES.map(([k, l]) => `<button class="chip ${S.mode === k ? 'on' : ''}" data-mode="${k}">${l}</button>`).join(''); }
@@ -1346,6 +1423,7 @@ function renderMore() {
       <div class="menu">
         <button class="mrow" data-act="openDaily"><span class="ico" style="color:var(--gold)">${IC('gift')}</span><span class="tx"><b>Бонусы и задания</b><small>${nb ? 'Есть награды, забери' : 'Серия ' + S.streak + ' дн.'}</small></span><span class="go">${IC('chev', 'sm')}</span></button>
         <button class="mrow" data-act="moreGo" data-v="ach"><span class="ico">${IC('trophy')}</span><span class="tx"><b>Достижения</b><small>${done} из ${ACH.length}</small></span><span class="go">${IC('chev', 'sm')}</span></button>
+        <button class="mrow" data-act="moreGo" data-v="games"><span class="ico" style="color:var(--acc2)">${IC('bolt')}</span><span class="tx"><b>Мини-игры</b><small>Апгрейд, колесо удачи, монетка</small></span><span class="go">${IC('chev', 'sm')}</span></button>
         <button class="mrow" data-act="moreGo" data-v="appr"><span class="ico">${IC('search')}</span><span class="tx"><b>Оценить юзернейм</b><small>Редкость и цена любого имени</small></span><span class="go">${IC('chev', 'sm')}</span></button>
         <button class="mrow" data-act="invite"><span class="ico">${IC('users')}</span><span class="tx"><b>Пригласить друга</b><small>+300 монет вам обоим</small></span><span class="go">${IC('chev', 'sm')}</span></button>
         <button class="mrow" data-act="moreGo" data-v="set"><span class="ico">${IC('gear')}</span><span class="tx"><b>Настройки</b><small>Автопродажа, вибрация, анимации</small></span><span class="go">${IC('chev', 'sm')}</span></button>
@@ -1367,8 +1445,9 @@ function renderMore() {
     h = back('Настройки') + sw('auto', 'Автопродажа', 'Новые имена выбранной редкости продаются сразу, как выпали') +
       `<div class="opts" style="margin:-2px 0 12px">${AUTO_LBL.map((l, i) => `<button class="opt ${S.set.autoMax === i ? 'on' : ''}" data-act="autoMax" data-v="${i}">${l}</button>`).join('')}</div>
       <p class="note" style="margin-top:-4px">Закреплённые сердечком имена автопродажа не трогает. Эпические и выше не продаются автоматически никогда.</p>` +
-      sw('haptic', 'Вибрация', 'Отклик при открытии и покупках') + sw('fast', 'Быстрые анимации', 'Короткое раскрытие имён и без конфетти') + sw('confirm', 'Подтверждать массовую продажу', 'Спрашивать перед продажей пачки имён');
+      sw('sound', 'Звуки', 'Звуки открытия, продажи и мини-игр') + sw('haptic', 'Вибрация', 'Отклик при открытии и покупках') + sw('fast', 'Быстрые анимации', 'Короткое раскрытие имён и без конфетти') + sw('confirm', 'Подтверждать массовую продажу', 'Спрашивать перед продажей пачки имён');
   } else if (moreView === 'admin') h = back('Админ-панель') + renderAdmin();
+  else if (moreView.startsWith('g')) h = gamesHTML(moreView);
   body.innerHTML = h;
   if (moreView === 'appr') { initCard($('#apCard')); }
 }
@@ -1571,6 +1650,7 @@ document.addEventListener('click', async e => {
 
 /* tabs */
 function refreshActive() {
+  if (pressing || $('#sheet').classList.contains('on')) { clearTimeout(refreshActive._t); refreshActive._t = setTimeout(refreshActive, 500); return; }   // не перерисовываем под пальцем
   const t = $('.tab.active').id.slice(4);
   if (t === 'inv') renderInv(); else if (t === 'top') renderTop(); else if (t === 'shop') renderShop(); else if (t === 'more' && moreView === 'main') renderMore();
   renderBuffs(); renderGift && renderGift();
@@ -1581,6 +1661,7 @@ function showTab(t) {
   if (t === 'inv') renderInv(); if (t === 'top') { renderTop(); syncServer(); } if (t === 'shop') { renderShop(); syncServer(); }
   if (t === 'more') { moreView = 'main'; renderMore(); syncServer(); } if (t === 'drop') requestAnimationFrame(() => fit(card));
 }
+document.addEventListener('click', e => { if (e.target.closest('.btn,.tb,.chip,.mini3,.openbtn,.price,.pack,.mrow,.gcard,.opt,.sw,.stakes button,.tgt button,.slot')) SND.click(); });
 $('#tabbar').addEventListener('click', e => { const b = e.target.closest('.tb'); if (b) showTab(b.dataset.tab); });
 $('#meBtn').addEventListener('click', () => showTab('more')); $('#walCoin').addEventListener('click', () => showTab('inv')); $('#walStar').addEventListener('click', () => showTab('shop'));
 $('#rulesBtn').addEventListener('click', openRules); $('#shade').addEventListener('click', () => sheet(false));
@@ -1603,10 +1684,175 @@ document.addEventListener('input', e => {
   if (ok) { const a = analyze(v); paint(ac, a, { animate: ac.dataset.n !== v }); setAmbient(a.tier); $('#apPrice').innerHTML = `Рыночная цена сегодня: ${COIN} <b>${fmt(priceOf(a, dayKey(), isVip()))}</b>. Свободно ли имя, покажет Telegram.`; }
 });
 
+
+/* ---------- звёздное небо на фоне ---------- */
+(function sky() {
+  const cv = $('#sky'), c = cv.getContext('2d'); let W = 0, Hh = 0, stars = [], last = 0, still = false;
+  function size() {
+    const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; Hh = innerHeight; cv.width = W * d; cv.height = Hh * d; c.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.min(120, Math.round(W * Hh / 8000));
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * Hh, r: Math.random() * 1.2 + .3, s: Math.random() * .16 + .03, a: Math.random() * 6.28, t: Math.random() * .025 + .005, c: Math.random() < .2 ? '255,214,170' : '190,205,255' }));
+    still = false;
+  }
+  size(); addEventListener('resize', size);
+  (function frame(ts) {
+    requestAnimationFrame(frame);
+    if (document.hidden || ts - last < 33 || (quick() && still)) return; last = ts; still = quick();
+    c.clearRect(0, 0, W, Hh);
+    for (const s of stars) {
+      if (!quick()) { s.y -= s.s; if (s.y < -2) { s.y = Hh + 2; s.x = Math.random() * W; } s.a += s.t; }
+      c.fillStyle = `rgba(${s.c},${.22 + .55 * (Math.sin(s.a) * .5 + .5)})`; c.beginPath(); c.arc(s.x, s.y, s.r, 0, 6.3); c.fill();
+    }
+  })(0);
+})();
+
+/* ---------- мини-игры ---------- */
+const G = { up: { sel: null, d: 1, busy: false, ang: 0 }, wheel: { busy: false, rot: 0 }, flip: { stake: 100, side: 'o', busy: false, rot: 0 } };
+const rnd2 = (a, b) => a + Math.random() * (b - a);
+const baseVal = a => { const lo = TIERS[a.tier].min, hi = a.tier < 5 ? TIERS[a.tier + 1].min - 1 : 100; return BASE_PRICE[a.tier] * (0.9 + 0.2 * Math.max(0, Math.min(1, (a.score - lo) / Math.max(1, hi - lo)))); };
+const upChance = (name, t) => Math.max(.04, Math.min(.8, baseVal(an(name)) / BASE_PRICE[t] * .9));
+const upOptions = name => [1, 2].filter(d => an(name).tier + d <= 5);
+const backBtn = to => `<button class="back" data-act="moreGo" data-v="${to}">${IC('back', 'sm')}Назад</button>`;
+
+function gamesHTML(view) {
+  if (view === 'games') return backBtn('main') + `<h1 class="h1">Мини-игры</h1><p class="sub">Играют на монетах и именах. Звёзды в мини-играх не участвуют.</p>
+    <button class="gcard" data-act="gameGo" data-v="g_up"><span class="gi">${IC('up', 'lg')}</span><span><b>Апгрейд</b><small>Поставь имя на шанс получить редкость выше. Проиграешь, и имя сгорит.</small></span></button>
+    <button class="gcard" data-act="gameGo" data-v="g_wheel"><span class="gi">${IC('gift', 'lg')}</span><span><b>Колесо удачи</b><small>Бесплатный прокрут раз в день: монеты, свободное открытие, талисман.</small></span></button>
+    <button class="gcard" data-act="gameGo" data-v="g_flip"><span class="gi"><svg class="cur" style="width:30px;height:30px"><use href="#i-coin"/></svg></span><span><b>Монетка</b><small>Угадай сторону и получи удвоенную ставку.</small></span></button>`;
+  if (view === 'g_up') return upHTML();
+  if (view === 'g_wheel') return wheelHTML();
+  if (view === 'g_flip') return flipHTML();
+  return backBtn('main');
+}
+
+/* ----- апгрейд ----- */
+function upHTML() {
+  const g = G.up; if (g.sel && (!S.inv.includes(g.sel) || S.fav.includes(g.sel))) g.sel = null;
+  const sel = g.sel, a = sel && an(sel), opts = sel ? upOptions(sel) : [];
+  if (sel && !opts.includes(g.d)) g.d = opts[0] || 1;
+  const t = sel ? a.tier + g.d : 0, p = sel && opts.length ? upChance(sel, t) : 0, C = 2 * Math.PI * 90;
+  return backBtn('games') + `<h1 class="h1">Апгрейд</h1><p class="sub">Поставь имя и выбери цель. Выиграешь: получишь новое имя выше редкостью. Проиграешь: имя исчезнет.</p>
+    ${sel ? `<button class="slot on" style="--c-rgb:${TIERS[a.tier].rgb}" data-act="upPick"><span><b>@${esc(sel)}</b><small>${TIERS[a.tier].ru} · ${a.score}</small></span><span class="mut" style="margin-left:auto;font-size:13px">Сменить</span></button>`
+      : `<button class="slot empty" data-act="upPick"><span><small>Выбери имя со склада</small></span></button>`}
+    ${sel && opts.length ? `<div class="tgt">${opts.map(d => `<button class="${g.d === d ? 'on' : ''}" style="--c-rgb:${TIERS[a.tier + d].rgb}" data-act="upTier" data-d="${d}"><i></i>${TIERS[a.tier + d].ru}<small>шанс ${Math.round(upChance(sel, a.tier + d) * 100)}%</small></button>`).join('')}</div>` : ''}
+    ${sel && !opts.length ? `<div class="note">Мифическое имя выше не прокачать.</div>` : ''}
+    <div class="dial"><svg viewBox="0 0 230 230"><circle cx="115" cy="115" r="90" fill="none" stroke="rgba(255,90,110,.35)" stroke-width="22"/>
+      <circle cx="115" cy="115" r="90" fill="none" stroke="#2fd38a" stroke-width="22" stroke-dasharray="${(p * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 115 115)"/>
+      <circle cx="115" cy="115" r="70" fill="#0e0f15" stroke="rgba(255,255,255,.08)"/>
+      <g class="hand" id="upHand" style="transform:rotate(${g.ang}deg)"><polygon points="115,6 105,28 125,28" fill="#fff"/><rect x="113" y="28" width="4" height="40" rx="2" fill="#fff" opacity=".85"/></g></svg>
+      <div class="mid"><div><b>${sel && opts.length ? Math.round(p * 100) + '%' : '—'}</b><small>шанс</small></div></div></div>
+    <button class="btn red wide" style="height:56px;font-size:17px" data-act="upRun" ${!sel || !opts.length || g.busy ? 'disabled' : ''}>Апгрейд</button>
+    <div class="note">Шанс считается по цене имён: чем выше цель, тем он меньше. Закреплённые сердечком имена выбрать нельзя.</div>`;
+}
+function openUpPicker() {
+  const list = S.inv.filter(n => !S.fav.includes(n) && an(n).tier < 5).map(an).sort((x, y) => y.tier - x.tier || y.score - x.score).slice(0, 40);
+  $('#sheetBody').innerHTML = `<h1 class="h1">Что прокачиваем?</h1>` + (list.length
+    ? list.map(a => `<button class="res" style="--c-rgb:${TIERS[a.tier].rgb};width:100%;text-align:left" data-act="upSel" data-n="${a.name}"><span>@${esc(a.name)}</span><small>${TIERS[a.tier].ru}</small></button>`).join('')
+    : `<p class="sub">На складе нет подходящих имён. Открой несколько или открепи сердечко.</p>`);
+  sheet(true);
+}
+async function upRun() {
+  const g = G.up, name = g.sel; if (!name || g.busy || !S.inv.includes(name)) return;
+  const src = an(name), t = src.tier + g.d, p = upChance(name, t), win = Math.random() < p, m = 6;
+  const a = win ? rnd2(Math.min(m, p * 180), Math.max(p * 360 - m, p * 180)) : rnd2(Math.min(360 * p + m, 360 - m), 360 - m);
+  const final = g.ang - (g.ang % 360) + 360 * 5 + a; g.ang = final; g.busy = true;
+  const hand = $('#upHand'); if (hand) hand.style.transform = `rotate(${final}deg)`;
+  SND.whoosh(); let at = 0; for (let i = 0; i < 34; i++) { at += 60 + i * 7; setTimeout(() => SND.spinTick(), at); }
+  $('[data-act=upRun]') && ($('[data-act=upRun]').disabled = true);
+  await sleep(3600);
+  S.inv = S.inv.filter(x => x !== name); S.fav = S.fav.filter(x => x !== name); g.sel = null; g.busy = false;
+  if (win) {
+    let res; for (let k = 0; k < 4; k++) { res = generate(t, { mode: 'mix', avoid: new Set(S.inv) }); if (res && res.tier >= t) break; }
+    S.inv.unshift(res.name); AC.set(res.name, res); bumpTop(res); xpGain(8 + t * 6); save(); renderAll(); checkAch();
+    SND.win(res.tier); hap('n', 'success'); burst(innerWidth / 2, innerHeight * .4, res.tier); flash(res.tier);
+    $('#sheetBody').innerHTML = `<h1 class="h1">Апгрейд удался</h1><div class="slot on" style="--c-rgb:${TIERS[res.tier].rgb}"><span><b>@${esc(res.name)}</b><small>${TIERS[res.tier].ru} · ${res.score}</small></span></div>
+      <p class="sub" style="margin-top:12px">Имя @${esc(name)} превратилось в новое. Оно уже на складе.</p><button class="btn red wide" data-act="close">Отлично</button>`;
+    sheet(true);
+  } else {
+    save(); renderAll(); SND.err(); hap('n', 'error'); toast(`Не повезло: @${name} сгорело`, 3000);
+  }
+  if (moreView === 'g_up') renderMore();
+}
+
+/* ----- колесо удачи ----- */
+const WHEEL = [
+  { t: '50', c: 50, w: 22 }, { t: '150', c: 150, w: 18 }, { t: 'Открытие', f: 1, w: 12 }, { t: '250', c: 250, w: 14 },
+  { t: '100', c: 100, w: 20 }, { t: 'Талисман', ch: 5, w: 8 }, { t: '500', c: 500, w: 5 }, { t: '1000', c: 1000, w: 1 },
+];
+const wheelDone = () => S.wheelDay === dayKey();
+function wheelHTML() {
+  const R = 140, cx = 145, cy = 145, n = WHEEL.length, seg = 360 / n, pt = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+  const paths = WHEEL.map((w, i) => {
+    const a0 = i * seg, a1 = (i + 1) * seg, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), mid = a0 + seg / 2, [tx, ty] = pt(mid, 98);
+    const fill = w.c === 1000 ? '#a8730d' : i % 2 ? '#262a3a' : '#171923';
+    return `<path d="M${cx} ${cy} L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${fill}" stroke="rgba(255,255,255,.08)"/>
+      <g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${mid})"><text text-anchor="middle" dy="5" fill="#fff" font-size="${w.t.length > 5 ? 12 : 19}" font-weight="800" font-family="inherit">${w.t}</text>${w.c ? `<use href="#i-coin" x="-8" y="10" width="16" height="16"/>` : ''}</g>`;
+  }).join('');
+  return backBtn('games') + `<h1 class="h1">Колесо удачи</h1><p class="sub">Один бесплатный прокрут в день. Призы: монеты, бесплатное открытие, Талисман удачи.</p>
+    <div class="wheelbox"><svg viewBox="0 0 290 290" id="wheelSvg" style="transform:rotate(${G.wheel.rot}deg)">${paths}<circle cx="145" cy="145" r="143" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/></svg>
+      <svg class="ptr" viewBox="0 0 26 34"><path d="M13 34 1 6A13 13 0 0 1 25 6z" fill="#ff5a3c" stroke="#fff" stroke-width="2"/></svg><div class="hub">${IC('star', 'lg')}</div></div>
+    <button class="btn red wide" style="height:56px;font-size:17px" data-act="wheelSpin" ${wheelDone() || G.wheel.busy ? 'disabled' : ''}>${wheelDone() ? 'Приходи завтра' : 'Крутить'}</button>
+    <div class="note">Шанс 1% выбить 1000 монет, 5% на 500. Колесо обновляется каждый день.</div>`;
+}
+async function wheelSpin() {
+  const gw = G.wheel; if (gw.busy || wheelDone()) return;
+  let r = Math.random() * WHEEL.reduce((a, w) => a + w.w, 0), idx = 0; for (let i = 0; i < WHEEL.length; i++) { if ((r -= WHEEL[i].w) < 0) { idx = i; break; } }
+  const seg = 360 / WHEEL.length, need = ((360 - (idx * seg + seg / 2) + rnd2(-seg * .3, seg * .3)) % 360 + 360) % 360;
+  const final = gw.rot - (gw.rot % 360) + 360 * 6 + need; gw.rot = final; gw.busy = true; S.wheelDay = dayKey(); save();
+  const svg = $('#wheelSvg'); if (svg) svg.style.transform = `rotate(${final}deg)`;
+  SND.whoosh(); let at = 0; for (let i = 0; i < 40; i++) { at += 55 + i * 6; setTimeout(() => SND.spinTick(), at); }
+  $('[data-act=wheelSpin]') && ($('[data-act=wheelSpin]').disabled = true);
+  await sleep(4800);
+  const w = WHEEL[idx]; gw.busy = false; let txt = '';
+  if (w.c) { S.coins += w.c; txt = `+${fmt(w.c)} монет`; const [x, y] = centerOf($('.wheelbox')); flyTo(x, y, $('#walCoin'), Math.min(10, 3 + w.c / 120), 'coin'); SND.coin(); }
+  else if (w.f) { S.freeAt = 0; txt = 'Бесплатное открытие готово'; SND.win(2); }
+  else { S.charm += w.ch; txt = `Талисман удачи на ${w.ch} открытий`; SND.win(2); }
+  hap('n', 'success'); if (w.c >= 500) { burst(innerWidth / 2, innerHeight * .45, 4); SND.win(4); }
+  banner(IC('gift', 'lg'), 'Колесо удачи', txt); save(); renderAll(); if (moreView === 'g_wheel') renderMore();
+}
+
+/* ----- монетка ----- */
+function flipHTML() {
+  const g = G.flip;
+  return backBtn('games') + `<h1 class="h1">Монетка</h1><p class="sub">Выбери сторону и ставку. Угадал: получаешь удвоенную ставку, нет: теряешь её.</p>
+    <div class="coinwrap"><div class="bigcoin" id="bigcoin" style="transform:rotateY(${g.rot}deg)"><div class="f">О</div><div class="f b">Р</div></div></div>
+    <div class="tgt" style="--c-rgb:255,191,58"><button class="${g.side === 'o' ? 'on' : ''}" data-act="flipSide" data-s="o">Орёл</button><button class="${g.side === 'r' ? 'on' : ''}" data-act="flipSide" data-s="r">Решка</button></div>
+    <div class="stakes">${[50, 100, 250, 500, 1000].map(v => `<button class="${g.stake === v ? 'on' : ''}" data-act="flipStake" data-v="${v}">${v}</button>`).join('')}</div>
+    <button class="btn gold wide" style="height:56px;font-size:17px" data-act="flipGo" ${g.busy ? 'disabled' : ''}>Бросить · ${COIN}${g.stake}</button>
+    <div id="flipRes" class="note" style="text-align:center;font-size:14px;min-height:20px"></div>
+    <div class="note">Шанс выигрыша 48%: небольшое преимущество у игры, как в любом казино. Играй только на лишние монеты.</div>`;
+}
+async function flipGo() {
+  const g = G.flip; if (g.busy) return;
+  if (S.coins < g.stake) { toast('Не хватает монет'); SND.err(); return; }
+  S.coins -= g.stake; g.busy = true; renderWallet(); save();
+  const win = Math.random() < .48, res = win ? g.side : (g.side === 'o' ? 'r' : 'o');
+  const final = g.rot - (g.rot % 360) + 360 * 4 + (res === 'o' ? 0 : 180); g.rot = final;
+  const c = $('#bigcoin'); if (c) c.style.transform = `rotateY(${final}deg)`; SND.whoosh();
+  const btn = $('[data-act=flipGo]'); if (btn) btn.disabled = true;
+  await sleep(1500); g.busy = false;
+  const out = $('#flipRes');
+  if (win) { S.coins += g.stake * 2; SND.coin(); hap('n', 'success'); if (out) { out.style.color = 'var(--ok)'; out.textContent = `${res === 'o' ? 'Выпал Орёл' : 'Выпала Решка'}: +${fmt(g.stake)} монет`; } const [x, y] = centerOf(c); flyTo(x, y, $('#walCoin'), 5, 'coin'); }
+  else { SND.err(); hap('n', 'error'); if (out) { out.style.color = 'var(--bad)'; out.textContent = `${res === 'o' ? 'Выпал Орёл' : 'Выпала Решка'}: минус ${fmt(g.stake)}`; } }
+  save(); renderWallet(); const b2 = $('[data-act=flipGo]'); if (b2) b2.disabled = false;
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act, d = el.dataset;
+  if (a === 'gameGo') { moreView = d.v; hap('s'); renderMore(); window.scrollTo({ top: 0 }); }
+  else if (a === 'upPick') openUpPicker();
+  else if (a === 'upSel') { G.up.sel = d.n; G.up.d = 1; sheet(false); renderMore(); }
+  else if (a === 'upTier') { G.up.d = +d.d; renderMore(); }
+  else if (a === 'upRun') upRun();
+  else if (a === 'wheelSpin') wheelSpin();
+  else if (a === 'flipSide') { if (!G.flip.busy) { G.flip.side = d.s; renderMore(); } }
+  else if (a === 'flipStake') { if (!G.flip.busy) { G.flip.stake = +d.v; renderMore(); } }
+  else if (a === 'flipGo') flipGo();
+});
 /* ---------- init ---------- */
 function renderAll() {
   ensureDaily(); renderWallet(); renderChips(); renderBuffs(); renderPity(); renderHist(); renderAuto(); setButtons();
-  const t = $('.tab.active').id.slice(4); if (t === 'inv') renderInv(); if (t === 'top') renderTop(); if (t === 'shop') renderShop(); if (t === 'more' && moreView === 'main') renderMore();
+  const t = $('.tab.active').id.slice(4); if (t === 'inv') renderInv(); if (t === 'top') renderTop(); if (t === 'shop') renderShop(); if (t === 'more' && moreView !== 'appr') renderMore();
   refreshFav();
 }
 renderAll();
