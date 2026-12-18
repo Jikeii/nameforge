@@ -531,6 +531,39 @@ button:disabled{cursor:default}
 .sh-rib:empty{display:none}
 .sh-perks.five span:last-child{grid-column:1/-1}
 .sh-vip .sh-perks span{font-size:12.5px}
+/* ---------- shop: boosts, bundle, cosmetics ---------- */
+.sh-bundle{display:block;width:100%;text-align:left;padding:16px;border-radius:22px;background:linear-gradient(135deg,#11998e,#38ef7d);color:#06291f;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.sh-bundle:active{transform:scale(.98)}.sh-bundle:disabled{opacity:.6}
+.sh-bundle.done{background:var(--s1);color:var(--muted);border:1px dashed var(--line2)}.sh-bundle.done b{display:block;color:var(--text)}
+.sh-bt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sh-bt b{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.sh-bsave{font-size:11px;font-weight:900;padding:3px 8px;border-radius:8px;background:rgba(6,41,31,.85);color:#9bf5c8}
+.sh-bl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+.sh-bl span{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.35)}
+.sh-bl .ic{width:18px;height:18px}.sh-bl .co{grid-column:1/-1}
+.sh-bp{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:15px;background:#06291f;color:#9bf5c8;font-weight:900;font-size:16px}
+.sh-bp small{margin-left:auto;font-size:11.5px;font-weight:700;opacity:.8}
+.sh-cos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+.sh-co{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px;border-radius:20px;background:var(--s1);border:1px solid var(--line);text-align:center}
+.sh-co .avatar{width:56px;height:56px;font-size:22px;margin-bottom:6px}
+.sh-co b{font-size:14.5px}.sh-co small{color:var(--muted);font-size:12px;margin-bottom:6px}
+.sh-cb{height:36px;width:100%;border-radius:12px;background:var(--s3);font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sh-cb.buy{background:var(--acc);color:#fff}.sh-cb.on{background:rgba(47,211,138,.2);color:#8ff0c3}.sh-cb:disabled{opacity:.5}
+.sh-skin{width:100%;height:62px;border-radius:14px;margin-bottom:6px;border:1px solid var(--line2)}
+.sk-aurora{background:radial-gradient(120% 90% at 0% 0%,rgba(0,255,170,.55),transparent 55%),radial-gradient(100% 90% at 100% 20%,rgba(130,90,255,.6),transparent 60%),#0e0f15}
+.sk-crystal{background:linear-gradient(135deg,rgba(160,230,255,.35) 25%,transparent 25% 50%,rgba(160,230,255,.35) 50% 75%,transparent 75%) 0 0/22px 22px,linear-gradient(160deg,#16314a,#0e0f15)}
+.sh-honest{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:13px 14px;border-radius:16px;background:rgba(47,211,138,.08);border:1px solid rgba(47,211,138,.3);font-size:12.5px;line-height:1.5;color:#bfe9d6}
+.sh-honest .ic{color:var(--ok);flex:none;margin-top:1px}.sh-honest b{color:#fff}
+.sh-tile small{min-height:30px}
+/* рамки аватарки */
+.avatar.fr,.av.fr{overflow:visible}
+.fr-neon{box-shadow:0 0 0 2px #04141a,0 0 0 4px #00e5ff,0 0 16px 2px rgba(0,229,255,.7)}
+.fr-fire{box-shadow:0 0 0 2px #1a0a02,0 0 0 4px #ff7a2e,0 0 16px 2px rgba(255,100,40,.75)}
+.fr-ice{box-shadow:0 0 0 2px #071626,0 0 0 4px #b6e4ff,0 0 14px 2px rgba(150,215,255,.7)}
+.fr-royal{box-shadow:0 0 0 2px #2a1a00,0 0 0 4px #ffc83d,0 0 0 6px #2a1a00,0 0 0 8px rgba(255,200,61,.55),0 0 18px 4px rgba(255,200,61,.5)}
+/* скины карточки */
+.card[data-skin="aurora"]{background:radial-gradient(120% 80% at 0% 0%,rgba(0,255,170,.22),transparent 55%),radial-gradient(100% 90% at 100% 15%,rgba(130,90,255,.28),transparent 60%),linear-gradient(165deg,rgba(var(--c-rgb),.16),rgba(var(--c-rgb),.03) 46%),var(--s1)}
+.card[data-skin="crystal"]{background:linear-gradient(135deg,rgba(160,230,255,.08) 25%,transparent 25% 50%,rgba(160,230,255,.08) 50% 75%,transparent 75%) 0 0/26px 26px,linear-gradient(165deg,rgba(var(--c-rgb),.18),rgba(var(--c-rgb),.03) 46%),#101b29}
 /* ---------- games ---------- */
 .gcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--s1);border:1px solid var(--line);width:100%;text-align:left;margin-bottom:10px;transition:transform .1s}
 .gcard:active{transform:scale(.985)}
@@ -622,6 +655,10 @@ button:disabled{cursor:default}
   <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.5 11V8a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v3z"/><rect x="3.5" y="11" width="17" height="9" rx="2"/><path d="M12 11v9M10 14.5h4"/></symbol>
   <symbol id="i-pct" viewBox="0 0 24 24"><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M18 5.5 6 18.5"/></symbol>
   <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v6.5M12 14v6.5M3.5 12H10M14 12h6.5M6 6l4.6 4.6M13.4 13.4 18 18M18 6l-4.6 4.6M10.6 13.4 6 18"/></symbol>
+  <symbol id="i-clover" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.6"/><circle cx="15.5" cy="8.5" r="3.6"/><circle cx="8.5" cy="15.5" r="3.6"/><circle cx="15.5" cy="15.5" r="3.6"/><path d="M12 12l5 8"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="10" height="13" rx="2"/><path d="M8 4.2h9a2 2 0 0 1 2 2V16M16 21h3a2 2 0 0 0 2-2V9.5"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.2 4.4 12 6.8l2.8-2.4M9.2 19.6 12 17.2l2.8 2.4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 14.5h2M13 14.5h2"/></symbol>
   <symbol id="i-vip" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor" stroke="none"/></symbol>
 </defs></svg>
 
@@ -665,6 +702,7 @@ button:disabled{cursor:default}
     <p class="sub">Выпавшие имена лежат здесь. Продай за монеты или закрепи сердечком, чтобы не продать случайно.</p>
     <div class="kpis" id="kpis"></div>
     <div class="market" id="market"></div>
+    <div class="market" id="market2" hidden></div>
     <div class="chips" id="invChips"></div>
     <div class="bulk" id="bulk"></div>
     <div class="list" id="invList"></div>
@@ -713,7 +751,12 @@ const ROLL_COST = 120, X5 = 5, FREE_CD = 3 * 3600 * 1000, FREE_CD_VIP = 2 * 3600
 const INV_BASE = 150, SLOT_PACK = 50, CHARM_ROLLS = 10, VIP_BONUS = 0.15;
 const BASE_PRICE = [14, 45, 110, 300, 950, 3200, 7000, 28000];   // типичная цена редкости (для расчёта шансов апгрейда)
 /* Цены в Звёздах. Должны совпадать с SHOP в bot.py: сервер списывает по своему списку, клиент только показывает. */
-const STAR_COST = { premium: 5, charm: 8, epic: 12, slots: 15, coins_s: 5, coins_m: 20, coins_l: 50, vip_s: 49, vip: 99, vip_p: 199 };
+const STAR_COST = { premium: 5, charm: 8, epic: 12, slots: 15, coins_s: 5, coins_m: 20, coins_l: 50, vip_s: 49, vip: 99, vip_p: 199,
+  lucky: 12, pick3: 10, insure: 6, freeze: 4, tomorrow: 3, starter: 20,
+  frame_neon: 20, frame_fire: 20, frame_ice: 20, frame_royal: 40, skin_aurora: 30, skin_crystal: 30 };
+const LUCK_MS = 60 * 60e3, LUCK_MULT = 2;
+const FRAMES = [['frame_neon', 'Неон'], ['frame_fire', 'Огонь'], ['frame_ice', 'Лёд'], ['frame_royal', 'Королевская']];
+const SKINS = [['skin_aurora', 'Аврора'], ['skin_crystal', 'Кристалл']];
 /* Подписки на 30 дней: Серебро, Золото, Платина. Условия: бонус к продаже, как часто бесплатное открытие,
    награда сундука (монеты, Премиум: 1 каждый день, 2 через день), прокруты колеса, место на складе. */
 const VIP = [null,
@@ -1095,7 +1138,7 @@ const pickR = a => a[Math.floor(Math.random() * a.length)];
 /* ---------- state ---------- */
 const LS = 'usernamedrop_v3';
 const fresh = () => ({ v: 3, ts: 0, coins: 600, xp: 0, lvl: 1, rolls: 0, counts: [0,0,0,0,0,0,0,0], pity: 0, inv: [], fav: [], top: [], streak: 0, lastClaim: '',
-  freeAt: 0, charm: 0, epic: 0, prem: 0, slots: 0, wheelDay: '', wheelN: 0, vipDay: '', vipN: 0, newsSeen: '', rig: null, rigHold: false, q: { d: '', p: [0,0,0], c: [0,0,0] }, sold: 0, earned: 0, mode: 'mix', kw: '', hist: [], ach: {}, fl: {},
+  freeAt: 0, charm: 0, epic: 0, prem: 0, slots: 0, wheelDay: '', wheelN: 0, vipDay: '', vipN: 0, newsSeen: '', rig: null, rigHold: false, luckUntil: 0, pick3: 0, insure: 0, freeze: 0, tomorrowDay: '', skin: '', q: { d: '', p: [0,0,0], c: [0,0,0] }, sold: 0, earned: 0, mode: 'mix', kw: '', hist: [], ach: {}, fl: {},
   set: { auto: false, autoMax: 0, haptic: true, sound: true, music: true, fast: false, confirm: true }, refSeen: 0, okAt: 0 });
 let S = fresh();
 const merge = o => { const d = fresh(); const r = Object.assign(d, o); r.set = Object.assign(d.set, (o && o.set) || {}); while (r.counts.length < TIERS.length) r.counts.push(0); return r; };
@@ -1154,7 +1197,7 @@ function cloudLoad(done) {
 }
 
 /* ---------- server ---------- */
-let srv = { ok: false, stars: 0, vip: 0, tier: 0, skew: 0, gate: null, admin: false, bot: '', top: [], rank: 0, banned: false, id: 0, news: '', first: false, gift: null, maint: '', maintOn: false };
+let srv = { ok: false, stars: 0, vip: 0, tier: 0, skew: 0, gate: null, admin: false, bot: '', top: [], rank: 0, banned: false, id: 0, news: '', first: false, gift: null, maint: '', maintOn: false, perks: [], frame: '' };
 const vipTier = () => (srv.ok && srv.vip * 1000 > Date.now() + srv.skew ? Math.max(1, srv.tier || 2) : 0);
 const isVip = () => vipTier() > 0, vipBonus = () => (vipTier() ? VIP[vipTier()].bonus : 0);
 const vbadge = t => { t = t === true ? 2 : (t | 0); return t >= 1 && t <= 3 ? `<span class="vb vb${t}">${IC('crown', 'sm')}${VIP[t].n}</span>` : ''; };
@@ -1178,7 +1221,7 @@ function syncServer(fresh) {
     try {
       const j = await api('sync', { p: prestige(S.top), rolls: S.rolls, counts: S.counts, lvl: S.lvl, fresh: !!fresh });
       const was = srv.stars;
-      srv = { ok: true, stars: j.stars, vip: j.vip, tier: j.tier || 0, skew: j.now * 1000 - Date.now(), gate: j.gate, admin: !!j.admin, bot: j.bot, top: j.top, rank: j.rank, banned: !!j.banned, id: j.id, news: j.news || '', first: !!j.first, gift: j.gift || null, maint: j.maint || '', maintOn: !!j.maintOn };
+      srv = { ok: true, stars: j.stars, vip: j.vip, tier: j.tier || 0, skew: j.now * 1000 - Date.now(), gate: j.gate, admin: !!j.admin, bot: j.bot, top: j.top, rank: j.rank, banned: !!j.banned, id: j.id, news: j.news || '', first: !!j.first, gift: j.gift || null, maint: j.maint || '', maintOn: !!j.maintOn, perks: j.perks || [], frame: j.frame || '' };
       if (!(j.gate && !j.gate.ok) && !j.banned) S.okAt = Date.now();
       const d = j.bonus - (S.refSeen || 0);
       if (d > 0) { S.coins += d; toast(`Бонус за приглашение: +${d} монет`); }
@@ -1219,12 +1262,13 @@ function floatText(host, text) {
 }
 function setHTML(el, html) { if (el._h === html) return false; el._h = html; el.innerHTML = html; return true; }
 const avGrad = s => { const h = hash32(String(s)) % 360; return `--a1:hsl(${h} 70% 52%);--a2:hsl(${(h + 55) % 360} 72% 48%)`; };
+const frameCls = id => (id ? ' fr fr-' + String(id).replace('frame_', '') : '');
 const avInner = (name, me) => me && tuser && tuser.photo_url ? `<img src="${esc(tuser.photo_url)}" alt="">` : esc((String(name)[0] || '?').toUpperCase());
 function renderWallet() {
   tween($('#balCoin'), S.coins);
   const bs = $('#balStar'); if (srv.ok) tween(bs, srv.stars); else bs.textContent = '—';
   $('#lvN').textContent = S.lvl; $('#xpBar').style.width = (S.xp / xpNeed(S.lvl) * 100) + '%';
-  $('#meName').textContent = myName; const av = $('#avatar'); av.setAttribute('style', avGrad(myName)); av.innerHTML = avInner(myName, true);
+  $('#meName').textContent = myName; const av = $('#avatar'); av.setAttribute('style', avGrad(myName)); av.innerHTML = avInner(myName, true); av.className = 'avatar' + frameCls(srv.frame); card.dataset.skin = String(S.skin || '').replace('skin_', '');
   $('#invN').textContent = S.inv.length; $('#invN').classList.toggle('z', !S.inv.length);
   const n = (dailyReady() ? 1 : 0) + (questsReady() ? 1 : 0); $('#moreN').textContent = n; $('#moreN').classList.toggle('z', !n);
 }
@@ -1329,6 +1373,25 @@ function refreshFav() {
   $$('.row[data-n]').forEach(r => { const b = r.querySelector('.lk'); if (b) b.classList.toggle('on', S.fav.includes(r.dataset.n)); });
 }
 
+/* ---------- выбор из трёх ---------- */
+let p3Resolve = null;
+function choose3(first) {
+  return new Promise(resolve => {
+    const t = first.tier, opts = [first], avoid = new Set([...S.inv, first.name]);
+    for (let k = 0; k < 2; k++) { let r = null; for (let i = 0; i < 8; i++) { r = generate(t, { mode: S.mode, kw: '', avoid }); if (r && !avoid.has(r.name) && r.tier === t) break; r = null; } if (r) { avoid.add(r.name); opts.push(r); } }
+    if (opts.length < 2) return resolve(first);
+    const day = dayKey(), vb = vipBonus();
+    p3Resolve = i => {
+      p3Resolve = null; const chosen = opts[i]; let c = 0;
+      opts.forEach((o, j) => { if (j !== i) c += priceOf(o, day, vb); });
+      S.coins += c; S.earned += c; save(); toast(`Остальные два проданы: +${fmt(c)} монет`, 3000); SND.coin(); resolve(chosen);
+    };
+    $('#sheetBody').innerHTML = `<h1 class="h1">Выбери одно из трёх</h1><p class="sub">Все три одной редкости. Выбранное останется, остальные два сразу продадутся по обычной цене.</p>
+      ${opts.map((o, i) => `<button class="res" style="--c-rgb:${TIERS[o.tier].rgb};width:100%;text-align:left" data-act="pickOne" data-i="${i}"><span>@${esc(o.name)}</span><small>${o.score} оч. · ${fmt(priceOf(o, day, vb))}</small></button>`).join('')}`;
+    sheet(true);
+  });
+}
+
 /* ---------- opening ---------- */
 const card = $('#card'); initCard(card);
 const CH = 'abcdefghijklmnopqrstuvwxyz0123456789';
@@ -1370,7 +1433,7 @@ const autoOn = res => S.set.auto && res.tier <= S.set.autoMax;
 function pickTier(kind) {
   /* подкрутка: только для админа, выбранная редкость выпадает на следующем открытии */
   if (srv.admin && S.rig != null && S.rig >= 0 && S.rig < TIERS.length) { const t = S.rig; if (!S.rigHold) S.rig = null; save(); return t; }
-  let odds = ODDS.slice(); if (S.charm > 0) odds = odds.map((o, i) => (i >= 2 ? o * 1.6 : o));
+  let odds = ODDS.slice(), mul = (S.charm > 0 ? 1.6 : 1) * (Date.now() < S.luckUntil ? LUCK_MULT : 1); if (mul !== 1) odds = odds.map((o, i) => (i >= 2 ? o * mul : o));
   let min = 0; if (S.pity >= PITY_AT - 1) min = 3; if (S.epic > 0) min = Math.max(min, 3); if (kind === 'prem') min = Math.max(min, 2);
   odds = odds.map((o, i) => (i < min ? 0 : o));
   let r = Math.random() * odds.reduce((a, b) => a + b, 0); for (let i = 0; i < odds.length; i++) if ((r -= odds[i]) < 0) return i; return odds.length - 1;
@@ -1396,11 +1459,13 @@ async function openOnce(kind, { fast = false, last = true } = {}) {
   if (srv.ok && srv.gift && srv.gift.n > 0) {   // подарок от админа: сервер сам решает, выдавать ли гарантированную редкость
     try { const g = await api('gift_take'); if (g.taken) gifted = g.tier; srv.gift = g.n > 0 ? { tier: g.tier, n: g.n } : null; } catch (e) {}
   }
-  const kw = '', tier = gifted != null ? gifted : pickTier(kind), res = generate(tier, { mode: S.mode, kw, avoid: new Set(S.inv) });
+  const kw = '', tier = gifted != null ? gifted : pickTier(kind); let res = generate(tier, { mode: S.mode, kw, avoid: new Set(S.inv) });
   if (S.epic > 0) S.epic--;
   hap('i', 'soft');
   await reveal(res, fast);
-  card.classList.remove('rolling'); AC.set(res.name, res);
+  card.classList.remove('rolling');
+  if (S.pick3 > 0 && !fast) { S.pick3--; res = await choose3(res); }
+  AC.set(res.name, res);
   const t = res.tier, auto = autoOn(res), day = dayKey(); let value = 0;
   if (auto) { value = priceOf(res, day, vipBonus()); S.coins += value; S.sold++; S.earned += value; ensureDaily(); qAdd(2); }
   else S.inv.unshift(res.name);
@@ -1574,6 +1639,10 @@ function renderBuffs() {
   if (isVip()) b.push(`<span class="buff">${vbadge(vipTier())}ещё ${vipLeft()} дн</span>`);
   if (S.charm > 0) b.push(`<span class="buff">${IC('bolt')}Талисман: ${S.charm} открытий</span>`);
   if (S.epic > 0) b.push(`<span class="buff">${IC('crown')}Эпик-пропуск ×${S.epic}</span>`);
+  if (Date.now() < S.luckUntil) b.push(`<span class="buff">${IC('clover')}Удачный час: ${Math.ceil((S.luckUntil - Date.now()) / 60000)} мин</span>`);
+  if (S.pick3 > 0) b.push(`<span class="buff">${IC('cards')}Выбор из трёх ×${S.pick3}</span>`);
+  if (S.insure > 0) b.push(`<span class="buff">${IC('shield')}Страховка апгрейда ×${S.insure}</span>`);
+  if (S.freeze > 0) b.push(`<span class="buff">${IC('snow')}Заморозка серии ×${S.freeze}</span>`);
   if (srv.ok && srv.gift && srv.gift.n > 0) b.push(`<span class="buff" style="color:rgb(${TIERS[srv.gift.tier].rgb})">${IC('gift')}Подарок: ${TIERS[srv.gift.tier].ru} ×${srv.gift.n}</span>`);
   if (srv.admin && S.rig != null) b.push(`<span class="buff" style="color:rgb(${TIERS[S.rig].rgb})">${IC('shield')}Подкрутка: ${TIERS[S.rig].ru}${S.rigHold ? ' (все)' : ''}</span>`);
   $('#buffs').innerHTML = b.join(''); $('#buffs').style.display = b.length ? '' : 'none';
@@ -1608,6 +1677,8 @@ function renderInv() {
   const day = dayKey(), vip = vipBonus(), list = S.inv.map(an); let total = 0; list.forEach(a => total += priceOf(a, day, vip));
   $('#kpis').innerHTML = `<div class="kpi"><small>Имён</small><b>${S.inv.length}<span class="mut" style="font-size:13px;font-weight:700">/ ${invCap()}</span></b></div><div class="kpi"><small>Ценность склада</small><b>${COIN}${fmt(total)}</b></div>`;
   $('#market').innerHTML = TIERS.map((t, i) => { const m = marketMult(i, day); return `<div class="mk" style="--c-rgb:${t.rgb}"><i></i>${t.ru}<em class="${m < 1 ? 'dn' : ''}">×${m.toFixed(2)}${IC(m >= 1 ? 'up' : 'down', 'sm')}</em></div>`; }).join('');
+  const m2 = $('#market2'), tm = dayKey(new Date(Date.now() + 864e5)), open = S.tomorrowDay === dayKey();
+  m2.hidden = !open; if (open) m2.innerHTML = `<div class="mk" style="color:var(--gold)">${IC('cal', 'sm')}Завтра</div>` + TIERS.map((t, i) => { const m = marketMult(i, tm), now = marketMult(i, day); return `<div class="mk" style="--c-rgb:${t.rgb}"><i></i>${t.ru}<em class="${m < 1 ? 'dn' : ''}">×${m.toFixed(2)}${IC(m > now ? 'up' : m < now ? 'down' : 'chev', 'sm')}</em></div>`; }).join('');
   const cnt = TIERS.map((_, i) => list.filter(a => a.tier === i).length);
   $('#invChips').innerHTML = `<button class="chip ${invFilter < 0 ? 'on' : ''}" data-if="-1">Все<small>${list.length}</small></button>` + TIERS.map((t, i) => cnt[i] ? `<button class="chip ${invFilter === i ? 'on' : ''}" data-if="${i}">${t.ru}<small>${cnt[i]}</small></button>` : '').join('') +
     `<button class="chip" data-sort>${{ best: 'Лучшие', new: 'Новые', price: 'Дорогие' }[invSort]} ${IC('sort', 'sm')}</button>`;
@@ -1624,10 +1695,10 @@ function renderInv() {
 
 /* ---------- leaderboard ---------- */
 let seg = 'league';
-const avHTML = (name, me) => `<div class="av" style="${avGrad(name)}">${avInner(name, me)}</div>`;
+const avHTML = (name, me, fr) => `<div class="av${frameCls(me ? srv.frame : fr)}" style="${avGrad(name)}">${avInner(name, me)}</div>`;
 function board(all, mine, rank, sub, note) {
-  const pod = (i, cls) => { const a = all[i]; return `<div class="pod ${cls}"><div class="avw">${i === 0 ? `<svg class="ic crown"><use href="#i-crown"/></svg>` : ''}${avHTML(a.name, a.me)}</div><div class="nm">${esc(a.name)}</div><div class="pts">${a.p}</div><div class="step">${i + 1}</div></div>`; };
-  const row = (a, n, i) => `<div class="lrow ${a.me ? 'me' : ''}" style="animation-delay:${i * .03}s"><span class="n">${n}</span>${avHTML(a.name, a.me)}<span class="nm">${esc(a.name)}${a.bot ? '<span class="tag">БОТ</span>' : ''}${vbadge(a.vip)}</span><span class="pt">${a.p}</span></div>`;
+  const pod = (i, cls) => { const a = all[i]; return `<div class="pod ${cls}"><div class="avw">${i === 0 ? `<svg class="ic crown"><use href="#i-crown"/></svg>` : ''}${avHTML(a.name, a.me, a.fr)}</div><div class="nm">${esc(a.name)}</div><div class="pts">${a.p}</div><div class="step">${i + 1}</div></div>`; };
+  const row = (a, n, i) => `<div class="lrow ${a.me ? 'me' : ''}" style="animation-delay:${i * .03}s"><span class="n">${n}</span>${avHTML(a.name, a.me, a.fr)}<span class="nm">${esc(a.name)}${a.bot ? '<span class="tag">БОТ</span>' : ''}${vbadge(a.vip)}</span><span class="pt">${a.p}</span></div>`;
   const podium = all.length >= 3;
   return `<div class="mycard"><div class="rk">#${rank}</div><div class="meta"><b>${esc(myName)}</b><small>${sub}</small></div><div class="pp"><b>${mine.p}</b><small>ПРЕСТИЖ</small></div></div>
     ${podium ? `<div class="podium">${pod(1, 'p2')}${pod(0, 'p1')}${pod(2, 'p3')}</div>` : ''}
@@ -1638,7 +1709,7 @@ function renderTop() {
   const body = $('#topBody'), mine = { name: myName, p: prestige(S.top), me: true };
   if (seg === 'world') {
     if (!srv.ok) { body.innerHTML = `<div class="empty"><b>Нет связи с сервером</b>Мировой рейтинг появится, как только сервер ответит.</div>`; return; }
-    const all = srv.top.map(a => ({ name: a.n, p: a.p, me: a.me, vip: a.v }));
+    const all = srv.top.map(a => ({ name: a.n, p: a.p, me: a.me, vip: a.v, fr: a.fr }));
     body.innerHTML = board(all, mine, srv.rank, `Мировой рейтинг · место ${srv.rank}`, 'Престиж: очки пяти лучших имён плюс бонус за редкость (Эпик +45, Мифик +250, Божественное +1000). Имена игроков берутся из Telegram.');
     return;
   }
@@ -1669,7 +1740,7 @@ function renderShop() {
       ${starPile(i + 1)}<b>${real}</b><small>${first ? '<s>' + get + '</s> Звёзд' : 'Звёзд'}</small><span class="sh-pr">${STAR}${pay}</span></button>`; };
   const tile = (item, art, bg, title, sub, i) => `<button class="sh-tile" data-act="item" data-item="${item}" ${spend} style="animation-delay:${i * 40}ms"><span class="sh-ic" style="background:${bg}">${art}</span><b>${title}</b><small>${sub}</small><span class="sh-cost">${STAR}${STAR_COST[item]}</span></button>`;
   const KEYS = ['', 'vip_s', 'vip', 'vip_p'], CR = ['', 's', 'g', 'p'], cur = vipTier(), st = shopTier || (cur === 3 ? 3 : 2), T = VIP[st], cost = STAR_COST[KEYS[st]];
-  const hrs = T.free / 3600e3, perDay = (cost / 30).toFixed(1);
+  const hrs = T.free / 3600e3, perDay = (cost / 30).toFixed(1), owned = id => (srv.perks || []).includes(id), ownedStarter = owned('starter');
   const label = cur === st ? 'Продлить' : cur > st ? 'Уже активен уровень выше' : cur > 0 ? 'Улучшить до ' + T.n : 'Получить';
   const perks = [[IC('chest'), `Сундук каждый день: ${fmt(T.chest)} монет${T.prem === 1 ? ' и Премиум' : T.prem === 2 ? ', Премиум через день' : ''}`], [IC('pct'), `+${Math.round(T.bonus * 100)}% к цене продажи`], [IC('clock'), `Открытие раз в ${String(hrs).replace('.', ',')} ч`],
     st === 1 ? [IC('crown'), 'Серебряный значок в рейтинге'] : [IC('wheel'), `${T.wheel} прокрута колеса в день`]];
@@ -1687,16 +1758,33 @@ function renderShop() {
     <div class="sec">Пополнить Звёзды</div>
     <div class="sh-packs">${STAR_PACKS.map(pk).join('')}</div>
     ${srv.admin ? `<button class="sh-test" data-act="buy" data-pack="test" ${dis}>${IC('shield')}<span>Тестовый платёж админа</span><b>${STAR}1</b></button>` : ''}
-    <div class="sec">Потратить Звёзды</div>
+    <div class="sec">Усиления</div>
     <div class="sh-tiles">
-      ${tile('premium', IC('spark', 'lg'), 'linear-gradient(135deg,#ff7eb3,#ff758c)', 'Премиум', 'Редкое или выше', 0)}
-      ${tile('epic', IC('crown', 'lg'), 'linear-gradient(135deg,#a18cd1,#fbc2eb)', 'Эпик-пропуск', 'Эпик или выше', 1)}
-      ${tile('charm', IC('bolt', 'lg'), 'linear-gradient(135deg,#43e97b,#38f9d7)', 'Талисман', `Удача ×1.6, ${CHARM_ROLLS} раз`, 2)}
-      ${tile('slots', IC('layers', 'lg'), 'linear-gradient(135deg,#4facfe,#00f2fe)', `+${SLOT_PACK} мест`, `Склад ${invCap()} → ${invCap() + SLOT_PACK}`, 3)}
-      ${tile('coins_s', coinPile(1), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_s)} монет`, 'Горсть', 4)}
-      ${tile('coins_m', coinPile(2), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_m)} монет`, 'Выгоднее на 8%', 5)}
-      ${tile('coins_l', coinPile(3), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_l)} монет`, 'Выгоднее на 17%', 6)}
+      ${tile('premium', IC('spark', 'lg'), 'linear-gradient(135deg,#ff7eb3,#ff758c)', 'Премиум', 'Следующее открытие: Редкое или выше', 0)}
+      ${tile('epic', IC('crown', 'lg'), 'linear-gradient(135deg,#a18cd1,#fbc2eb)', 'Эпик-пропуск', 'Следующее открытие: Эпик или выше', 1)}
+      ${tile('charm', IC('bolt', 'lg'), 'linear-gradient(135deg,#43e97b,#38f9d7)', 'Талисман', `Шансы Редкого и выше ×1,6 на ${CHARM_ROLLS} открытий`, 2)}
+      ${tile('lucky', IC('clover', 'lg'), 'linear-gradient(135deg,#9be15d,#00e3ae)', 'Удачный час', Date.now() < S.luckUntil ? `Идёт: ещё ${Math.ceil((S.luckUntil - Date.now()) / 60000)} мин` : 'Шансы Редкого и выше ×2 на 60 минут', 3)}
+      ${tile('pick3', IC('cards', 'lg'), 'linear-gradient(135deg,#f093fb,#f5576c)', 'Выбор из трёх', S.pick3 ? `В запасе ×${S.pick3}. Выбери 1 из 3 имён` : 'Следующее открытие: выбери 1 из 3, остальные продадутся', 4)}
+      ${tile('insure', IC('shield', 'lg'), 'linear-gradient(135deg,#4facfe,#00f2fe)', 'Страховка', S.insure ? `В запасе ×${S.insure}. Апгрейд не сожжёт имя` : 'Неудачный апгрейд не заберёт имя', 5)}
+      ${tile('freeze', IC('snow', 'lg'), 'linear-gradient(135deg,#a1c4fd,#c2e9fb)', 'Заморозка серии', S.freeze ? `В запасе ×${S.freeze}. Спасёт пропущенный день` : 'Спасёт серию дней, если пропустишь один день', 6)}
+      ${tile('tomorrow', IC('cal', 'lg'), 'linear-gradient(135deg,#fbc2eb,#a6c1ee)', 'Курс на завтра', S.tomorrowDay === dayKey() ? 'Открыт на складе до конца дня' : 'Покажем цены продажи на завтра', 7)}
     </div>
+    <div class="sec">Набор новичка</div>
+    ${ownedStarter ? `<div class="sh-bundle done"><b>Набор новичка получен</b><small>Одноразовый набор уже у тебя</small></div>` : `<button class="sh-bundle" data-act="item" data-item="starter" ${spend}>
+      <div class="sh-bt"><b>Набор новичка</b><span class="sh-bsave">выгода почти вдвое</span></div>
+      <div class="sh-bl"><span>${IC('spark')}3 Премиум-открытия</span><span>${IC('bolt')}Талисман удачи</span><span>${IC('crown')}Эпик-пропуск</span><span class="co">${COIN}1 500 монет</span></div>
+      <div class="sh-bp">${STAR}${STAR_COST.starter}<small>один раз на аккаунт</small></div></button>`}
+    <div class="sec">Внешний вид, навсегда</div>
+    <div class="sh-cos">${FRAMES.map(([id, nm]) => { const own = owned(id), on = srv.frame === id; return `<div class="sh-co"><span class="avatar${frameCls(id)}" style="${avGrad(myName)}">${esc((myName[0] || '?').toUpperCase())}</span><b>${nm}</b><small>Рамка</small>${own ? `<button class="sh-cb ${on ? 'on' : ''}" data-act="equip" data-id="${id}">${on ? 'Снять' : 'Надеть'}</button>` : `<button class="sh-cb buy" data-act="item" data-item="${id}" ${spend}>${STAR}${STAR_COST[id]}</button>`}</div>`; }).join('')}</div>
+    <div class="sh-cos two">${SKINS.map(([id, nm]) => { const own = owned(id), on = S.skin === id; return `<div class="sh-co"><span class="sh-skin sk-${id.replace('skin_', '')}"></span><b>${nm}</b><small>Скин карточки</small>${own ? `<button class="sh-cb ${on ? 'on' : ''}" data-act="equip" data-id="${id}">${on ? 'Снять' : 'Надеть'}</button>` : `<button class="sh-cb buy" data-act="item" data-item="${id}" ${spend}>${STAR}${STAR_COST[id]}</button>`}</div>`; }).join('')}</div>
+    <div class="sec">Склад и монеты</div>
+    <div class="sh-tiles">
+      ${tile('slots', IC('layers', 'lg'), 'linear-gradient(135deg,#4facfe,#00f2fe)', `+${SLOT_PACK} мест`, `Склад ${invCap()} → ${invCap() + SLOT_PACK}`, 0)}
+      ${tile('coins_s', coinPile(1), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_s)} монет`, 'Горсть', 1)}
+      ${tile('coins_m', coinPile(2), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_m)} монет`, 'Выгоднее на 8%', 2)}
+      ${tile('coins_l', coinPile(3), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_l)} монет`, 'Выгоднее на 17%', 3)}
+    </div>
+    <div class="sh-honest">${IC('shield')}<span><b>Всё честно.</b> Цена и награда видны заранее. За Звёзды нет лутбоксов и скрытых шансов, а платные усиления дают ускорение, но не отнимают ничего у других игроков.</span></div>
     <div class="note">${!tg || !tg.initData ? 'Покупки работают только внутри Telegram.' : srv.ok ? 'Платёж проверяет сервер, Звёзды приходят автоматически.' : 'Сервер не отвечает. Покупки появятся, как только он включится.'}</div>`);
 }
 async function buyPack(id) {
@@ -1724,7 +1812,8 @@ async function buyItem(item, silent) {
   if (srv.stars < STAR_COST[item]) { needStars(item); return false; }
   buying = true;
   try {
-    const j = await api('spend', { item }); srv.stars = j.stars; srv.vip = j.vip; if (j.tier) srv.tier = j.tier;
+    if ((FRAMES.some(f => f[0] === item) || SKINS.some(s => s[0] === item) || item === 'starter') && (srv.perks || []).includes(item)) { toast('Это уже куплено'); return false; }
+    const j = await api('spend', { item }); srv.stars = j.stars; srv.vip = j.vip; if (j.tier) srv.tier = j.tier; if (j.perks) srv.perks = j.perks;
   } catch (e) {
     buying = false;
     if (e.status === 402) { srv.stars = (e.data && e.data.stars) || 0; renderWallet(); needStars(item); }
@@ -1737,6 +1826,14 @@ async function buyItem(item, silent) {
   else if (item === 'charm') { S.charm += CHARM_ROLLS; msg = `Талисман активен на ${CHARM_ROLLS} открытий`; }
   else if (item === 'epic') { S.epic++; msg = 'Эпик-пропуск готов'; }
   else if (item === 'slots') { S.slots++; msg = `Склад расширен до ${invCap()}`; }
+  else if (item === 'lucky') { S.luckUntil = Math.max(Date.now(), S.luckUntil) + LUCK_MS; msg = 'Удачный час начался: шансы Редкого и выше ×2'; }
+  else if (item === 'pick3') { S.pick3++; msg = 'Следующее открытие: выбор из трёх'; }
+  else if (item === 'insure') { S.insure++; msg = 'Страховка апгрейда в запасе'; }
+  else if (item === 'freeze') { S.freeze++; msg = 'Заморозка серии в запасе'; }
+  else if (item === 'tomorrow') { S.tomorrowDay = dayKey(); msg = 'Курс на завтра открыт на вкладке «Склад»'; }
+  else if (item === 'starter') { S.prem += 3; S.charm += CHARM_ROLLS; S.epic++; S.coins += 1500; msg = 'Набор новичка получен'; const [x, y] = centerOf($('#shopBody')); flyTo(x, y, $('#walCoin'), 8, 'coin'); burst(innerWidth / 2, innerHeight * .4, 3); }
+  else if (FRAMES.some(f => f[0] === item)) { msg = 'Рамка куплена и надета'; api('equip', { id: item }).then(r => { srv.frame = r.frame; renderAll(); }).catch(() => {}); }
+  else if (SKINS.some(s => s[0] === item)) { S.skin = item; msg = 'Скин куплен и надет'; }
   else if (item === 'vip' || item === 'vip_s' || item === 'vip_p') msg = 'Подписка ' + VIP[vipTier()].n + ' активна';
   else if (COIN_PACKS[item]) { S.coins += COIN_PACKS[item]; msg = `+${fmt(COIN_PACKS[item])} монет`; const [x, y] = centerOf($('#shopBody')); flyTo(x, y, $('#walCoin'), 8, 'coin'); }
   save(); renderAll(); if (!silent) { toast(msg); hap('n', 'success'); }
@@ -1882,7 +1979,7 @@ function renderAdmin() {
 }
 
 /* ---------- sheets / daily ---------- */
-function sheet(on) { $('#sheet').classList.toggle('on', on); $('#shade').classList.toggle('on', on); if (on) hap('s'); }
+function sheet(on) { if (!on && p3Resolve) p3Resolve(0); $('#sheet').classList.toggle('on', on); $('#shade').classList.toggle('on', on); if (on) hap('s'); }
 const rew = r => `${COIN}${fmt(r)}`;
 function openDaily() {
   ensureDaily(); const yest = dayKey(new Date(Date.now() - 864e5)), ready = dailyReady();
@@ -1896,7 +1993,11 @@ function openDaily() {
 }
 function claimDaily() {
   if (!dailyReady()) return; const yest = dayKey(new Date(Date.now() - 864e5));
-  S.streak = S.lastClaim === yest ? S.streak + 1 : 1; S.lastClaim = dayKey();
+  const two = dayKey(new Date(Date.now() - 2 * 864e5));
+  if (S.lastClaim === yest) S.streak++;
+  else if (S.lastClaim === two && S.freeze > 0 && S.streak > 0) { S.freeze--; S.streak++; toast('Заморозка серии спасла твою серию дней', 3500); }
+  else S.streak = 1;
+  S.lastClaim = dayKey();
   S.coins += DAILY[(S.streak - 1) % 7];
   const [x, y] = centerOf($('#sheet .btn')); flyTo(x, y, $('#walCoin'), 8, 'coin');
   hap('n', 'success'); burst(innerWidth / 2, innerHeight * .6, 3); save(); renderAll(); checkAch(); openDaily();
@@ -2023,6 +2124,11 @@ document.addEventListener('click', async e => {
   else if (a === 'openChannel') { if (srv.gate && srv.gate.url) openTg(srv.gate.url); else toast('Ссылка на канал не задана'); }
   else if (a === 'checkSub') { const st = $('#gateSt'); if (st) st.textContent = 'Проверяю…'; await syncServer(true); const s2 = $('#gateSt'); if (s2 && srv.gate && !srv.gate.ok) s2.textContent = 'Подписка не найдена. Подпишись на канал и нажми ещё раз.'; else if (!srv.ok) { const s3 = $('#gateSt'); if (s3) s3.textContent = 'Нет связи с сервером, попробуй ещё раз.'; } }
   else if (a === 'admReload') { adm.err = ''; renderMore(); loadAdmin(); }
+  else if (a === 'equip') {
+    const id = d.id;
+    if (id.startsWith('skin_')) { S.skin = S.skin === id ? '' : id; save(); renderAll(); SND.click(); }
+    else { try { const r = await api('equip', { id: srv.frame === id ? '' : id }); srv.frame = r.frame; renderAll(); SND.click(); } catch (err) { toast('Не получилось надеть рамку'); } }
+  }
   else if (a === 'claimChest') claimChest();
   else if (a === 'promo') openPromo(); else if (a === 'promoOk') promoOk();
   else if (a === 'newsClose') { S.newsSeen = srv.news; save(); renderNews(); }
@@ -2172,7 +2278,7 @@ function openUpPicker() {
 }
 async function upRun() {
   const g = G.up, name = g.sel; if (!name || g.busy || !S.inv.includes(name)) return;
-  const src = an(name), t = src.tier + g.d, p = upChance(name, t), win = Math.random() < p, m = 6;
+  const src = an(name), t = src.tier + g.d, p = upChance(name, t), win = Math.random() < p, m = 6, saved = !win && S.insure > 0;
   const a = win ? rnd2(Math.min(m, p * 180), Math.max(p * 360 - m, p * 180)) : rnd2(Math.min(360 * p + m, 360 - m), 360 - m);
   const start = g.ang, final = start - (start % 360) + 360 * 6 + a, total = final - start; g.ang = final; g.busy = true;
   const dial = $('.dial'), hand = $('#upHand'), btn = $('[data-act=upRun]'), mid = $('.dial .mid b'), midSmall = $('.dial .mid small'); if (btn) btn.disabled = true;
@@ -2189,11 +2295,11 @@ async function upRun() {
     })(t0);
   });
   await sleep(quick() ? 100 : 450);   // пауза на интриге
-  S.inv = S.inv.filter(x => x !== name); S.fav = S.fav.filter(x => x !== name); g.sel = null; g.busy = false;
-  if (!win) S.coins += upRefund(name);
+  if (!saved) { S.inv = S.inv.filter(x => x !== name); S.fav = S.fav.filter(x => x !== name); } g.sel = null; g.busy = false;
+  if (saved) S.insure--; else if (!win) S.coins += upRefund(name);
   if (dial) { dial.classList.remove('spin'); dial.classList.add(win ? 'win' : 'lose'); }
   const refund = upRefund(name);
-  if (mid) { mid.textContent = win ? 'УСПЕХ' : 'ПОЧТИ'; mid.style.color = win ? 'var(--ok)' : 'var(--gold)'; mid.style.fontSize = '26px'; } if (midSmall) midSmall.textContent = win ? 'поздравляем' : `+${refund} монет`;
+  if (mid) { mid.textContent = win ? 'УСПЕХ' : 'ПОЧТИ'; mid.style.color = win ? 'var(--ok)' : 'var(--gold)'; mid.style.fontSize = '26px'; } if (midSmall) midSmall.textContent = win ? 'поздравляем' : saved ? 'страховка сработала' : `+${refund} монет`;
   if (win) {
     let res; for (let k = 0; k < 4; k++) { res = generate(t, { mode: 'mix', avoid: new Set(S.inv) }); if (res && res.tier >= t) break; }
     S.inv.unshift(res.name); AC.set(res.name, res); bumpTop(res); xpGain(8 + t * 6); save(); renderAll(); checkAch();
@@ -2203,7 +2309,7 @@ async function upRun() {
       <p class="sub" style="margin-top:12px">Имя @${esc(name)} превратилось в новое. Оно уже на складе.</p><button class="btn red wide" data-act="close">Отлично</button>`;
     sheet(true);
   } else {
-    save(); renderAll(); SND.err(); hap('n', 'warning'); toast(`Не в этот раз. Вернули ${fmt(refund)} монет за @${name}`, 3200);
+    save(); renderAll(); SND.err(); hap('n', 'warning'); toast(saved ? `Не в этот раз, но страховка сработала: @${name} остаётся у тебя` : `Не в этот раз. Вернули ${fmt(refund)} монет за @${name}`, 3600);
     await sleep(quick() ? 0 : 900);
   }
   if (moreView === 'g_up') renderMore();
@@ -2254,6 +2360,7 @@ document.addEventListener('click', e => {
   else if (a === 'upSel') { G.up.sel = d.n; G.up.d = 1; sheet(false); renderMore(); }
   else if (a === 'upTier') { G.up.d = +d.d; renderMore(); }
   else if (a === 'upRun') upRun();
+  else if (a === 'pickOne') { if (p3Resolve) p3Resolve(+d.i); sheet(false); }
   else if (a === 'shopTier') { shopTier = +d.t; renderShop(); SND.click(); }
   else if (a === 'rigOpen') openRig();
   else if (a === 'rigSet') { S.rig = +d.t; save(); renderAll(); sheet(false); toast('Подкрутка: ' + TIERS[S.rig].ru); SND.click(); }
