@@ -394,6 +394,7 @@ button:disabled{cursor:default}
 .lrow2 small{color:var(--muted);font-size:12px}
 .ok{color:var(--ok)}.badtxt{color:var(--bad)}
 .urow{padding:12px;border-radius:16px;background:var(--s1);border:1px solid var(--line);margin-bottom:8px}
+.urow.ubtn{display:block;width:100%;text-align:left;transition:transform .1s}.urow.ubtn:active{transform:scale(.985)}
 .urow .l1{display:flex;align-items:center;gap:8px;font-weight:700}
 .urow .l1 span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .urow .l2{color:var(--muted);font-size:12.5px;margin:4px 0 10px}
@@ -671,7 +672,7 @@ button:disabled{cursor:default}
 
   <section class="tab" id="tab-top">
     <h1 class="h1">Рейтинг</h1>
-    <p class="sub">Престиж — сумма очков пяти лучших имён, которые ты когда-либо выбил. Продажа его не снижает.</p>
+    <p class="sub">Престиж — очки пяти лучших имён, которые ты когда-либо выбил, плюс бонус за редкость. Продажа его не снижает.</p>
     <div class="seg"><button class="on" data-seg="league">Лига</button><button data-seg="world">Весь мир</button></div>
     <div id="topBody"></div>
   </section>
@@ -728,8 +729,11 @@ const QUESTS = [
   { t: 'Выбей Редкое или выше', n: 1, r: 250 },
   { t: 'Продай 3 имени',       n: 3, r: 150 },
 ];
-const RIVALS = [['NovaKing',410],['pixel.fox',372],['ghostrider',351],['LunaDrops',330],['AlphaWolf',301],['mr.zero',286],['Katya_UD',262],['DropMaster',241],['ShadowHQ',219],['Vika.names',198],['TigerBay',171],['CosmoJoe',150],['RavenEyes',122],['ZenMaker',96]];
-const LEAGUES = [[0,'Бронза'],[100,'Серебро'],[200,'Золото'],[300,'Платина'],[400,'Алмаз']];
+/* Престиж = сумма очков пяти лучших имён + бонус за редкость. Без потолка 500: Обычные дают ~30, Божественные больше 1000. */
+const TIER_BONUS = [0, 0, 15, 45, 110, 250, 500, 1000];
+const namePts = a => a.score + TIER_BONUS[a.tier];
+const RIVALS = [['NovaKing',3900],['pixel.fox',3300],['ghostrider',2800],['LunaDrops',2300],['AlphaWolf',1900],['mr.zero',1500],['Katya_UD',1200],['DropMaster',950],['ShadowHQ',760],['Vika.names',600],['TigerBay',460],['CosmoJoe',330],['RavenEyes',220],['ZenMaker',140]];
+const LEAGUES = [[0,'Бронза'],[150,'Серебро'],[400,'Золото'],[900,'Платина'],[1800,'Алмаз'],[3500,'Легенда']];
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 function hash32(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
 const rand01 = s => hash32(s) / 4294967295;
@@ -748,7 +752,7 @@ function priceOf(res, day = dayKey(), vip = false) {
   return Math.max(step, Math.round(v / step) * step);
 }
 const xpNeed = l => 80 + 45 * (l - 1);
-const prestige = top => top.reduce((a, b) => a + b.score, 0);
+const prestige = top => top.reduce((a, b) => a + namePts(analyze(b.name)), 0);
 const leagueOf = p => { let n = LEAGUES[0][1]; for (const [m, l] of LEAGUES) if (p >= m) n = l; return n; };
 function rivalPrestige(i) {
   const days = Math.floor((Date.now() - Date.UTC(2026, 11, 1)) / 864e5);
@@ -1095,9 +1099,10 @@ const fresh = () => ({ v: 3, ts: 0, coins: 600, xp: 0, lvl: 1, rolls: 0, counts:
   set: { auto: false, autoMax: 0, haptic: true, sound: true, music: true, fast: false, confirm: true }, refSeen: 0, okAt: 0 });
 let S = fresh();
 const merge = o => { const d = fresh(); const r = Object.assign(d, o); r.set = Object.assign(d.set, (o && o.set) || {}); while (r.counts.length < TIERS.length) r.counts.push(0); return r; };
+const resortTop = () => { S.top.sort((x, y) => namePts(analyze(y.name)) - namePts(analyze(x.name))); S.top = S.top.slice(0, 5); };
 function bumpTop(a) {
   if (S.top.some(t => t.name === a.name)) return;
-  S.top.push({ name: a.name, score: a.score }); S.top.sort((x, y) => y.score - x.score); S.top = S.top.slice(0, 5);
+  S.top.push({ name: a.name, score: a.score }); resortTop();
 }
 (function load() {
   try {
@@ -1111,7 +1116,7 @@ function bumpTop(a) {
     }
   } catch (e) {}
 })();
-S.kw = '';
+S.kw = ''; resortTop();
 function ensureDaily() { const d = dayKey(); if (S.q.d !== d) S.q = { d, p: [0,0,0], c: [0,0,0] }; }
 let saveT;
 function save() {
@@ -1477,7 +1482,7 @@ const ACH = [
   { id: 'rich', t: 'Копилка',         d: 'Накопи 10 000 монет',           n: () => S.coins, g: 10000, r: 500 },
   { id: 'st7',  t: 'Неделя подряд',   d: 'Заходи 7 дней подряд',          n: () => S.streak, g: 7, r: 600 },
   { id: 'lv10', t: 'Опытный',         d: 'Достигни 10 уровня',            n: () => S.lvl, g: 10, r: 800 },
-  { id: 'pr300', t: 'Престиж',        d: 'Набери 300 очков престижа',     n: () => prestige(S.top), g: 300, r: 1500 },
+  { id: 'pr300', t: 'Престиж',        d: 'Набери 1000 очков престижа',    n: () => prestige(S.top), g: 1000, r: 1500 },
 ];
 function checkAch() {
   let any = false;
@@ -1634,13 +1639,13 @@ function renderTop() {
   if (seg === 'world') {
     if (!srv.ok) { body.innerHTML = `<div class="empty"><b>Нет связи с сервером</b>Мировой рейтинг появится, как только сервер ответит.</div>`; return; }
     const all = srv.top.map(a => ({ name: a.n, p: a.p, me: a.me, vip: a.v }));
-    body.innerHTML = board(all, mine, srv.rank, `Мировой рейтинг · место ${srv.rank}`, 'Престиж считается по пяти лучшим именам. Имена игроков берутся из Telegram.');
+    body.innerHTML = board(all, mine, srv.rank, `Мировой рейтинг · место ${srv.rank}`, 'Престиж: очки пяти лучших имён плюс бонус за редкость (Эпик +45, Мифик +250, Божественное +1000). Имена игроков берутся из Telegram.');
     return;
   }
   const all = [mine, ...RIVALS.map((r, i) => ({ name: r[0], p: rivalPrestige(i), bot: true }))].sort((a, b) => b.p - a.p);
   const rank = all.indexOf(mine) + 1, next = all[rank - 2];
   body.innerHTML = board(all, mine, rank, `Лига «${leagueOf(mine.p)}»${next ? ` · до #${rank - 1}: ещё ${next.p - mine.p + 1}` : ' · ты лидер'}`,
-    `В лиге ты соревнуешься с ботами-коллекционерами, их очки меняются каждый день. Твой престиж: ${S.top.length ? S.top.map(t => '@' + esc(t.name)).join(', ') : 'пока нет, начни открывать имена'}.`);
+    `В лиге ты соревнуешься с ботами-коллекционерами, их очки меняются каждый день. Твой престиж считается по лучшим именам: ${S.top.length ? S.top.map(t => '@' + esc(t.name)).join(', ') : 'пока нет, начни открывать имена'}.`);
 }
 
 /* ---------- shop ---------- */
@@ -1792,15 +1797,32 @@ function renderMore() {
 }
 
 /* ---------- admin ---------- */
-let adm = { data: null, users: null, promos: null, q: '', err: '' };
+let adm = { data: null, users: null, promos: null, q: '', err: '', sort: 'recent', more: false };
 async function loadAdmin() {
   try { adm.data = await api('admin/stats'); adm.promos = (await api('admin/promo_list')).promos; adm.err = ''; } catch (e) { adm.err = e.status === 403 ? 'Нет доступа' : 'Не удалось загрузить статистику'; }
   if (moreView === 'admin') renderMore();
 }
-async function loadUsers(q) {
-  adm.q = q;
-  try { adm.users = (await api('admin/users', { q })).users; } catch (e) { toast('Не удалось найти'); }
+async function loadUsers(q, more) {
+  adm.q = q; const off = more ? (adm.users || []).length : 0;
+  try { const j = await api('admin/users', { q, sort: adm.sort, offset: off }); adm.users = more ? (adm.users || []).concat(j.users) : j.users; adm.more = j.more; } catch (e) { toast('Не удалось загрузить игроков'); }
   if (moreView === 'admin') { const keep = $('#uq') && $('#uq').value; renderMore(); if ($('#uq')) $('#uq').value = keep || q; }
+}
+const dateRu = ts => (ts ? new Date(ts * 1000).toLocaleDateString('ru-RU') : '—');
+async function openPlayer(id) {
+  let j; try { j = await api('admin/user', { id: +id }); } catch (e) { return toast('Не удалось открыть игрока'); }
+  const u = j.user, bal = Math.max(0, u.bought + u.granted - u.spentStars), tot = (u.counts || []).reduce((a, c) => a + c, 0) || 1;
+  const st = (t, v) => `<div class="stat"><small>${t}</small><b>${v}</b></div>`;
+  $('#sheetBody').innerHTML = `<h1 class="h1" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${esc(u.name)} ${u.vip ? vbadge(u.tier || 2) : ''}${u.banned ? '<span class="tag" style="color:var(--bad)">БАН</span>' : ''}</h1>
+    <div class="mut" style="font-size:13px;margin-bottom:10px">${u.username ? '@' + esc(u.username) + ' · ' : ''}id ${u.id} · первый заход ${dateRu(u.first)} · был ${ago(u.last)}</div>
+    <div class="grid2" style="margin-top:0">${st('Уровень', u.lvl)}${st('Престиж', fmt(u.p))}${st('Открыто имён', fmt(u.rolls))}${st('Дней в игре', j.activeDays)}${st('Звёзд на балансе', STAR + bal)}${st('Приглашено друзей', j.refs)}</div>
+    <div class="card2" style="margin-top:10px;font-size:13px;line-height:1.6">Звёзды: куплено ${u.bought}, выдано ${u.granted}, потрачено ${u.spentStars}${u.vipUntil > Date.now() / 1000 ? `<br>Подписка до ${dateRu(u.vipUntil)}` : ''}${u.gift ? `<br>Подарок: ${TIERS[u.gift.tier].ru} ×${u.gift.n}` : ''}${u.refBy ? `<br>Пришёл по приглашению игрока ${u.refBy}` : ''}</div>
+    ${u.counts && u.counts.length ? `<div class="card2" style="margin-top:10px"><small class="mut" style="font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:11.5px">Что выпадало</small><div class="rar">${u.counts.map((c, i) => `<i style="width:${c / tot * 100}%;background:rgb(${TIERS[i].rgb})"></i>`).join('')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12px;color:var(--muted)">${TIERS.map((t, i) => u.counts[i] ? `<span>${t.ru} ${u.counts[i]}</span>` : '').join('')}</div></div>` : ''}
+    ${j.payments.length ? `<div class="sec" style="margin-top:14px">Платежи</div>` + j.payments.map(p => `<div class="lrow2"><span class="nm">${p.pack === 'test' ? 'Тест' : esc(p.pack)}</span><small>${dateRu(p.ts)}</small><b class="${p.refunded ? 'badtxt' : 'ok'}" style="display:inline-flex;align-items:center;gap:4px">${p.refunded ? 'возврат ' : '+'}${p.stars}${STAR}</b></div>`).join('') : ''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+      <button class="btn sm" data-act="askGrant" data-id="${u.id}" data-name="${esc(u.name)}">${STAR}Выдать Звёзды</button><button class="btn sm" data-act="vipGive" data-id="${u.id}" data-name="${esc(u.name)}">Подписка</button>
+      <button class="btn sm" data-act="giftOpen" data-id="${u.id}" data-name="${esc(u.name)}">Подарок</button><button class="btn sm ${u.banned ? '' : 'ghost'}" data-act="banUser" data-id="${u.id}" data-on="${u.banned ? 0 : 1}">${u.banned ? 'Разбанить' : 'Забанить'}</button></div>`;
+  sheet(true);
 }
 function renderAdmin() {
   const d = adm.data;
@@ -1814,7 +1836,11 @@ function renderAdmin() {
     ${k('Активных сегодня', fmt(d.dau), `неделя ${d.wau} · месяц ${d.mau}`)}
     ${k('Открыто имён', fmt(d.opens), 'за всё время')}
     ${k('Доход', STAR + fmt(d.revenue), `сегодня ${d.revenue_today} · неделя ${d.revenue_week}`, 'hot')}
-    ${k('Платящих', fmt(d.payers), `платежей ${d.payments} · VIP ${d.vip}`)}</div>
+    ${k('Платящих', fmt(d.payers), `платежей ${d.payments} · подписок ${d.vip}`)}
+    ${k('Конверсия', d.conversion + '%', `платят ${d.payers} из ${d.users}`)}
+    ${k('Средний чек', STAR + fmt(d.arppu), 'на платящего игрока')}
+    ${k('Удержание', d.retention.d1 == null ? '—' : d.retention.d1 + '%', `на след. день · через 7 дней: ${d.retention.d7 == null ? '—' : d.retention.d7 + '%'}`)}
+    ${k('Звёзд на руках', STAR + fmt(d.starsHeld), `средний уровень ${d.avgLvl}`)}</div>
     <div class="card2" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b>Активность за 14 дней</b><small class="mut">игроков в день</small></div>
       <div class="chart">${d.series.map((s, i) => `<div class="col ${i === d.series.length - 1 ? 'today' : ''}"><small style="font-size:10px;color:var(--muted)">${s.active || ''}</small><i style="height:${Math.max(3, s.active / max * 78)}px"></i><span>${s.d.slice(3)}</span></div>`).join('')}</div></div>
     <div class="card2" style="margin-top:10px"><b>Что выпадает игрокам</b><div class="rar">${d.rarity.map((c, i) => `<i style="width:${c / tot * 100}%;background:rgb(${TIERS[i].rgb})"></i>`).join('')}</div>
@@ -1828,6 +1854,9 @@ function renderAdmin() {
       <div class="chrow"><label class="field"><input id="chIn" placeholder="@канал или t.me/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn red sm" data-act="saveChannel">${ch ? 'Сменить' : 'Включить'}</button></div>
       ${ch ? `<button class="btn ghost sm" style="margin-top:8px" data-act="clearChannel">Отключить проверку</button>` : ''}
       <div class="note" id="chMsg" style="margin-top:10px">Бот должен быть администратором этого канала, иначе Telegram не даст проверять подписку.</div></div>
+    <div class="sec">Лучшие по престижу</div>
+    ${d.topPrestige.length ? d.topPrestige.map((p, i) => `<div class="lrow2"><span class="mut">${i + 1}</span><span class="nm">${esc(p.n || 'Игрок')} ${p.tier ? vbadge(p.tier) : ''}</span><b>${fmt(p.p)}</b></div>`).join('') : '<div class="empty" style="padding:18px"><b>Пока никого</b></div>'}
+    ${d.packStats.length ? `<div class="sec">Что покупают</div>` + d.packStats.map(p => { const pk = STAR_PACKS.find(x => x[0] === p.pack); return `<div class="lrow2"><span class="nm">${pk ? pk[2] + ' Звёзд за ' + pk[1] : p.pack === 'test' ? 'Тестовые платежи' : esc(p.pack)}</span><small>${p.n} шт.</small><b style="display:inline-flex;align-items:center;gap:4px">${p.stars}${STAR}</b></div>`; }).join('') : ''}
     <div class="sec">Последние платежи</div>
     ${d.recent.length ? d.recent.map(p => `<div class="lrow2"><span class="nm">${esc(p.n || 'Игрок')}</span><small>${ago(p.ts)}</small><b class="${p.ref ? 'badtxt' : 'ok'}" style="display:inline-flex;align-items:center;gap:4px">${p.ref ? 'возврат ' : '+'}${p.stars}${STAR}</b></div>`).join('') : `<div class="empty" style="padding:18px"><b>Платежей пока нет</b></div>`}
     ${d.spenders.length ? `<div class="sec">Больше всех донатят</div>` + d.spenders.map((p, i) => `<div class="lrow2"><span class="mut">${i + 1}</span><span class="nm">${esc(p.n || 'Игрок')}</span><b style="display:inline-flex;align-items:center;gap:4px">${p.stars}${STAR}</b></div>`).join('') : ''}
@@ -1846,10 +1875,10 @@ function renderAdmin() {
       <label class="field" style="height:auto;padding:10px 14px;margin-top:10px"><textarea id="bcText" rows="3" maxlength="900" placeholder="Текст рассылки" style="flex:1;background:none;border:0;outline:0;color:var(--text);font:500 15px var(--font);resize:none;-webkit-user-select:text;user-select:text"></textarea></label>
       <button class="btn red wide" style="margin-top:10px" data-act="bcAsk">Отправить всем</button><div class="note" id="bcMsg"></div></div>
     <div class="sec">Игроки</div>
-    <label class="field" style="margin-top:0"><span class="at">${IC('search', 'sm')}</span><input id="uq" placeholder="имя, @username или id" autocomplete="off" spellcheck="false"><button class="mini" data-act="userSearch">Найти</button></label>
-    <div style="margin-top:10px">${adm.users ? (adm.users.length ? adm.users.map(u => `<div class="urow"><div class="l1"><span>${esc(u.name)}${u.username ? ' <small class="mut">@' + esc(u.username) + '</small>' : ''}</span>${u.vip ? vbadge(u.tier || 2) : ''}${u.banned ? '<span class="tag" style="color:var(--bad)">БАН</span>' : ''}</div>
-      <div class="l2">${u.gift ? `<b style="color:rgb(${TIERS[u.gift.tier].rgb})">Подарок: ${TIERS[u.gift.tier].ru} ×${u.gift.n}</b><br>` : ''}id ${u.id} · ур. ${u.lvl} · престиж ${u.p} · открыто ${u.rolls} · Звёзд ${u.stars} · был ${ago(u.last)}</div>
-      <div class="l3"><button class="btn sm" data-act="askGrant" data-id="${u.id}" data-name="${esc(u.name)}">${STAR}Выдать</button><button class="btn sm" data-act="vipGive" data-id="${u.id}" data-name="${esc(u.name)}">+VIP</button><button class="btn sm" data-act="giftOpen" data-id="${u.id}" data-name="${esc(u.name)}">Подарок</button><button class="btn sm ${u.banned ? '' : 'ghost'}" data-act="banUser" data-id="${u.id}" data-on="${u.banned ? 0 : 1}">${u.banned ? 'Разбанить' : 'Забанить'}</button></div></div>`).join('') : `<div class="empty" style="padding:18px"><b>Никого не нашёл</b></div>`) : `<button class="btn wide" data-act="userSearch">Показать последних игроков</button>`}</div>`;
+    <div class="chips">${[['recent', 'Недавние'], ['new', 'Новые'], ['prestige', 'Престиж'], ['spent', 'Донаты'], ['vip', 'Подписки'], ['gifts', 'Подарки'], ['banned', 'Баны']].map(([k, l]) => `<button class="chip ${adm.sort === k ? 'on' : ''}" data-act="uSort" data-k="${k}">${l}</button>`).join('')}</div>
+    <label class="field"><span class="at">${IC('search', 'sm')}</span><input id="uq" placeholder="имя, @username или id" autocomplete="off" spellcheck="false"><button class="mini" data-act="userSearch">Найти</button></label>
+    <div style="margin-top:10px">${adm.users ? (adm.users.length ? adm.users.map(u => `<button class="urow ubtn" data-act="playerOpen" data-id="${u.id}"><div class="l1"><span>${esc(u.name)}${u.username ? ' <small class="mut">@' + esc(u.username) + '</small>' : ''}</span>${u.vip ? vbadge(u.tier || 2) : ''}${u.banned ? '<span class="tag" style="color:var(--bad)">БАН</span>' : ''}</div>
+      <div class="l2" style="margin:4px 0 0">${u.gift ? `<b style="color:rgb(${TIERS[u.gift.tier].rgb})">Подарок: ${TIERS[u.gift.tier].ru} ×${u.gift.n}</b> · ` : ''}ур. ${u.lvl} · престиж ${fmt(u.p)} · открыто ${fmt(u.rolls)} · был ${ago(u.last)}</div></button>`).join('') + (adm.more ? `<button class="btn wide" data-act="usersMore">Показать ещё</button>` : '') : `<div class="empty" style="padding:18px"><b>Никого не нашёл</b></div>`) : `<div class="empty" style="padding:18px"><b>Загружаю…</b></div>`}</div>`;
 }
 
 /* ---------- sheets / daily ---------- */
@@ -1988,7 +2017,7 @@ document.addEventListener('click', async e => {
   else if (a === 'autoMax') { setSetting('autoMax', +d.v); setSetting('auto', true); }
   else if (a === 'autoMax2') { setSetting('autoMax', +d.v); setSetting('auto', true); openAutoSheet(); }
   else if (a === 'setToggle') { setSetting(d.k, !S.set[d.k]); hap('s'); }
-  else if (a === 'moreGo') { moreView = d.v; hap('s'); renderMore(); window.scrollTo({ top: 0 }); if (moreView === 'admin') { adm.users = null; loadAdmin(); } }
+  else if (a === 'moreGo') { moreView = d.v; hap('s'); renderMore(); window.scrollTo({ top: 0 }); if (moreView === 'admin') { adm.users = null; adm.sort = 'recent'; loadAdmin().then(() => loadUsers('')); } }
   else if (a === 'invite') invite();
   else if (a === 'retry') { showBlock('load'); syncServer(true); }
   else if (a === 'openChannel') { if (srv.gate && srv.gate.url) openTg(srv.gate.url); else toast('Ссылка на канал не задана'); }
@@ -2022,6 +2051,9 @@ document.addEventListener('click', async e => {
       if (msg) { msg.style.color = 'var(--ok)'; msg.textContent = `Готово: доставлено ${sent}, не доставлено ${fail}`; } SND.win(2); }
     catch (err) { if (msg) { msg.style.color = 'var(--bad)'; msg.textContent = 'Рассылка прервалась: ' + sent + ' доставлено'; } }
   }
+  else if (a === 'uSort') { adm.sort = d.k; loadUsers(($('#uq') && $('#uq').value) || ''); }
+  else if (a === 'usersMore') loadUsers(adm.q, true);
+  else if (a === 'playerOpen') openPlayer(d.id);
   else if (a === 'userSearch') loadUsers(($('#uq') && $('#uq').value) || '');
   else if (a === 'askGrant') askGrant(d.id, d.name);
   else if (a === 'grantOk') { const n = parseInt(($('#grN') || {}).value, 10); if (!n) return toast('Введи число'); try { await api('admin/grant', { id: +d.id, stars: n }); sheet(false); toast('Готово'); loadUsers(adm.q); } catch (err) { toast('Не получилось'); } }
