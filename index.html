@@ -489,7 +489,7 @@ button:disabled{cursor:default}
 .sh-vbtn:active{transform:scale(.97)}.sh-vbtn:disabled{opacity:.5}
 .sh-first{display:flex;align-items:center;gap:12px;margin-top:12px;padding:13px 14px;border-radius:18px;background:rgba(47,211,138,.14);border:1px solid rgba(47,211,138,.4);color:#bff5dc}
 .sh-first b{display:block;font-size:14.5px;color:#fff}.sh-first small{font-size:12.5px;opacity:.85}
-.sh-packs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh-packs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sh-packs .sh-pack:last-child:nth-child(odd){grid-column:1/-1}
 .sh-pack{position:relative;display:flex;flex-direction:column;align-items:center;padding:14px 10px 12px;border-radius:22px;color:#fff;overflow:hidden;animation:stag .5s var(--ease) both;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
 .sh-pack:active{transform:scale(.96)}.sh-pack:disabled{opacity:.55}
 .sh-pack:last-child:nth-child(odd){grid-column:1/-1}
@@ -779,7 +779,7 @@ const VIP = [null,
   { n: 'Платина', bonus: .25, free: 1 * 3600e3,   chest: 1000, prem: 1, wheel: 3, slots: 100 }];
 const COIN_PACKS = { coins_s: 1000, coins_m: 6000, coins_l: 18000 };
 /* Наборы Звёзд за Telegram Stars: [id, платишь, получаешь]. Совпадает с PACKS в bot.py. */
-const STAR_PACKS = [['p50', 50, 60], ['p100', 100, 130], ['p200', 200, 270], ['p500', 500, 700], ['p1000', 1000, 1500], ['p2500', 2500, 4000]];
+const STAR_PACKS = [['p25', 25, 30], ['p50', 50, 60], ['p100', 100, 130], ['p250', 250, 340], ['p500', 500, 700], ['p1000', 1000, 1500], ['p2500', 2500, 4000]];
 const DAILY = [150, 200, 250, 300, 400, 500, 900];
 const QUESTS = [
   { t: 'Открой 5 имён',        n: 5, r: 150 },
@@ -1747,7 +1747,7 @@ const PILE = {
 const starPile = n => `<svg viewBox="0 0 100 70" class="pile">${PILE[n].map(([x, y, sz]) => `<use href="#i-star" x="${x - sz / 2}" y="${y - sz / 2}" width="${sz}" height="${sz}"/>`).join('')}
   <g fill="#fff" opacity=".85"><path d="M12 14v8M8 18h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M90 10v6M87 13h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g></svg>`;
 const coinPile = n => `<svg viewBox="0 0 48 40" class="cpile">${[[24, 26], [12, 30], [36, 30]].slice(0, n).map(([x, y]) => `<use href="#i-coin" x="${x - 11}" y="${y - 11}" width="22" height="22"/>`).join('')}</svg>`;
-const PACK_BG = ['linear-gradient(150deg,#2f80ed,#56ccf2)', 'linear-gradient(150deg,#6a5cff,#b388ff)', 'linear-gradient(150deg,#f857a6,#ff8a65)', 'linear-gradient(150deg,#f7971e,#ffd200)', 'linear-gradient(150deg,#11998e,#38ef7d)', 'linear-gradient(150deg,#1f1c4a,#8e44ad 55%,#ff5e9c)'];
+const PACK_BG = ['linear-gradient(150deg,#2f80ed,#56ccf2)', 'linear-gradient(150deg,#6a5cff,#b388ff)', 'linear-gradient(150deg,#f857a6,#ff8a65)', 'linear-gradient(150deg,#f7971e,#ffd200)', 'linear-gradient(150deg,#11998e,#38ef7d)', 'linear-gradient(150deg,#1f1c4a,#8e44ad 55%,#ff5e9c)', 'linear-gradient(150deg,#0f2027,#2c5364 50%,#f6d365)'];
 let shopTier = 0;
 function renderShop() {
   const can = srv.ok && tg && tg.initData && tg.openInvoice, dis = can && !buying ? '' : 'disabled', spend = srv.ok && !buying ? '' : 'disabled', first = srv.ok && srv.first;
