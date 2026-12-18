@@ -760,11 +760,11 @@ const INV_BASE = 150, SLOT_PACK = 50, CHARM_ROLLS = 10, VIP_BONUS = 0.15;
 const BASE_PRICE = [14, 45, 110, 300, 950, 3200, 7000, 28000];   // типичная цена редкости (для расчёта шансов апгрейда)
 /* Цены в Звёздах. Должны совпадать с SHOP в bot.py: сервер списывает по своему списку, клиент только показывает. */
 const STAR_COST = {
-  premium: 20, epic: 50, charm: 30, lucky: 50, pick3: 40, insure: 20, freeze: 10, tomorrow: 10, leg: 150, myth: 400,
-  slots: 60, slots_l: 200, coins_s: 20, coins_m: 100, coins_l: 250,
-  vip_s: 150, vip: 400, vip_p: 1000,
-  starter: 150, bundle_big: 500,
-  frame_neon: 100, frame_fire: 100, frame_ice: 100, frame_royal: 200, frame_diamond: 500, skin_aurora: 150, skin_crystal: 150, skin_galaxy: 400 };
+  premium: 10, epic: 24, charm: 16, lucky: 20, pick3: 20, insure: 10, freeze: 6, tomorrow: 4, leg: 80, myth: 200,
+  slots: 30, slots_l: 100, coins_s: 10, coins_m: 50, coins_l: 120,
+  vip_s: 80, vip: 200, vip_p: 500,
+  starter: 60, bundle_big: 250,
+  frame_neon: 50, frame_fire: 50, frame_ice: 50, frame_royal: 100, frame_diamond: 250, skin_aurora: 80, skin_crystal: 80, skin_galaxy: 200 };
 /* Что внутри наборов (одноразовые) */
 const STARTER = { prem: 5, charm: 2, epic: 2, coins: 5000 };
 const BIG = { prem: 20, charm: 5, epic: 5, leg: 2, coins: 25000, slots: 2 };
@@ -1791,7 +1791,7 @@ function renderShop() {
       ${tile('tomorrow', IC('cal', 'lg'), 'linear-gradient(135deg,#fbc2eb,#a6c1ee)', 'Курс на завтра', S.tomorrowDay === dayKey() ? 'Открыт на складе до конца дня' : 'Покажем цены продажи на завтра', 9)}
     </div>
     <div class="sec">Наборы, один раз на аккаунт</div>
-    ${bundle('starter', 'Набор новичка', 'выгода ×2,5', [[IC('spark'), `${STARTER.prem} Премиум-открытий`], [IC('bolt'), `${STARTER.charm} Талисмана удачи`], [IC('crown'), `${STARTER.epic} Эпик-пропуска`], [COIN, fmt(STARTER.coins) + ' монет']], 'linear-gradient(135deg,#11998e,#38ef7d)')}
+    ${bundle('starter', 'Набор новичка', 'выгода ×3', [[IC('spark'), `${STARTER.prem} Премиум-открытий`], [IC('bolt'), `${STARTER.charm} Талисмана удачи`], [IC('crown'), `${STARTER.epic} Эпик-пропуска`], [COIN, fmt(STARTER.coins) + ' монет']], 'linear-gradient(135deg,#11998e,#38ef7d)')}
     ${bundle('bundle_big', 'Большой набор', 'выгода ×3', [[IC('spark'), `${BIG.prem} Премиум-открытий`], [IC('bolt'), `${BIG.charm} Талисманов`], [IC('crown'), `${BIG.epic} Эпик-пропусков`], [IC('crown'), `${BIG.leg} Легендарных пропуска`], [IC('layers'), `+${BIG.slots * SLOT_PACK} мест на складе`], [COIN, fmt(BIG.coins) + ' монет']], 'linear-gradient(135deg,#7f53ac,#647dee)')}
     <div class="sec">Внешний вид, навсегда</div>
     <div class="sh-cos">${FRAMES.map(([id, nm]) => { const own = owned(id), on = srv.frame === id; return `<div class="sh-co"><span class="avatar${frameCls(id)}" style="${avGrad(myName)}">${esc((myName[0] || '?').toUpperCase())}</span><b>${nm}</b><small>Рамка</small>${own ? `<button class="sh-cb ${on ? 'on' : ''}" data-act="equip" data-id="${id}">${on ? 'Снять' : 'Надеть'}</button>` : `<button class="sh-cb buy" data-act="item" data-item="${id}" ${spend}>${STAR}${STAR_COST[id]}</button>`}</div>`; }).join('')}</div>
