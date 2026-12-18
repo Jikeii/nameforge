@@ -540,10 +540,12 @@ button:disabled{cursor:default}
 .sh-bsave{font-size:11px;font-weight:900;padding:3px 8px;border-radius:8px;background:rgba(6,41,31,.85);color:#9bf5c8}
 .sh-bl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
 .sh-bl span{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.35)}
-.sh-bl .ic{width:18px;height:18px}.sh-bl .co{grid-column:1/-1}
+.sh-bl .ic,.sh-bl .cur{width:18px;height:18px;flex:none}.sh-bl span:nth-child(odd):last-child{grid-column:1/-1}
+.sh-bundle+.sh-bundle{margin-top:10px}.sh-bundle:not(.done) .sh-bt b,.sh-bundle:not(.done) .sh-bl span{color:#fff}.sh-bundle:not(.done) .sh-bl span{background:rgba(0,0,0,.22)}.sh-bundle:not(.done) .sh-bsave{background:rgba(255,255,255,.92);color:#1b1530}.sh-bundle:not(.done) .sh-bp{background:rgba(0,0,0,.35);color:#fff}
 .sh-bp{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:15px;background:#06291f;color:#9bf5c8;font-weight:900;font-size:16px}
 .sh-bp small{margin-left:auto;font-size:11.5px;font-weight:700;opacity:.8}
 .sh-cos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+.sh-cos .sh-co:last-child:nth-child(odd){grid-column:1/-1}
 .sh-co{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px;border-radius:20px;background:var(--s1);border:1px solid var(--line);text-align:center}
 .sh-co .avatar{width:56px;height:56px;font-size:22px;margin-bottom:6px}
 .sh-co b{font-size:14.5px}.sh-co small{color:var(--muted);font-size:12px;margin-bottom:6px}
@@ -561,6 +563,12 @@ button:disabled{cursor:default}
 .fr-fire{box-shadow:0 0 0 2px #1a0a02,0 0 0 4px #ff7a2e,0 0 16px 2px rgba(255,100,40,.75)}
 .fr-ice{box-shadow:0 0 0 2px #071626,0 0 0 4px #b6e4ff,0 0 14px 2px rgba(150,215,255,.7)}
 .fr-royal{box-shadow:0 0 0 2px #2a1a00,0 0 0 4px #ffc83d,0 0 0 6px #2a1a00,0 0 0 8px rgba(255,200,61,.55),0 0 18px 4px rgba(255,200,61,.5)}
+/* алмазная рамка и скин Галактика */
+.fr-diamond{box-shadow:0 0 0 2px #05121a,0 0 0 4px #eafcff,0 0 0 6px #8fe7ff,0 0 18px 4px rgba(160,240,255,.85)}
+.fr-diamond{position:relative}
+.fr-diamond::after{content:"";position:absolute;right:-8px;top:-8px;width:16px;height:16px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 4px #bff)}
+.card[data-skin="galaxy"]{background:radial-gradient(circle at 18% 28%,#fff 0 1px,transparent 2px),radial-gradient(circle at 72% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 85% 60%,#cfe 0 1px,transparent 2px),radial-gradient(circle at 34% 78%,#fff 0 1px,transparent 2px),radial-gradient(120% 80% at 0% 0%,rgba(130,60,255,.38),transparent 55%),radial-gradient(100% 90% at 100% 100%,rgba(255,60,160,.3),transparent 60%),linear-gradient(165deg,rgba(var(--c-rgb),.14),rgba(var(--c-rgb),.02) 46%),#0b0a1c}
+.sk-galaxy{background:radial-gradient(circle at 18% 28%,#fff 0 1px,transparent 2px),radial-gradient(circle at 72% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 85% 70%,#cfe 0 1px,transparent 2px),radial-gradient(120% 90% at 0% 0%,rgba(130,60,255,.6),transparent 55%),radial-gradient(100% 90% at 100% 100%,rgba(255,60,160,.5),transparent 60%),#0b0a1c}
 /* скины карточки */
 .card[data-skin="aurora"]{background:radial-gradient(120% 80% at 0% 0%,rgba(0,255,170,.22),transparent 55%),radial-gradient(100% 90% at 100% 15%,rgba(130,90,255,.28),transparent 60%),linear-gradient(165deg,rgba(var(--c-rgb),.16),rgba(var(--c-rgb),.03) 46%),var(--s1)}
 .card[data-skin="crystal"]{background:linear-gradient(135deg,rgba(160,230,255,.08) 25%,transparent 25% 50%,rgba(160,230,255,.08) 50% 75%,transparent 75%) 0 0/26px 26px,linear-gradient(165deg,rgba(var(--c-rgb),.18),rgba(var(--c-rgb),.03) 46%),#101b29}
@@ -751,21 +759,27 @@ const ROLL_COST = 120, X5 = 5, FREE_CD = 3 * 3600 * 1000, FREE_CD_VIP = 2 * 3600
 const INV_BASE = 150, SLOT_PACK = 50, CHARM_ROLLS = 10, VIP_BONUS = 0.15;
 const BASE_PRICE = [14, 45, 110, 300, 950, 3200, 7000, 28000];   // типичная цена редкости (для расчёта шансов апгрейда)
 /* Цены в Звёздах. Должны совпадать с SHOP в bot.py: сервер списывает по своему списку, клиент только показывает. */
-const STAR_COST = { premium: 5, charm: 8, epic: 12, slots: 15, coins_s: 5, coins_m: 20, coins_l: 50, vip_s: 49, vip: 99, vip_p: 199,
-  lucky: 12, pick3: 10, insure: 6, freeze: 4, tomorrow: 3, starter: 20,
-  frame_neon: 20, frame_fire: 20, frame_ice: 20, frame_royal: 40, skin_aurora: 30, skin_crystal: 30 };
+const STAR_COST = {
+  premium: 20, epic: 50, charm: 30, lucky: 50, pick3: 40, insure: 20, freeze: 10, tomorrow: 10, leg: 150, myth: 400,
+  slots: 60, slots_l: 200, coins_s: 20, coins_m: 100, coins_l: 250,
+  vip_s: 150, vip: 400, vip_p: 1000,
+  starter: 150, bundle_big: 500,
+  frame_neon: 100, frame_fire: 100, frame_ice: 100, frame_royal: 200, frame_diamond: 500, skin_aurora: 150, skin_crystal: 150, skin_galaxy: 400 };
+/* Что внутри наборов (одноразовые) */
+const STARTER = { prem: 5, charm: 2, epic: 2, coins: 5000 };
+const BIG = { prem: 20, charm: 5, epic: 5, leg: 2, coins: 25000, slots: 2 };
 const LUCK_MS = 60 * 60e3, LUCK_MULT = 2;
-const FRAMES = [['frame_neon', 'Неон'], ['frame_fire', 'Огонь'], ['frame_ice', 'Лёд'], ['frame_royal', 'Королевская']];
-const SKINS = [['skin_aurora', 'Аврора'], ['skin_crystal', 'Кристалл']];
+const FRAMES = [['frame_neon', 'Неон'], ['frame_fire', 'Огонь'], ['frame_ice', 'Лёд'], ['frame_royal', 'Королевская'], ['frame_diamond', 'Алмазная']];
+const SKINS = [['skin_aurora', 'Аврора'], ['skin_crystal', 'Кристалл'], ['skin_galaxy', 'Галактика']];
 /* Подписки на 30 дней: Серебро, Золото, Платина. Условия: бонус к продаже, как часто бесплатное открытие,
    награда сундука (монеты, Премиум: 1 каждый день, 2 через день), прокруты колеса, место на складе. */
 const VIP = [null,
   { n: 'Серебро', bonus: .08, free: 2.5 * 3600e3, chest: 250,  prem: 0, wheel: 1, slots: 0 },
   { n: 'Золото',  bonus: .15, free: 2 * 3600e3,   chest: 500,  prem: 2, wheel: 2, slots: 0 },
   { n: 'Платина', bonus: .25, free: 1 * 3600e3,   chest: 1000, prem: 1, wheel: 3, slots: 100 }];
-const COIN_PACKS = { coins_s: 600, coins_m: 2600, coins_l: 7000 };
+const COIN_PACKS = { coins_s: 1000, coins_m: 6000, coins_l: 18000 };
 /* Наборы Звёзд за Telegram Stars: [id, платишь, получаешь]. Совпадает с PACKS в bot.py. */
-const STAR_PACKS = [['p25', 25, 25], ['p50', 50, 55], ['p100', 100, 115], ['p250', 250, 300], ['p500', 500, 650]];
+const STAR_PACKS = [['p50', 50, 60], ['p100', 100, 130], ['p200', 200, 270], ['p500', 500, 700], ['p1000', 1000, 1500], ['p2500', 2500, 4000]];
 const DAILY = [150, 200, 250, 300, 400, 500, 900];
 const QUESTS = [
   { t: 'Открой 5 имён',        n: 5, r: 150 },
@@ -1138,7 +1152,7 @@ const pickR = a => a[Math.floor(Math.random() * a.length)];
 /* ---------- state ---------- */
 const LS = 'usernamedrop_v3';
 const fresh = () => ({ v: 3, ts: 0, coins: 600, xp: 0, lvl: 1, rolls: 0, counts: [0,0,0,0,0,0,0,0], pity: 0, inv: [], fav: [], top: [], streak: 0, lastClaim: '',
-  freeAt: 0, charm: 0, epic: 0, prem: 0, slots: 0, wheelDay: '', wheelN: 0, vipDay: '', vipN: 0, newsSeen: '', rig: null, rigHold: false, luckUntil: 0, pick3: 0, insure: 0, freeze: 0, tomorrowDay: '', skin: '', q: { d: '', p: [0,0,0], c: [0,0,0] }, sold: 0, earned: 0, mode: 'mix', kw: '', hist: [], ach: {}, fl: {},
+  freeAt: 0, charm: 0, epic: 0, prem: 0, slots: 0, wheelDay: '', wheelN: 0, vipDay: '', vipN: 0, newsSeen: '', rig: null, rigHold: false, luckUntil: 0, legPass: 0, mythPass: 0, pick3: 0, insure: 0, freeze: 0, tomorrowDay: '', skin: '', q: { d: '', p: [0,0,0], c: [0,0,0] }, sold: 0, earned: 0, mode: 'mix', kw: '', hist: [], ach: {}, fl: {},
   set: { auto: false, autoMax: 0, haptic: true, sound: true, music: true, fast: false, confirm: true }, refSeen: 0, okAt: 0 });
 let S = fresh();
 const merge = o => { const d = fresh(); const r = Object.assign(d, o); r.set = Object.assign(d.set, (o && o.set) || {}); while (r.counts.length < TIERS.length) r.counts.push(0); return r; };
@@ -1434,7 +1448,7 @@ function pickTier(kind) {
   /* подкрутка: только для админа, выбранная редкость выпадает на следующем открытии */
   if (srv.admin && S.rig != null && S.rig >= 0 && S.rig < TIERS.length) { const t = S.rig; if (!S.rigHold) S.rig = null; save(); return t; }
   let odds = ODDS.slice(), mul = (S.charm > 0 ? 1.6 : 1) * (Date.now() < S.luckUntil ? LUCK_MULT : 1); if (mul !== 1) odds = odds.map((o, i) => (i >= 2 ? o * mul : o));
-  let min = 0; if (S.pity >= PITY_AT - 1) min = 3; if (S.epic > 0) min = Math.max(min, 3); if (kind === 'prem') min = Math.max(min, 2);
+  let min = 0; if (S.pity >= PITY_AT - 1) min = 3; if (S.epic > 0) min = Math.max(min, 3); if (S.legPass > 0) min = Math.max(min, 4); if (S.mythPass > 0) min = Math.max(min, 5); if (kind === 'prem') min = Math.max(min, 2);
   odds = odds.map((o, i) => (i < min ? 0 : o));
   let r = Math.random() * odds.reduce((a, b) => a + b, 0); for (let i = 0; i < odds.length; i++) if ((r -= odds[i]) < 0) return i; return odds.length - 1;
 }
@@ -1460,7 +1474,7 @@ async function openOnce(kind, { fast = false, last = true } = {}) {
     try { const g = await api('gift_take'); if (g.taken) gifted = g.tier; srv.gift = g.n > 0 ? { tier: g.tier, n: g.n } : null; } catch (e) {}
   }
   const kw = '', tier = gifted != null ? gifted : pickTier(kind); let res = generate(tier, { mode: S.mode, kw, avoid: new Set(S.inv) });
-  if (S.epic > 0) S.epic--;
+  if (S.epic > 0) S.epic--; if (S.legPass > 0) S.legPass--; if (S.mythPass > 0) S.mythPass--;
   hap('i', 'soft');
   await reveal(res, fast);
   card.classList.remove('rolling');
@@ -1639,6 +1653,8 @@ function renderBuffs() {
   if (isVip()) b.push(`<span class="buff">${vbadge(vipTier())}ещё ${vipLeft()} дн</span>`);
   if (S.charm > 0) b.push(`<span class="buff">${IC('bolt')}Талисман: ${S.charm} открытий</span>`);
   if (S.epic > 0) b.push(`<span class="buff">${IC('crown')}Эпик-пропуск ×${S.epic}</span>`);
+  if (S.legPass > 0) b.push(`<span class="buff">${IC('crown')}Легендарный пропуск ×${S.legPass}</span>`);
+  if (S.mythPass > 0) b.push(`<span class="buff">${IC('crown')}Мифический пропуск ×${S.mythPass}</span>`);
   if (Date.now() < S.luckUntil) b.push(`<span class="buff">${IC('clover')}Удачный час: ${Math.ceil((S.luckUntil - Date.now()) / 60000)} мин</span>`);
   if (S.pick3 > 0) b.push(`<span class="buff">${IC('cards')}Выбор из трёх ×${S.pick3}</span>`);
   if (S.insure > 0) b.push(`<span class="buff">${IC('shield')}Страховка апгрейда ×${S.insure}</span>`);
@@ -1731,16 +1747,19 @@ const PILE = {
 const starPile = n => `<svg viewBox="0 0 100 70" class="pile">${PILE[n].map(([x, y, sz]) => `<use href="#i-star" x="${x - sz / 2}" y="${y - sz / 2}" width="${sz}" height="${sz}"/>`).join('')}
   <g fill="#fff" opacity=".85"><path d="M12 14v8M8 18h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M90 10v6M87 13h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g></svg>`;
 const coinPile = n => `<svg viewBox="0 0 48 40" class="cpile">${[[24, 26], [12, 30], [36, 30]].slice(0, n).map(([x, y]) => `<use href="#i-coin" x="${x - 11}" y="${y - 11}" width="22" height="22"/>`).join('')}</svg>`;
-const PACK_BG = ['linear-gradient(150deg,#2f80ed,#56ccf2)', 'linear-gradient(150deg,#6a5cff,#b388ff)', 'linear-gradient(150deg,#f857a6,#ff8a65)', 'linear-gradient(150deg,#f7971e,#ffd200)', 'linear-gradient(150deg,#11998e,#38ef7d)'];
+const PACK_BG = ['linear-gradient(150deg,#2f80ed,#56ccf2)', 'linear-gradient(150deg,#6a5cff,#b388ff)', 'linear-gradient(150deg,#f857a6,#ff8a65)', 'linear-gradient(150deg,#f7971e,#ffd200)', 'linear-gradient(150deg,#11998e,#38ef7d)', 'linear-gradient(150deg,#1f1c4a,#8e44ad 55%,#ff5e9c)'];
 let shopTier = 0;
 function renderShop() {
   const can = srv.ok && tg && tg.initData && tg.openInvoice, dis = can && !buying ? '' : 'disabled', spend = srv.ok && !buying ? '' : 'disabled', first = srv.ok && srv.first;
   const pk = ([id, pay, get], i) => { const real = first ? get * 2 : get, bonus = Math.round((real / pay - 1) * 100);
     return `<button class="sh-pack" data-act="buy" data-pack="${id}" ${dis} style="background:${PACK_BG[i]};animation-delay:${i * 50}ms">${bonus > 0 ? `<span class="sh-tag">${first ? 'ПЕРВЫЙ ×2' : '+' + bonus + '%'}</span>` : ''}
-      ${starPile(i + 1)}<b>${real}</b><small>${first ? '<s>' + get + '</s> Звёзд' : 'Звёзд'}</small><span class="sh-pr">${STAR}${pay}</span></button>`; };
+      ${starPile(Math.min(5, i + 1))}<b>${fmt(real)}</b><small>${first ? '<s>' + fmt(get) + '</s> Звёзд' : 'Звёзд'}</small><span class="sh-pr">${STAR}${fmt(pay)}</span></button>`; };
   const tile = (item, art, bg, title, sub, i) => `<button class="sh-tile" data-act="item" data-item="${item}" ${spend} style="animation-delay:${i * 40}ms"><span class="sh-ic" style="background:${bg}">${art}</span><b>${title}</b><small>${sub}</small><span class="sh-cost">${STAR}${STAR_COST[item]}</span></button>`;
   const KEYS = ['', 'vip_s', 'vip', 'vip_p'], CR = ['', 's', 'g', 'p'], cur = vipTier(), st = shopTier || (cur === 3 ? 3 : 2), T = VIP[st], cost = STAR_COST[KEYS[st]];
-  const hrs = T.free / 3600e3, perDay = (cost / 30).toFixed(1), owned = id => (srv.perks || []).includes(id), ownedStarter = owned('starter');
+  const hrs = T.free / 3600e3, perDay = (cost / 30).toFixed(1), owned = id => (srv.perks || []).includes(id);
+  const bundle = (id, title, tag, items, bg) => owned(id)
+    ? `<div class="sh-bundle done"><b>${title} получен</b><small>Одноразовый набор уже у тебя</small></div>`
+    : `<button class="sh-bundle" style="background:${bg}" data-act="item" data-item="${id}" ${spend}><div class="sh-bt"><b>${title}</b><span class="sh-bsave">${tag}</span></div><div class="sh-bl">${items.map(x => `<span>${x[0]}${x[1]}</span>`).join('')}</div><div class="sh-bp">${STAR}${STAR_COST[id]}<small>один раз на аккаунт</small></div></button>`;
   const label = cur === st ? 'Продлить' : cur > st ? 'Уже активен уровень выше' : cur > 0 ? 'Улучшить до ' + T.n : 'Получить';
   const perks = [[IC('chest'), `Сундук каждый день: ${fmt(T.chest)} монет${T.prem === 1 ? ' и Премиум' : T.prem === 2 ? ', Премиум через день' : ''}`], [IC('pct'), `+${Math.round(T.bonus * 100)}% к цене продажи`], [IC('clock'), `Открытие раз в ${String(hrs).replace('.', ',')} ч`],
     st === 1 ? [IC('crown'), 'Серебряный значок в рейтинге'] : [IC('wheel'), `${T.wheel} прокрута колеса в день`]];
@@ -1762,27 +1781,28 @@ function renderShop() {
     <div class="sh-tiles">
       ${tile('premium', IC('spark', 'lg'), 'linear-gradient(135deg,#ff7eb3,#ff758c)', 'Премиум', 'Следующее открытие: Редкое или выше', 0)}
       ${tile('epic', IC('crown', 'lg'), 'linear-gradient(135deg,#a18cd1,#fbc2eb)', 'Эпик-пропуск', 'Следующее открытие: Эпик или выше', 1)}
-      ${tile('charm', IC('bolt', 'lg'), 'linear-gradient(135deg,#43e97b,#38f9d7)', 'Талисман', `Шансы Редкого и выше ×1,6 на ${CHARM_ROLLS} открытий`, 2)}
-      ${tile('lucky', IC('clover', 'lg'), 'linear-gradient(135deg,#9be15d,#00e3ae)', 'Удачный час', Date.now() < S.luckUntil ? `Идёт: ещё ${Math.ceil((S.luckUntil - Date.now()) / 60000)} мин` : 'Шансы Редкого и выше ×2 на 60 минут', 3)}
-      ${tile('pick3', IC('cards', 'lg'), 'linear-gradient(135deg,#f093fb,#f5576c)', 'Выбор из трёх', S.pick3 ? `В запасе ×${S.pick3}. Выбери 1 из 3 имён` : 'Следующее открытие: выбери 1 из 3, остальные продадутся', 4)}
-      ${tile('insure', IC('shield', 'lg'), 'linear-gradient(135deg,#4facfe,#00f2fe)', 'Страховка', S.insure ? `В запасе ×${S.insure}. Апгрейд не сожжёт имя` : 'Неудачный апгрейд не заберёт имя', 5)}
-      ${tile('freeze', IC('snow', 'lg'), 'linear-gradient(135deg,#a1c4fd,#c2e9fb)', 'Заморозка серии', S.freeze ? `В запасе ×${S.freeze}. Спасёт пропущенный день` : 'Спасёт серию дней, если пропустишь один день', 6)}
-      ${tile('tomorrow', IC('cal', 'lg'), 'linear-gradient(135deg,#fbc2eb,#a6c1ee)', 'Курс на завтра', S.tomorrowDay === dayKey() ? 'Открыт на складе до конца дня' : 'Покажем цены продажи на завтра', 7)}
+      ${tile('leg', IC('crown', 'lg'), 'linear-gradient(135deg,#f6d365,#fda085)', 'Легендарный пропуск', S.legPass ? `В запасе ×${S.legPass}` : 'Следующее открытие: Легендарное или выше', 2)}
+      ${tile('myth', IC('crown', 'lg'), 'linear-gradient(135deg,#ff3d8b,#ff8a65)', 'Мифический пропуск', S.mythPass ? `В запасе ×${S.mythPass}` : 'Следующее открытие: Мифическое или выше', 3)}
+      ${tile('charm', IC('bolt', 'lg'), 'linear-gradient(135deg,#43e97b,#38f9d7)', 'Талисман', `Шансы Редкого и выше ×1,6 на ${CHARM_ROLLS} открытий`, 4)}
+      ${tile('lucky', IC('clover', 'lg'), 'linear-gradient(135deg,#9be15d,#00e3ae)', 'Удачный час', Date.now() < S.luckUntil ? `Идёт: ещё ${Math.ceil((S.luckUntil - Date.now()) / 60000)} мин` : 'Шансы Редкого и выше ×2 на 60 минут', 5)}
+      ${tile('pick3', IC('cards', 'lg'), 'linear-gradient(135deg,#f093fb,#f5576c)', 'Выбор из трёх', S.pick3 ? `В запасе ×${S.pick3}. Выбери 1 из 3 имён` : 'Следующее открытие: выбери 1 из 3, остальные продадутся', 6)}
+      ${tile('insure', IC('shield', 'lg'), 'linear-gradient(135deg,#4facfe,#00f2fe)', 'Страховка', S.insure ? `В запасе ×${S.insure}. Апгрейд не сожжёт имя` : 'Неудачный апгрейд не заберёт имя', 7)}
+      ${tile('freeze', IC('snow', 'lg'), 'linear-gradient(135deg,#a1c4fd,#c2e9fb)', 'Заморозка серии', S.freeze ? `В запасе ×${S.freeze}. Спасёт пропущенный день` : 'Спасёт серию дней, если пропустишь один день', 8)}
+      ${tile('tomorrow', IC('cal', 'lg'), 'linear-gradient(135deg,#fbc2eb,#a6c1ee)', 'Курс на завтра', S.tomorrowDay === dayKey() ? 'Открыт на складе до конца дня' : 'Покажем цены продажи на завтра', 9)}
     </div>
-    <div class="sec">Набор новичка</div>
-    ${ownedStarter ? `<div class="sh-bundle done"><b>Набор новичка получен</b><small>Одноразовый набор уже у тебя</small></div>` : `<button class="sh-bundle" data-act="item" data-item="starter" ${spend}>
-      <div class="sh-bt"><b>Набор новичка</b><span class="sh-bsave">выгода почти вдвое</span></div>
-      <div class="sh-bl"><span>${IC('spark')}3 Премиум-открытия</span><span>${IC('bolt')}Талисман удачи</span><span>${IC('crown')}Эпик-пропуск</span><span class="co">${COIN}1 500 монет</span></div>
-      <div class="sh-bp">${STAR}${STAR_COST.starter}<small>один раз на аккаунт</small></div></button>`}
+    <div class="sec">Наборы, один раз на аккаунт</div>
+    ${bundle('starter', 'Набор новичка', 'выгода ×2,5', [[IC('spark'), `${STARTER.prem} Премиум-открытий`], [IC('bolt'), `${STARTER.charm} Талисмана удачи`], [IC('crown'), `${STARTER.epic} Эпик-пропуска`], [COIN, fmt(STARTER.coins) + ' монет']], 'linear-gradient(135deg,#11998e,#38ef7d)')}
+    ${bundle('bundle_big', 'Большой набор', 'выгода ×3', [[IC('spark'), `${BIG.prem} Премиум-открытий`], [IC('bolt'), `${BIG.charm} Талисманов`], [IC('crown'), `${BIG.epic} Эпик-пропусков`], [IC('crown'), `${BIG.leg} Легендарных пропуска`], [IC('layers'), `+${BIG.slots * SLOT_PACK} мест на складе`], [COIN, fmt(BIG.coins) + ' монет']], 'linear-gradient(135deg,#7f53ac,#647dee)')}
     <div class="sec">Внешний вид, навсегда</div>
     <div class="sh-cos">${FRAMES.map(([id, nm]) => { const own = owned(id), on = srv.frame === id; return `<div class="sh-co"><span class="avatar${frameCls(id)}" style="${avGrad(myName)}">${esc((myName[0] || '?').toUpperCase())}</span><b>${nm}</b><small>Рамка</small>${own ? `<button class="sh-cb ${on ? 'on' : ''}" data-act="equip" data-id="${id}">${on ? 'Снять' : 'Надеть'}</button>` : `<button class="sh-cb buy" data-act="item" data-item="${id}" ${spend}>${STAR}${STAR_COST[id]}</button>`}</div>`; }).join('')}</div>
-    <div class="sh-cos two">${SKINS.map(([id, nm]) => { const own = owned(id), on = S.skin === id; return `<div class="sh-co"><span class="sh-skin sk-${id.replace('skin_', '')}"></span><b>${nm}</b><small>Скин карточки</small>${own ? `<button class="sh-cb ${on ? 'on' : ''}" data-act="equip" data-id="${id}">${on ? 'Снять' : 'Надеть'}</button>` : `<button class="sh-cb buy" data-act="item" data-item="${id}" ${spend}>${STAR}${STAR_COST[id]}</button>`}</div>`; }).join('')}</div>
+    <div class="sh-cos">${SKINS.map(([id, nm]) => { const own = owned(id), on = S.skin === id; return `<div class="sh-co"><span class="sh-skin sk-${id.replace('skin_', '')}"></span><b>${nm}</b><small>Скин карточки</small>${own ? `<button class="sh-cb ${on ? 'on' : ''}" data-act="equip" data-id="${id}">${on ? 'Снять' : 'Надеть'}</button>` : `<button class="sh-cb buy" data-act="item" data-item="${id}" ${spend}>${STAR}${STAR_COST[id]}</button>`}</div>`; }).join('')}</div>
     <div class="sec">Склад и монеты</div>
     <div class="sh-tiles">
       ${tile('slots', IC('layers', 'lg'), 'linear-gradient(135deg,#4facfe,#00f2fe)', `+${SLOT_PACK} мест`, `Склад ${invCap()} → ${invCap() + SLOT_PACK}`, 0)}
-      ${tile('coins_s', coinPile(1), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_s)} монет`, 'Горсть', 1)}
-      ${tile('coins_m', coinPile(2), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_m)} монет`, 'Выгоднее на 8%', 2)}
-      ${tile('coins_l', coinPile(3), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_l)} монет`, 'Выгоднее на 17%', 3)}
+      ${tile('slots_l', IC('layers', 'lg'), 'linear-gradient(135deg,#00c6ff,#0072ff)', `+${SLOT_PACK * 4} мест`, `Склад ${invCap()} → ${invCap() + SLOT_PACK * 4}`, 1)}
+      ${tile('coins_s', coinPile(1), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_s)} монет`, `${fmt(COIN_PACKS.coins_s / STAR_COST.coins_s)} за Звезду`, 2)}
+      ${tile('coins_m', coinPile(2), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_m)} монет`, `${fmt(COIN_PACKS.coins_m / STAR_COST.coins_m)} за Звезду`, 3)}
+      ${tile('coins_l', coinPile(3), 'linear-gradient(135deg,#f6d365,#fda085)', `${fmt(COIN_PACKS.coins_l)} монет`, `${fmt(COIN_PACKS.coins_l / STAR_COST.coins_l)} за Звезду`, 4)}
     </div>
     <div class="sh-honest">${IC('shield')}<span><b>Всё честно.</b> Цена и награда видны заранее. За Звёзды нет лутбоксов и скрытых шансов, а платные усиления дают ускорение, но не отнимают ничего у других игроков.</span></div>
     <div class="note">${!tg || !tg.initData ? 'Покупки работают только внутри Telegram.' : srv.ok ? 'Платёж проверяет сервер, Звёзды приходят автоматически.' : 'Сервер не отвечает. Покупки появятся, как только он включится.'}</div>`);
@@ -1812,7 +1832,7 @@ async function buyItem(item, silent) {
   if (srv.stars < STAR_COST[item]) { needStars(item); return false; }
   buying = true;
   try {
-    if ((FRAMES.some(f => f[0] === item) || SKINS.some(s => s[0] === item) || item === 'starter') && (srv.perks || []).includes(item)) { toast('Это уже куплено'); return false; }
+    if ((FRAMES.some(f => f[0] === item) || SKINS.some(s => s[0] === item) || item === 'starter' || item === 'bundle_big') && (srv.perks || []).includes(item)) { toast('Это уже куплено'); return false; }
     const j = await api('spend', { item }); srv.stars = j.stars; srv.vip = j.vip; if (j.tier) srv.tier = j.tier; if (j.perks) srv.perks = j.perks;
   } catch (e) {
     buying = false;
@@ -1831,7 +1851,11 @@ async function buyItem(item, silent) {
   else if (item === 'insure') { S.insure++; msg = 'Страховка апгрейда в запасе'; }
   else if (item === 'freeze') { S.freeze++; msg = 'Заморозка серии в запасе'; }
   else if (item === 'tomorrow') { S.tomorrowDay = dayKey(); msg = 'Курс на завтра открыт на вкладке «Склад»'; }
-  else if (item === 'starter') { S.prem += 3; S.charm += CHARM_ROLLS; S.epic++; S.coins += 1500; msg = 'Набор новичка получен'; const [x, y] = centerOf($('#shopBody')); flyTo(x, y, $('#walCoin'), 8, 'coin'); burst(innerWidth / 2, innerHeight * .4, 3); }
+  else if (item === 'leg') { S.legPass++; msg = 'Легендарный пропуск в запасе'; }
+  else if (item === 'myth') { S.mythPass++; msg = 'Мифический пропуск в запасе'; }
+  else if (item === 'slots_l') { S.slots += 4; msg = `Склад расширен до ${invCap()}`; }
+  else if (item === 'bundle_big') { S.prem += BIG.prem; S.charm += BIG.charm * CHARM_ROLLS; S.epic += BIG.epic; S.legPass += BIG.leg; S.slots += BIG.slots; S.coins += BIG.coins; msg = 'Большой набор получен'; const [x, y] = centerOf($('#shopBody')); flyTo(x, y, $('#walCoin'), 10, 'coin'); burst(innerWidth / 2, innerHeight * .4, 4); SND.win(4); }
+  else if (item === 'starter') { S.prem += STARTER.prem; S.charm += STARTER.charm * CHARM_ROLLS; S.epic += STARTER.epic; S.coins += STARTER.coins; msg = 'Набор новичка получен'; const [x, y] = centerOf($('#shopBody')); flyTo(x, y, $('#walCoin'), 8, 'coin'); burst(innerWidth / 2, innerHeight * .4, 3); }
   else if (FRAMES.some(f => f[0] === item)) { msg = 'Рамка куплена и надета'; api('equip', { id: item }).then(r => { srv.frame = r.frame; renderAll(); }).catch(() => {}); }
   else if (SKINS.some(s => s[0] === item)) { S.skin = item; msg = 'Скин куплен и надет'; }
   else if (item === 'vip' || item === 'vip_s' || item === 'vip_p') msg = 'Подписка ' + VIP[vipTier()].n + ' активна';
