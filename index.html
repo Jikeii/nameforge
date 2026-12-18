@@ -1802,7 +1802,7 @@ function renderInv() {
 
 /* ---------- leaderboard ---------- */
 let seg = 'league';
-const pAttr = a => (a.k ? ` data-act="prof" data-k="${a.k}" role="button" tabindex="0"` : a.me && srv.prof ? ` data-act="prof" data-k="${srv.prof.k}" role="button" tabindex="0"` : '');
+const pAttr = a => (a.bot ? ` data-act="botProf" data-bn="${esc(a.name)}" data-bp="${a.p}" role="button" tabindex="0"` : a.k ? ` data-act="prof" data-k="${a.k}" role="button" tabindex="0"` : a.me && srv.prof ? ` data-act="prof" data-k="${srv.prof.k}" role="button" tabindex="0"` : '');
 const avHTML = (name, me, fr) => `<div class="av${frameCls(me ? srv.frame : fr)}" style="${avGrad(name)}">${avInner(name, me)}</div>`;
 function board(all, mine, rank, sub, note) {
   const pod = (i, cls) => { const a = all[i]; return `<div class="pod ${cls}"${pAttr(a)}><div class="avw">${i === 0 ? `<svg class="ic crown"><use href="#i-crown"/></svg>` : ''}${avHTML(a.name, a.me, a.fr)}</div><div class="nm">${esc(a.name)}</div><div class="pts">${a.p}</div><div class="step">${i + 1}</div></div>`; };
@@ -1816,15 +1816,15 @@ function board(all, mine, rank, sub, note) {
 function renderTop() {
   const body = $('#topBody'), mine = { name: myName, p: prestige(S.top), me: true };
   if (seg === 'world') {
-    if (!srv.ok) { body.innerHTML = `<div class="empty"><b>Нет связи с сервером</b>Мировой рейтинг появится, как только сервер ответит.</div>`; return; }
+    if (!srv.ok) { setHTML(body, `<div class="empty"><b>Нет связи с сервером</b>Мировой рейтинг появится, как только сервер ответит.</div>`); return; }
     const all = srv.top.map(a => ({ name: a.n, p: a.p, me: a.me, vip: a.v, fr: a.fr, k: a.k }));
-    body.innerHTML = board(all, mine, srv.rank, `Мировой рейтинг · место ${srv.rank}`, 'Нажми на игрока, чтобы открыть его профиль. Престиж: очки пяти лучших имён плюс бонус за редкость (Эпик +45, Мифик +250, Божественное +1000).');
+    setHTML(body, board(all, mine, srv.rank, `Мировой рейтинг · место ${srv.rank}`, 'Нажми на игрока, чтобы открыть его профиль. Престиж: очки пяти лучших имён плюс бонус за редкость (Эпик +45, Мифик +250, Божественное +1000).'));
     return;
   }
   const all = [mine, ...RIVALS.map((r, i) => ({ name: r[0], p: rivalPrestige(i), bot: true }))].sort((a, b) => b.p - a.p);
   const rank = all.indexOf(mine) + 1, next = all[rank - 2];
-  body.innerHTML = board(all, mine, rank, `Лига «${leagueOf(mine.p)}»${next ? ` · до #${rank - 1}: ещё ${next.p - mine.p + 1}` : ' · ты лидер'}`,
-    `В лиге ты соревнуешься с ботами-коллекционерами, их очки меняются каждый день. Твой престиж считается по лучшим именам: ${S.top.length ? S.top.map(t => '@' + esc(t.name)).join(', ') : 'пока нет, начни открывать имена'}.`);
+  setHTML(body, board(all, mine, rank, `Лига «${leagueOf(mine.p)}»${next ? ` · до #${rank - 1}: ещё ${next.p - mine.p + 1}` : ' · ты лидер'}`,
+    `В лиге ты соревнуешься с ботами-коллекционерами, их очки меняются каждый день. Твой престиж считается по лучшим именам: ${S.top.length ? S.top.map(t => '@' + esc(t.name)).join(', ') : 'пока нет, начни открывать имена'}.`));
 }
 
 /* ---------- shop ---------- */
@@ -2117,18 +2117,31 @@ let profDraft = null, profTok = 0;
 const profCache = new Map();
 const miniCard = (n, t) => `<div class="mc" data-t="${t}" style="--c-rgb:${TIERS[t].rgb}"><small>${TIERS[t].ru}</small><b>@${esc(n)}</b></div>`;
 async function openProfile(k, force) {
-  if (!k) return;
-  const tok = ++profTok, hit = profCache.get(k);
-  if (hit && !force && Date.now() - hit.t < 30000) { showProfile(hit.d); return; }
-  if (!$('#sheet').classList.contains('on')) { $('#sheetBody').innerHTML = `<div class="empty" style="padding:30px 10px"><b>Загружаю профиль…</b></div>`; sheet(true); }
-  try {
-    const d = await api('profile', { k });
+  if (!k) { toast('Профиль ещё не готов, обнови рейтинг'); return; }
+  const tok = ++profTok, hit = profCache.get(k), open = $('#sheet').classList.contains('on');
+  if (hit && !force && Date.now() - hit.t < 30000) { showProfile(hit.d); if (!open) sheet(true); return; }
+  $('#sheetBody').innerHTML = `<div class="empty pf-wait" style="padding:30px 10px"><b>Загружаю профиль…</b></div>`;
+  if (!open) sheet(true);
+  let d = null, err = null;
+  for (let i = 0; i < 2 && !d; i++) {   // один повтор при обрыве связи
+    try { d = await api('profile', { k }); } catch (e) { err = e; if (e.status) break; }
+  }
+  if (tok !== profTok || !$('#sheet').classList.contains('on')) return;
+  if (d) {
     profCache.set(k, { t: Date.now(), d });
     if (profCache.size > 40) profCache.delete(profCache.keys().next().value);
-    if (tok === profTok && $('#sheet').classList.contains('on')) showProfile(d);
-  } catch (e) {
-    if (tok === profTok) $('#sheetBody').innerHTML = `<div class="empty" style="padding:30px 10px"><b>${e.status === 404 ? 'Игрок не найден' : 'Нет связи с сервером'}</b>${e.status === 404 ? 'Возможно, профиль удалён.' : 'Попробуй ещё раз чуть позже.'}</div>`;
+    showProfile(d); return;
   }
+  const st = err && err.status, msg = st === 404 ? ['Игрок не найден', 'Возможно, профиль удалён.'] : st === 401 ? ['Сессия устарела', 'Закрой и снова открой игру.'] : ['Нет связи с сервером', 'Проверь интернет и попробуй ещё раз.'];
+  $('#sheetBody').innerHTML = `<div class="empty" style="padding:30px 10px"><b>${msg[0]}</b>${msg[1]}</div>` + (st === 404 || st === 401 ? '' : `<button class="btn wide" data-act="prof" data-k="${k}" data-force="1">Повторить</button>`);
+}
+function showBot(name, p) {
+  $('#sheetBody').innerHTML = `<div class="pf" style="--pa:${ACCENTS[7]}"><div class="pf-ban"></div>
+    <div class="pf-head"><div class="avatar pf-av" style="${avGrad(name)}">${esc((name[0] || '?').toUpperCase())}</div>
+      <div class="pf-nm">${esc(name)}<span class="tag">БОТ</span></div><div class="pf-st">Соперник в лиге</div></div>
+    <div class="grid2"><div class="stat"><small>Престиж</small><b>${fmt(p)}</b></div><div class="stat"><small>Лига</small><b>${leagueOf(p)}</b></div></div>
+    <div class="note">Боты-коллекционеры соревнуются с тобой в лиге, их очки меняются каждый день. Профили живых игроков смотри во вкладке «Весь мир».</div></div>`;
+  sheet(true);
 }
 function showProfile(d) {
   const skin = d.skin ? ' sk-' + d.skin.replace('skin_', '') : '';
@@ -2312,7 +2325,8 @@ document.addEventListener('click', async e => {
   else if (a === 'setToggle') { setSetting(d.k, !S.set[d.k]); hap('s'); }
   else if (a === 'moreGo') { moreView = d.v; if (d.v === 'prof') profDraft = null; hap('s'); renderMore(); window.scrollTo({ top: 0 }); if (moreView === 'admin') { adm.users = null; adm.sort = 'recent'; loadAdmin().then(() => loadUsers('')); } }
   else if (a === 'invite') invite();
-  else if (a === 'prof') openProfile(d.k);
+  else if (a === 'prof') openProfile(d.k, !!d.force);
+  else if (a === 'botProf') showBot(d.bn, +d.bp);
   else if (a === 'like') likeProfile(ac, d.k);
   else if (a === 'pfEdit') { showTab('more'); moreView = 'prof'; profDraft = null; renderMore(); }
   else if (a === 'pfAcc') { if (profDraft) { profDraft.accent = +d.i; $$('.pf-dot').forEach(x => x.classList.toggle('on', x === ac)); hap('s'); } }
@@ -2381,7 +2395,7 @@ document.addEventListener('click', async e => {
 function refreshActive() {
   if (pressing || $('#sheet').classList.contains('on')) { clearTimeout(refreshActive._t); refreshActive._t = setTimeout(refreshActive, 500); return; }   // не перерисовываем под пальцем
   const t = $('.tab.active').id.slice(4);
-  if (t === 'inv') renderInv(); else if (t === 'top') renderTop(); else if (t === 'shop') renderShop(); else if (t === 'more' && moreView === 'main') renderMore();
+  if (t === 'inv') renderInv(); else if (t === 'top') renderTop(); else if (t === 'shop') renderShop(); else if (t === 'more' && moreView !== 'appr' && moreView !== 'prof') renderMore();
   renderBuffs(); renderGift && renderGift();
 }
 function showTab(t) {
