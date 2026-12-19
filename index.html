@@ -1637,7 +1637,7 @@ function qAdd(i, n = 1) { ensureDaily(); S.q.p[i] = Math.min(QUESTS[i].n, S.q.p[
 
 /* одно открытие: сервер уже выбрал редкость, игра подбирает имя этой редкости, раскрывает, считает статистику */
 async function openOnce(tier, { fast = false, last = true, pick = false } = {}) {
-  let res = generate(tier, { mode: S.mode, kw: '', avoid: new Set(S.inv) });
+  let res = genTier(tier, S.mode);
   hap('i', 'soft');
   await reveal(res, fast);
   card.classList.remove('rolling');
@@ -1664,6 +1664,8 @@ async function openOnce(tier, { fast = false, last = true, pick = false } = {}) 
   if (auto && !fast) { const [x, y] = centerOf(card); flyTo(x, y, $('#walCoin'), Math.min(6, 2 + t), 'coin'); }
   return { res, auto, value, want: tier };
 }
+/* имя не выше выданной редкости: для Мифика генератор изредка попадает в Космическое, такое сервер не примет */
+function genTier(tier, mode = 'mix') { let r = null; for (let i = 0; i < 6; i++) { r = generate(tier, { mode, kw: '', avoid: new Set(S.inv) }); if (r && r.tier <= tier) return r; } return generate(Math.min(tier, 5) - 1 < 0 ? 0 : Math.min(tier, 5) - 1, { mode, avoid: new Set(S.inv) }); }
 /* проданные имена сообщаем серверу пачкой при синхронизации: их больше нельзя поставить в апгрейд */
 function soldQ(...names) { S.soldQ = (S.soldQ || []).concat(names).slice(-500); }
 /* подтверждение открытых имён; если связь оборвалась, отправим с ближайшей синхронизацией */
@@ -2630,7 +2632,7 @@ async function upRun() {
   const refund = upRefund(name);
   if (mid) { mid.textContent = win ? 'УСПЕХ' : 'ПОЧТИ'; mid.style.color = win ? 'var(--ok)' : 'var(--gold)'; mid.style.fontSize = '26px'; } if (midSmall) midSmall.textContent = win ? 'поздравляем' : saved ? 'страховка сработала' : `+${refund} монет`;
   if (win) {
-    let res; for (let k = 0; k < 4; k++) { res = generate(t, { mode: 'mix', avoid: new Set(S.inv) }); if (res && res.tier >= t) break; }
+    let res = genTier(t, 'mix');
     claimNames(R.rid, [res.name]); S.inv.unshift(res.name); AC.set(res.name, res); bumpTop(res); xpGain(8 + t * 6); save(); renderAll(); checkAch();
     SND.win(res.tier); hap('n', 'success'); burst(innerWidth / 2, innerHeight * .4, res.tier); flash(res.tier);
     await sleep(quick() ? 0 : 650);
