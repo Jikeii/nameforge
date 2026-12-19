@@ -677,6 +677,72 @@ button:disabled{cursor:default}
 .lite .row::after,.lite .row::before,.lite .mc::after,.lite .mc::before,.lite .card .sheen::before,.lite .card::after,.lite .pf-ban::after,.lite .card .holo::before{animation:none!important}
 .lite .row::after,.lite .mc::after,.lite .card[data-skin="crystal"]::after{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---------- кланы ---------- */
+.seg.seg3{grid-template-columns:1fr 1fr 1fr}
+.cem{--cc:139,151,179;display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:rgba(var(--cc),.16);box-shadow:inset 0 0 0 1px rgba(var(--cc),.42);color:rgb(var(--cc))}
+.cem svg{width:62%;height:62%;fill:currentColor;stroke:none}
+.cem svg .ln{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cem svg .cut{fill:var(--s1)}
+.cem.sm{width:24px;height:24px;border-radius:8px}
+.cem.lg{width:52px;height:52px;border-radius:16px}
+.cem.xl{width:56px;height:56px;border-radius:18px}
+.cem.xxl{width:72px;height:72px;border-radius:22px;box-shadow:inset 0 0 0 1.5px rgba(var(--cc),.55),0 10px 30px -8px rgba(var(--cc),.55)}
+.ctag{--cc:139,151,179;display:inline-flex;align-items:center;height:19px;padding:0 6px;margin-left:6px;border-radius:6px;font-size:10.5px;font-weight:900;letter-spacing:.06em;color:rgb(var(--cc));background:rgba(var(--cc),.14);vertical-align:2px}
+.cmine{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:22px;background:linear-gradient(120deg,rgba(var(--cc),.2),var(--s2) 70%);border:1px solid rgba(var(--cc),.35);transition:transform .2s var(--ease)}
+.cmine:active{transform:scale(.985)}
+.cmeta{flex:1;min-width:0}.cmeta b{display:block;font-size:16.5px}.cmeta small{color:var(--muted);font-size:12.5px}
+.cpts{text-align:right}.cpts b{display:block;font-size:22px;font-weight:900}.cpts small{font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+.cdot{position:absolute;top:-6px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--acc);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;animation:pop .5s var(--ease)}
+.chero{text-align:center;padding:20px 16px 16px;border-radius:24px;background:var(--s1);border:1px solid var(--line)}
+.chero-ic{display:flex;justify-content:center;margin-bottom:12px}
+.chero-ic .cem{margin:0 -6px;animation:cfloat 4s ease-in-out infinite}
+.chero-ic .cem:nth-child(2){transform:translateY(-8px) scale(1.12);z-index:1;animation-delay:-1.3s}
+.chero-ic .cem:nth-child(3){animation-delay:-2.6s}
+@keyframes cfloat{50%{translate:0 -5px}}
+.chero b{display:block;font-size:19px}.chero p{color:var(--muted);font-size:13.5px;line-height:1.5;margin:6px 0 14px}
+.chero small{display:block;margin-top:8px;color:var(--muted);font-size:12.5px}
+.crow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);animation:trIn .4s both;transition:transform .15s}
+.crow:active{transform:scale(.985)}
+.crow.me{background:var(--s2);border-color:var(--line2)}
+.crow .n{width:22px;font-weight:800;color:var(--muted)}
+.crow .cnm{flex:1;min-width:0}.crow .cnm b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .cnm small{color:var(--muted);font-size:12px}.crow .cnm .ctag{margin-left:0;margin-right:4px}
+.crow .pt,.cmem .pt{font-weight:900;font-size:15px}
+.cmem .pt.off{color:var(--dim);text-decoration:line-through}
+.cmem{width:100%;text-align:left}
+.crole{display:inline-grid;place-items:center;margin-left:6px;vertical-align:-3px}
+.crole .ic{width:15px;height:15px}.crole.r2{color:var(--gold)}.crole.r1{color:#7cc4ff}
+.ondot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-left:6px;vertical-align:2px;box-shadow:0 0 8px var(--ok)}
+.cpage .cban{display:flex;align-items:center;gap:16px;padding:18px;margin:-4px 0 12px;border-radius:24px;background:radial-gradient(120% 140% at 0% 0%,rgba(var(--cc),.32),transparent 60%),var(--s2);border:1px solid rgba(var(--cc),.3);animation:cbanIn .5s var(--ease) both}
+@keyframes cbanIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.cpage .cban .cem.xxl{animation:cemIn .7s cubic-bezier(.34,1.56,.64,1) both .1s}
+@keyframes cemIn{from{transform:scale(.4) rotate(-20deg);opacity:0}}
+.ctitle{font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-bottom:4px}
+.cban .ctag,.cprev .ctag{margin-left:0}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cbtns>.btn:only-child{grid-column:1/-1}
+.cstack{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.btn.danger{color:#ff8d9b}
+.creq .ib.ok{color:var(--ok)}
+.sec .cnt{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:#fff;font-size:11.5px;display:inline-grid;place-items:center;letter-spacing:0}
+.cprev{display:flex;align-items:center;gap:16px;padding:16px;border-radius:22px;background:var(--s2);border:1px solid var(--line2);margin-bottom:4px}
+.cemgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cemgrid button{display:grid;place-items:center;height:52px;border-radius:14px;background:var(--s1);border:1px solid var(--line);transition:transform .2s var(--ease),border-color .2s}
+.cemgrid button.on{border-color:var(--line2);background:var(--s3);transform:scale(1.06)}
+.cemgrid button:active{transform:scale(.92)}
+.pf-clan{display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:4px 10px 4px 4px;border-radius:12px;background:var(--s2);border:1px solid var(--line2);font-weight:800;font-size:13px}
+.pf-clan .ctag{margin-left:0}
+.admbox{margin-top:14px;padding:12px;border-radius:18px;border:1px dashed rgba(255,191,58,.45);background:rgba(255,191,58,.05)}
+.admbox>b{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gold);margin-bottom:10px;letter-spacing:.02em}
+.admtabs{position:sticky;top:calc(var(--sat) + 6px);z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;margin:4px 0 12px;border-radius:16px;background:rgba(14,15,21,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.admtabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border-radius:12px;color:var(--muted);font-size:11px;font-weight:800;transition:background .25s var(--ease),color .25s}
+.admtabs button .ic{width:18px;height:18px}
+.admtabs button.on{background:var(--s3);color:#fff}
+.adm-s{animation:trIn .35s both}
+.tdot{width:9px;height:9px;border-radius:3px;background:rgb(var(--c-rgb));flex:none;box-shadow:0 0 8px rgba(var(--c-rgb),.7)}
+.lite .chero-ic .cem{animation:none}
+.ptag{margin:2px 0 1px}.ptag .ctag{margin-left:0}
 </style>
 </head>
 <body>
@@ -784,7 +850,7 @@ button:disabled{cursor:default}
   <section class="tab" id="tab-top">
     <h1 class="h1">Рейтинг</h1>
     <p class="sub">Престиж — очки пяти лучших имён, которые ты когда-либо выбил, плюс бонус за редкость. Продажа его не снижает.</p>
-    <div class="seg"><button class="on" data-seg="league">Лига</button><button data-seg="world">Весь мир</button></div>
+    <div class="seg seg3"><button class="on" data-seg="league">Лига</button><button data-seg="world">Весь мир</button><button data-seg="clans">Кланы</button></div>
     <div id="topBody"></div>
   </section>
 
@@ -1279,7 +1345,13 @@ function cloudLoad(done) {
 }
 
 /* ---------- server ---------- */
-let srv = { ok: false, stars: 0, vip: 0, tier: 0, skew: 0, gate: null, admin: false, bot: '', top: [], rank: 0, banned: false, id: 0, news: '', first: false, gift: null, maint: '', maintOn: false, perks: [], frame: '', prof: null };
+let srv = { ok: false, stars: 0, vip: 0, tier: 0, skew: 0, gate: null, admin: false, bot: '', top: [], rank: 0, banned: false, id: 0, news: '', first: false, gift: null, maint: '', maintOn: false, perks: [], frame: '', prof: null, p: 0, noleague: false, clan: null, wheel: 0, chest: false };
+/* усиления и таймеры живут на сервере: игра только показывает их */
+function applyCr(c) {
+  if (!c) return;
+  S.prem = c.prem; S.epic = c.epic; S.legPass = c.leg; S.mythPass = c.myth; S.charm = c.charm; S.pick3 = c.pick3; S.insure = c.insure;
+  S.luckUntil = c.luck * 1000; S.freeAt = c.free * 1000; S.pity = c.pity; if (c.mig) S.migV = 2; if (typeof c.p === 'number') srv.p = c.p;
+}
 const vipTier = () => (srv.ok && srv.vip * 1000 > Date.now() + srv.skew ? Math.max(1, srv.tier || 2) : 0);
 const isVip = () => vipTier() > 0, vipBonus = () => (vipTier() ? VIP[vipTier()].bonus : 0);
 const vbadge = t => { t = t === true ? 2 : (t | 0); return t >= 1 && t <= 3 ? `<span class="vb vb${t}">${IC('crown', 'sm')}${VIP[t].n}</span>` : ''; };
@@ -1301,9 +1373,14 @@ function syncServer(fresh) {
   syncBusy = (async () => {
     let failed = false;
     try {
-      const j = await api('sync', { p: prestige(S.top), rolls: S.rolls, counts: S.counts, lvl: S.lvl, fresh: !!fresh });
+      const claims = (S.claimQ || []).slice(0, 20), sold = (S.soldQ || []).slice(0, 500);
+      const body = { lvl: S.lvl, fresh: !!fresh, claims, sold };
+      if (S.migV !== 2) body.legacy = { inv: S.inv, top: S.top.map(t => t.name), cr: { prem: S.prem, epic: S.epic, leg: S.legPass, myth: S.mythPass, charm: S.charm, pick3: S.pick3, insure: S.insure, luck: S.luckUntil, free: S.freeAt, pity: S.pity } };
+      const j = await api('sync', body);
+      S.claimQ = (S.claimQ || []).slice(claims.length); S.soldQ = (S.soldQ || []).slice(sold.length);
       const was = srv.stars;
-      srv = { ok: true, stars: j.stars, vip: j.vip, tier: j.tier || 0, skew: j.now * 1000 - Date.now(), gate: j.gate, admin: !!j.admin, bot: j.bot, top: j.top, rank: j.rank, banned: !!j.banned, id: j.id, news: j.news || '', first: !!j.first, gift: j.gift || null, maint: j.maint || '', maintOn: !!j.maintOn, perks: j.perks || [], frame: j.frame || '', prof: j.prof || null };
+      srv = { ok: true, stars: j.stars, vip: j.vip, tier: j.tier || 0, skew: j.now * 1000 - Date.now(), gate: j.gate, admin: !!j.admin, bot: j.bot, top: j.top, rank: j.rank, banned: !!j.banned, id: j.id, news: j.news || '', first: !!j.first, gift: j.gift || null, maint: j.maint || '', maintOn: !!j.maintOn, perks: j.perks || [], frame: j.frame || '', prof: j.prof || null, p: srv.p, noleague: !!j.noleague, clan: j.clan || null, wheel: j.wheel || 0, chest: !!j.chest };
+      applyCr(j.cr);
       if (j.prof) {   // скин хранится на сервере; старый локальный скин переносим один раз
         if (!j.prof.skin && S.skin && srv.perks.includes(S.skin) && !S.skinMig) { S.skinMig = 1; api('equip', { id: S.skin, kind: 'skin' }).catch(() => {}); }
         else S.skin = j.prof.skin || '';
@@ -1558,21 +1635,16 @@ function xpGain(n) {
 }
 function qAdd(i, n = 1) { ensureDaily(); S.q.p[i] = Math.min(QUESTS[i].n, S.q.p[i] + n); }
 
-/* одно открытие: подбор имени, раскрытие, автопродажа, статистика */
-async function openOnce(kind, { fast = false, last = true } = {}) {
-  let gifted = null;
-  if (srv.ok && srv.gift && srv.gift.n > 0) {   // подарок от админа: сервер сам решает, выдавать ли гарантированную редкость
-    try { const g = await api('gift_take'); if (g.taken) gifted = g.tier; srv.gift = g.n > 0 ? { tier: g.tier, n: g.n } : null; } catch (e) {}
-  }
-  const kw = '', tier = gifted != null ? gifted : pickTier(kind); let res = generate(tier, { mode: S.mode, kw, avoid: new Set(S.inv) });
-  if (S.epic > 0) S.epic--; if (S.legPass > 0) S.legPass--; if (S.mythPass > 0) S.mythPass--;
+/* одно открытие: сервер уже выбрал редкость, игра подбирает имя этой редкости, раскрывает, считает статистику */
+async function openOnce(tier, { fast = false, last = true, pick = false } = {}) {
+  let res = generate(tier, { mode: S.mode, kw: '', avoid: new Set(S.inv) });
   hap('i', 'soft');
   await reveal(res, fast);
   card.classList.remove('rolling');
-  if (S.pick3 > 0 && !fast) { S.pick3--; res = await choose3(res); }
+  if (pick && !fast) res = await choose3(res);
   AC.set(res.name, res);
   const t = res.tier, auto = autoOn(res), day = dayKey(); let value = 0;
-  if (auto) { value = priceOf(res, day, vipBonus()); S.coins += value; S.sold++; S.earned += value; ensureDaily(); qAdd(2); }
+  if (auto) { value = priceOf(res, day, vipBonus()); S.coins += value; S.sold++; S.earned += value; ensureDaily(); qAdd(2); soldQ(res.name); }
   else S.inv.unshift(res.name);
   paint(card, res, { animate: last || !fast }); setAmbient(t); if (last || t >= 2) SND.win(t);
   if (auto) { f(card, 'stamp').textContent = 'АВТОПРОДАЖА'; }
@@ -1585,30 +1657,49 @@ async function openOnce(kind, { fast = false, last = true } = {}) {
     if (!quick()) { setTimeout(() => burst(innerWidth * .2, innerHeight * .4, 4), 350); setTimeout(() => burst(innerWidth * .8, innerHeight * .4, 4), 500); } }
   else if (t === 4) { hap('n', 'success'); setTimeout(() => hap('i', 'heavy'), 160); }
   else if (t === 3) hap('i', 'heavy'); else if (t === 2) hap('i', 'medium'); else hap('i', 'light');
-  S.rolls++; S.counts[t]++; S.pity = t >= 3 ? 0 : S.pity + 1; if (S.charm > 0) S.charm--;
+  S.rolls++; S.counts[t]++;
   if (res.name.length === 5) S.fl.five = 1;
   S.hist = [res.name, ...S.hist.filter(x => x !== res.name)].slice(0, 14);
   bumpTop(res); ensureDaily(); qAdd(0); if (t >= 2) qAdd(1); xpGain(6 + t * 8);
   if (auto && !fast) { const [x, y] = centerOf(card); flyTo(x, y, $('#walCoin'), Math.min(6, 2 + t), 'coin'); }
   return { res, auto, value, want: tier };
 }
+/* проданные имена сообщаем серверу пачкой при синхронизации: их больше нельзя поставить в апгрейд */
+function soldQ(...names) { S.soldQ = (S.soldQ || []).concat(names).slice(-500); }
+/* подтверждение открытых имён; если связь оборвалась, отправим с ближайшей синхронизацией */
+function claimNames(rid, names) {
+  api('claim', { rid, names }).then(j => { if (j.cr) { applyCr(j.cr); renderAll(); } }).catch(() => { S.claimQ = (S.claimQ || []).concat([{ rid, names }]).slice(-20); save(); });
+}
+const ROLL_ERR = e => (e && e.data && e.data.error) || (e && e.status === 0 ? 'Нет связи с сервером. Открытия идут через сервер' : 'Сервер не ответил, попробуй ещё раз');
+async function rollSrv(kind, n) {
+  const body = { kind, n, pick3: kind !== 'coin' || n === 1 ? S.pick3 > 0 : false };
+  if (srv.admin && S.rig != null) { body.rig = S.rig; if (!S.rigHold) S.rig = null; }
+  card.classList.add('rolling');
+  try { const j = await api('roll', body); applyCr(j.cr); srv.gift = j.gift; if (j.gifts) toast(`Подарок от админа: ${TIERS[j.tiers[0]].ru}`); return j; }
+  catch (e) { card.classList.remove('rolling'); toast(ROLL_ERR(e), 3200); hap('n', 'warning'); if (e.status === 403 || e.status === 503) syncServer(true); return null; }
+}
 async function doOpen(kind) {
   if (rolling) return;
   const why = whyNot(kind); if (why) { toast(why); hap('n', 'warning'); return; }
-  if (kind === 'coin') S.coins -= ROLL_COST; else if (kind === 'free') S.freeAt = Date.now() + freeCd();
-  rolling = true; setButtons(); renderWallet(); if (document.activeElement) document.activeElement.blur();
-  const kw = '';
-  const r = await openOnce(kind);
+  rolling = true; setButtons(); if (document.activeElement) document.activeElement.blur();
+  const j = await rollSrv(kind, 1);
+  if (!j) { rolling = false; renderAll(); return; }
+  if (kind === 'coin') S.coins -= ROLL_COST;
+  renderWallet();
+  const r = await openOnce(j.tiers[0], { pick: j.pick });
+  claimNames(j.rid, [r.res.name]);
   save(); rolling = false; renderAll(); checkAch(); syncSoon();
-  if (kw && r.res.tier < r.want) toast('Твоё слово ограничивает редкость. Убери его для более крутых имён', 3200);
 }
 async function openMany(n) {
   if (rolling) return;
   const why = whyNot('coin', n); if (why) { toast(why); hap('n', 'warning'); return; }
-  S.coins -= ROLL_COST * n; rolling = true; setButtons(); renderWallet();
-  if (document.activeElement) document.activeElement.blur();
+  rolling = true; setButtons(); if (document.activeElement) document.activeElement.blur();
+  const j = await rollSrv('coin', n);
+  if (!j) { rolling = false; renderAll(); return; }
+  S.coins -= ROLL_COST * j.tiers.length; renderWallet();
   const out = [];
-  for (let i = 0; i < n; i++) out.push(await openOnce('coin', { fast: true, last: i === n - 1 }));
+  for (let i = 0; i < j.tiers.length; i++) out.push(await openOnce(j.tiers[i], { fast: true, last: i === j.tiers.length - 1 }));
+  claimNames(j.rid, out.map(o => o.res.name));
   save(); rolling = false; renderAll(); checkAch(); syncSoon(); openSummary(out);
 }
 async function openPremium() {
@@ -1619,13 +1710,13 @@ async function openPremium() {
     if (srv.stars < STAR_COST.premium) return needStars('premium');
     if (!(await buyItem('premium', true))) return;
   }
-  S.prem--; save(); doOpen('prem');
+  save(); doOpen('prem');
 }
 
 /* ---------- selling ---------- */
 function sellNames(names, origin) {
   const day = dayKey(), vip = vipBonus(); let c = 0, k = 0;
-  for (const n of names) { if (!S.inv.includes(n)) continue; c += priceOf(an(n), day, vip); k++; S.inv = S.inv.filter(x => x !== n); S.fav = S.fav.filter(x => x !== n); }
+  for (const n of names) { if (!S.inv.includes(n)) continue; c += priceOf(an(n), day, vip); k++; S.inv = S.inv.filter(x => x !== n); S.fav = S.fav.filter(x => x !== n); soldQ(n); }
   if (!k) return 0;
   ensureDaily(); S.coins += c; S.sold += k; S.earned += c; qAdd(2, k);
   $$('.card').forEach(cd => { if (names.includes(cd.dataset.n) && !cd.classList.contains('nosell')) cd.classList.add('sold'); });
@@ -1676,7 +1767,7 @@ const AUTO_LBL = ['Обычные', 'До Необычных', 'До Редки�
 const timeLeft = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 const ago = ts => { const s = Math.max(0, Date.now() / 1000 - ts); if (s < 90) return 'сейчас'; if (s < 3600) return Math.round(s / 60) + ' мин назад'; if (s < 86400) return Math.round(s / 3600) + ' ч назад'; return Math.round(s / 86400) + ' дн назад'; };
 const dailyReady = () => S.lastClaim !== dayKey();
-const chestReady = () => isVip() && S.vipDay !== dayKey();
+const chestReady = () => isVip() && srv.ok && !srv.chest;
 const questsReady = () => { ensureDaily(); return QUESTS.some((q, i) => S.q.p[i] >= q.n && !S.q.c[i]); };
 function setButtons() {
   const free = Date.now() >= S.freeAt, cant = !!whyNot('coin');
@@ -1709,12 +1800,14 @@ function openGift(id, name) {
     <div style="display:flex;gap:10px"><button class="btn wide" data-act="giftOk" data-id="${id}" data-clear="1">Снять подарок</button><button class="btn red wide" data-act="giftOk" data-id="${id}" data-clear="0">Отправить</button></div>`;
   sheet(true);
 }
-function claimChest() {
-  if (!chestReady()) return;
-  const t = vipTier(), T = VIP[t];
-  S.vipDay = dayKey(); S.vipN = (S.vipN || 0) + 1; S.coins += T.chest; const prem = T.prem === 1 || (T.prem === 2 && S.vipN % 2 === 0); if (prem) S.prem++;
+async function claimChest() {
+  if (!chestReady() || claimChest.busy) return;
+  claimChest.busy = true; let j;
+  try { j = await api('chest'); } catch (e) { claimChest.busy = false; toast((e && e.data && e.data.error) || 'Нет связи с сервером'); if (e && e.status === 409) { srv.chest = true; renderAll(); } return; }
+  claimChest.busy = false; srv.chest = true; applyCr(j.cr);
+  const T = VIP[vipTier()]; S.coins += j.coins;
   const [x, y] = centerOf($('#giftRow')); flyTo(x, y, $('#walCoin'), 8, 'coin'); SND.coin(); SND.win(3); hap('n', 'success'); burst(innerWidth / 2, innerHeight * .4, 3);
-  banner(IC('crown', 'lg'), 'Сундук: ' + T.n, prem ? `+${fmt(T.chest)} монет и Премиум-открытие` : `+${fmt(T.chest)} монет`); save(); renderAll();
+  banner(IC('crown', 'lg'), 'Сундук: ' + T.n, j.prem ? `+${fmt(j.coins)} монет и Премиум-открытие` : `+${fmt(j.coins)} монет`); save(); renderAll();
 }
 function openPromo() {
   $('#sheetBody').innerHTML = `<h1 class="h1">Промокод</h1><p class="sub">Введи код из канала или от друзей. Каждый код можно использовать один раз.</p>
@@ -1805,8 +1898,8 @@ let seg = 'league';
 const pAttr = a => (a.bot ? ` data-act="botProf" data-bn="${esc(a.name)}" data-bp="${a.p}" role="button" tabindex="0"` : a.k ? ` data-act="prof" data-k="${a.k}" role="button" tabindex="0"` : a.me && srv.prof ? ` data-act="prof" data-k="${srv.prof.k}" role="button" tabindex="0"` : '');
 const avHTML = (name, me, fr) => `<div class="av${frameCls(me ? srv.frame : fr)}" style="${avGrad(name)}">${avInner(name, me)}</div>`;
 function board(all, mine, rank, sub, note) {
-  const pod = (i, cls) => { const a = all[i]; return `<div class="pod ${cls}"${pAttr(a)}><div class="avw">${i === 0 ? `<svg class="ic crown"><use href="#i-crown"/></svg>` : ''}${avHTML(a.name, a.me, a.fr)}</div><div class="nm">${esc(a.name)}</div><div class="pts">${a.p}</div><div class="step">${i + 1}</div></div>`; };
-  const row = (a, n, i) => `<div class="lrow ${a.me ? 'me' : ''}"${pAttr(a)} style="animation-delay:${i * .03}s"><span class="n">${n}</span>${avHTML(a.name, a.me, a.fr)}<span class="nm">${esc(a.name)}${a.bot ? '<span class="tag">БОТ</span>' : ''}${vbadge(a.vip)}</span><span class="pt">${a.p}</span></div>`;
+  const pod = (i, cls) => { const a = all[i]; return `<div class="pod ${cls}"${pAttr(a)}><div class="avw">${i === 0 ? `<svg class="ic crown"><use href="#i-crown"/></svg>` : ''}${avHTML(a.name, a.me, a.fr)}</div><div class="nm">${esc(a.name)}</div>${a.ct ? `<div class="ptag">${ctag(a.ct, a.cc)}</div>` : ''}<div class="pts">${a.p}</div><div class="step">${i + 1}</div></div>`; };
+  const row = (a, n, i) => `<div class="lrow ${a.me ? 'me' : ''}"${pAttr(a)} style="animation-delay:${i * .03}s"><span class="n">${n}</span>${avHTML(a.name, a.me, a.fr)}<span class="nm">${esc(a.name)}${a.ct ? ctag(a.ct, a.cc) : ''}${a.bot ? '<span class="tag">БОТ</span>' : ''}${vbadge(a.vip)}</span><span class="pt">${a.p}</span></div>`;
   const podium = all.length >= 3;
   return `<div class="mycard"${pAttr({ me: true })}><div class="rk">#${rank}</div><div class="meta"><b>${esc(myName)}</b><small>${sub}</small></div><div class="pp"><b>${mine.p}</b><small>ПРЕСТИЖ</small></div></div>
     ${podium ? `<div class="podium">${pod(1, 'p2')}${pod(0, 'p1')}${pod(2, 'p3')}</div>` : ''}
@@ -1815,10 +1908,12 @@ function board(all, mine, rank, sub, note) {
 }
 function renderTop() {
   const body = $('#topBody'), mine = { name: myName, p: prestige(S.top), me: true };
+  if (seg === 'clans') return renderClans();
   if (seg === 'world') {
     if (!srv.ok) { setHTML(body, `<div class="empty"><b>Нет связи с сервером</b>Мировой рейтинг появится, как только сервер ответит.</div>`); return; }
-    const all = srv.top.map(a => ({ name: a.n, p: a.p, me: a.me, vip: a.v, fr: a.fr, k: a.k }));
-    setHTML(body, board(all, mine, srv.rank, `Мировой рейтинг · место ${srv.rank}`, 'Нажми на игрока, чтобы открыть его профиль. Престиж: очки пяти лучших имён плюс бонус за редкость (Эпик +45, Мифик +250, Божественное +1000).'));
+    const all = srv.top.map(a => ({ name: a.n, p: a.p, me: a.me, vip: a.v, fr: a.fr, k: a.k, ct: a.ct, cc: a.cc }));
+    const wmine = { ...mine, p: srv.p || 0 };
+    setHTML(body, board(all, wmine, srv.rank || '—', srv.noleague ? 'Админ убрал тебя из мирового рейтинга' : `Мировой рейтинг · место ${srv.rank}`, 'Нажми на игрока, чтобы открыть его профиль. Престиж: очки пяти лучших имён плюс бонус за редкость (Эпик +45, Мифик +250, Божественное +1000).'));
     return;
   }
   const all = [mine, ...RIVALS.map((r, i) => ({ name: r[0], p: rivalPrestige(i), bot: true }))].sort((a, b) => b.p - a.p);
@@ -1925,7 +2020,7 @@ async function buyItem(item, silent) {
   buying = true;
   try {
     if ((FRAMES.some(f => f[0] === item) || SKINS.some(s => s[0] === item) || item === 'starter' || item === 'bundle_big') && (srv.perks || []).includes(item)) { toast('Это уже куплено'); return false; }
-    const j = await api('spend', { item }); srv.stars = j.stars; srv.vip = j.vip; if (j.tier) srv.tier = j.tier; if (j.perks) srv.perks = j.perks;
+    var J = await api('spend', { item }); const j = J; srv.stars = j.stars; srv.vip = j.vip; if (j.tier) srv.tier = j.tier; if (j.perks) srv.perks = j.perks;
   } catch (e) {
     buying = false;
     if (e.status === 402) { srv.stars = (e.data && e.data.stars) || 0; renderWallet(); needStars(item); }
@@ -1952,6 +2047,7 @@ async function buyItem(item, silent) {
   else if (SKINS.some(s => s[0] === item)) { S.skin = item; msg = 'Скин куплен и надет'; api('equip', { id: item, kind: 'skin' }).then(r => { S.skin = r.skin; if (srv.prof) srv.prof.skin = r.skin; save(); renderAll(); }).catch(() => {}); }
   else if (item === 'vip' || item === 'vip_s' || item === 'vip_p') msg = 'Подписка ' + VIP[vipTier()].n + ' активна';
   else if (COIN_PACKS[item]) { S.coins += COIN_PACKS[item]; msg = `+${fmt(COIN_PACKS[item])} монет`; const [x, y] = centerOf($('#shopBody')); flyTo(x, y, $('#walCoin'), 8, 'coin'); }
+  applyCr(J && J.cr);   // счётчики усилений берём с сервера, он уже начислил покупку
   save(); renderAll(); if (!silent) { toast(msg); hap('n', 'success'); }
   return true;
 }
@@ -2028,7 +2124,7 @@ function renderMore() {
 }
 
 /* ---------- admin ---------- */
-let adm = { data: null, users: null, promos: null, q: '', err: '', sort: 'recent', more: false };
+let adm = { data: null, users: null, promos: null, q: '', err: '', sort: 'recent', more: false, tab: 'stats', clans: null };
 async function loadAdmin() {
   try { adm.data = await api('admin/stats'); adm.promos = (await api('admin/promo_list')).promos; adm.err = ''; } catch (e) { adm.err = e.status === 403 ? 'Нет доступа' : 'Не удалось загрузить статистику'; }
   if (moreView === 'admin') renderMore();
@@ -2052,7 +2148,13 @@ async function openPlayer(id) {
     ${j.payments.length ? `<div class="sec" style="margin-top:14px">Платежи</div>` + j.payments.map(p => `<div class="lrow2"><span class="nm">${p.pack === 'test' ? 'Тест' : esc(p.pack)}</span><small>${dateRu(p.ts)}</small><b class="${p.refunded ? 'badtxt' : 'ok'}" style="display:inline-flex;align-items:center;gap:4px">${p.refunded ? 'возврат ' : '+'}${p.stars}${STAR}</b></div>`).join('') : ''}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
       <button class="btn sm" data-act="askGrant" data-id="${u.id}" data-name="${esc(u.name)}">${STAR}Выдать Звёзды</button><button class="btn sm" data-act="vipGive" data-id="${u.id}" data-name="${esc(u.name)}">Подписка</button>
-      <button class="btn sm" data-act="giftOpen" data-id="${u.id}" data-name="${esc(u.name)}">Подарок</button><button class="btn sm ${u.banned ? '' : 'ghost'}" data-act="banUser" data-id="${u.id}" data-on="${u.banned ? 0 : 1}">${u.banned ? 'Разбанить' : 'Забанить'}</button><button class="btn sm ghost" data-act="profReset" data-id="${u.id}">Сбросить описание</button></div>`;
+      <button class="btn sm" data-act="giftOpen" data-id="${u.id}" data-name="${esc(u.name)}">Подарок</button><button class="btn sm ${u.banned ? '' : 'ghost'}" data-act="banUser" data-id="${u.id}" data-on="${u.banned ? 0 : 1}">${u.banned ? 'Разбанить' : 'Забанить'}</button><button class="btn sm ghost" data-act="profReset" data-id="${u.id}">Сбросить описание</button>
+      <button class="btn sm ${u.noleague ? '' : 'danger'}" data-act="admLeague" data-id="${u.id}" data-on="${u.noleague ? 0 : 1}">${u.noleague ? 'Вернуть в рейтинг' : 'Убрать из рейтинга'}</button>
+      <button class="btn sm ghost" data-act="admZero" data-id="${u.id}">Обнулить престиж</button></div>
+    ${u.clan ? `<div class="sec">Клан</div><div class="lrow2">${emblem(u.clan.em, u.clan.col, 'sm')}<span class="nm">${esc(u.clan.name)} ${ctag(u.clan.tag, u.clan.col)}</span><small>${ROLE[u.clan.role]}</small>
+      <button class="ib" data-act="admClan" data-id="${u.clan.id}" aria-label="Открыть клан">${IC('chev', 'sm')}</button><button class="ib" data-act="admMemKick" data-k="${u.k}" data-id="${u.id}" aria-label="Исключить">${IC('close', 'sm')}</button></div>` : ''}
+    ${j.best && j.best.length ? `<div class="sec">Лучшие имена (сервер)</div>` + j.best.map(b => `<div class="lrow2" style="--c-rgb:${TIERS[b.tier].rgb}"><i class="tdot"></i><span class="nm">@${esc(b.name)}</span><small>${TIERS[b.tier].ru}${b.rk ? '' : ' · не в рейтинге'}${b.src === 'old' ? ' · перенесено' : ''}</small><b>${b.pts}</b></div>`).join('') : ''}
+    <div class="note">Имён выдано сервером: ${fmt(j.names ? j.names.v : 0)}, на складе: ${fmt(j.names ? j.names.own : 0)}. Открытий сегодня: ${fmt(u.today || 0)} из 1500.</div>`;
   sheet(true);
 }
 function renderAdmin() {
@@ -2061,7 +2163,7 @@ function renderAdmin() {
   const max = Math.max(1, ...d.series.map(s => s.active)), tot = d.rarity.reduce((a, b) => a + b, 0) || 1;
   const k = (t, v, em, cls = '') => `<div class="kc ${cls}"><small>${t}</small><b>${v}</b><em>${em}</em></div>`;
   const ch = d.channel && d.channel.id;
-  return `<div class="kgrid">
+  return admTabs() + `<div ${A('stats')}><div class="kgrid">
     ${k('Игроков', fmt(d.users), `сегодня +${d.new_today}, за неделю +${d.new_week}`)}
     ${k('Онлайн сейчас', fmt(d.online), 'были в игре за 5 минут', 'live')}
     ${k('Активных сегодня', fmt(d.dau), `неделя ${d.wau} · месяц ${d.mau}`)}
@@ -2076,7 +2178,7 @@ function renderAdmin() {
       <div class="chart">${d.series.map((s, i) => `<div class="col ${i === d.series.length - 1 ? 'today' : ''}"><small style="font-size:10px;color:var(--muted)">${s.active || ''}</small><i style="height:${Math.max(3, s.active / max * 78)}px"></i><span>${s.d.slice(3)}</span></div>`).join('')}</div></div>
     <div class="card2" style="margin-top:10px"><b>Что выпадает игрокам</b><div class="rar">${d.rarity.map((c, i) => `<i style="width:${c / tot * 100}%;background:rgb(${TIERS[i].rgb})"></i>`).join('')}</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--muted)">${TIERS.map((t, i) => `<span>${t.ru} ${fmt(d.rarity[i])}</span>`).join('')}</div></div>
-    <div class="card2" style="margin-top:10px"><div style="display:flex;align-items:center;gap:12px"><span style="flex:1"><b style="display:block">Технические работы</b><small class="mut" style="font-size:12.5px">${d.maint ? 'Игра остановлена для игроков, ты можешь заходить' : 'Игра работает. Включи, чтобы остановить её на время обновления'}</small></span><button class="sw ${d.maint ? 'on' : ''}" data-act="maintToggle" aria-label="Технические работы"></button></div>
+    </div><div ${A('set')}><div class="card2" style="margin-top:10px"><div style="display:flex;align-items:center;gap:12px"><span style="flex:1"><b style="display:block">Технические работы</b><small class="mut" style="font-size:12.5px">${d.maint ? 'Игра остановлена для игроков, ты можешь заходить' : 'Игра работает. Включи, чтобы остановить её на время обновления'}</small></span><button class="sw ${d.maint ? 'on' : ''}" data-act="maintToggle" aria-label="Технические работы"></button></div>
       <label class="field"><input id="maintIn" placeholder="Сообщение игрокам" maxlength="200" value="${esc(d.maint || '')}" autocomplete="off"></label></div>
     <button class="mrow" style="margin-top:10px" data-act="rigOpen"><span class="ico" style="color:var(--ok)">${IC('shield')}</span><span class="tx"><b>Подкрутка редкости</b><small>${S.rig != null ? 'Включена: ' + TIERS[S.rig].ru : 'Выбери, что выпадет на следующем открытии'}</small></span><span class="go">${IC('chev', 'sm')}</span></button>
     <div class="sec">Обязательная подписка</div>
@@ -2085,13 +2187,13 @@ function renderAdmin() {
       <div class="chrow"><label class="field"><input id="chIn" placeholder="@канал или t.me/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn red sm" data-act="saveChannel">${ch ? 'Сменить' : 'Включить'}</button></div>
       ${ch ? `<button class="btn ghost sm" style="margin-top:8px" data-act="clearChannel">Отключить проверку</button>` : ''}
       <div class="note" id="chMsg" style="margin-top:10px">Бот должен быть администратором этого канала, иначе Telegram не даст проверять подписку.</div></div>
-    <div class="sec">Лучшие по престижу</div>
+    </div><div ${A('stats')}><div class="sec">Лучшие по престижу</div>
     ${d.topPrestige.length ? d.topPrestige.map((p, i) => `<div class="lrow2"><span class="mut">${i + 1}</span><span class="nm">${esc(p.n || 'Игрок')} ${p.tier ? vbadge(p.tier) : ''}</span><b>${fmt(p.p)}</b></div>`).join('') : '<div class="empty" style="padding:18px"><b>Пока никого</b></div>'}
     ${d.packStats.length ? `<div class="sec">Что покупают</div>` + d.packStats.map(p => { const pk = STAR_PACKS.find(x => x[0] === p.pack); return `<div class="lrow2"><span class="nm">${pk ? pk[2] + ' Звёзд за ' + pk[1] : p.pack === 'test' ? 'Тестовые платежи' : esc(p.pack)}</span><small>${p.n} шт.</small><b style="display:inline-flex;align-items:center;gap:4px">${p.stars}${STAR}</b></div>`; }).join('') : ''}
     <div class="sec">Последние платежи</div>
     ${d.recent.length ? d.recent.map(p => `<div class="lrow2"><span class="nm">${esc(p.n || 'Игрок')}</span><small>${ago(p.ts)}</small><b class="${p.ref ? 'badtxt' : 'ok'}" style="display:inline-flex;align-items:center;gap:4px">${p.ref ? 'возврат ' : '+'}${p.stars}${STAR}</b></div>`).join('') : `<div class="empty" style="padding:18px"><b>Платежей пока нет</b></div>`}
     ${d.spenders.length ? `<div class="sec">Больше всех донатят</div>` + d.spenders.map((p, i) => `<div class="lrow2"><span class="mut">${i + 1}</span><span class="nm">${esc(p.n || 'Игрок')}</span><b style="display:inline-flex;align-items:center;gap:4px">${p.stars}${STAR}</b></div>`).join('') : ''}
-    <div class="sec">Промокоды</div>
+    </div><div ${A('promo')}><div class="sec" style="margin-top:6px">Промокоды</div>
     <div class="card2"><div class="mut" style="font-size:13px;margin-bottom:10px">Создай код с наградой. Игрок вводит его в Ещё → Промокод.</div>
       <div class="chrow"><label class="field"><input id="pCode" placeholder="КОД (пусто = случайный)" maxlength="24" autocomplete="off" style="text-transform:uppercase"></label></div>
       <div class="chrow"><label class="field"><span class="at">${COIN}</span><input id="pCoins" type="number" inputmode="numeric" placeholder="монет"></label><label class="field"><span class="at">${STAR}</span><input id="pStars" type="number" inputmode="numeric" placeholder="звёзд"></label></div>
@@ -2105,11 +2207,12 @@ function renderAdmin() {
     <div class="card2"><div class="mut" style="font-size:13px">Сообщение получат игроки, которые запускали бота. Остальным Telegram не даст его доставить.</div>
       <label class="field" style="height:auto;padding:10px 14px;margin-top:10px"><textarea id="bcText" rows="3" maxlength="900" placeholder="Текст рассылки" style="flex:1;background:none;border:0;outline:0;color:var(--text);font:500 15px var(--font);resize:none;-webkit-user-select:text;user-select:text"></textarea></label>
       <button class="btn red wide" style="margin-top:10px" data-act="bcAsk">Отправить всем</button><div class="note" id="bcMsg"></div></div>
-    <div class="sec">Игроки</div>
+    </div><div ${A('users')}><div class="sec" style="margin-top:6px">Игроки</div>
     <div class="chips">${[['recent', 'Недавние'], ['new', 'Новые'], ['prestige', 'Престиж'], ['spent', 'Донаты'], ['vip', 'Подписки'], ['gifts', 'Подарки'], ['banned', 'Баны']].map(([k, l]) => `<button class="chip ${adm.sort === k ? 'on' : ''}" data-act="uSort" data-k="${k}">${l}</button>`).join('')}</div>
     <label class="field"><span class="at">${IC('search', 'sm')}</span><input id="uq" placeholder="имя, @username или id" autocomplete="off" spellcheck="false"><button class="mini" data-act="userSearch">Найти</button></label>
-    <div style="margin-top:10px">${adm.users ? (adm.users.length ? adm.users.map(u => `<button class="urow ubtn" data-act="playerOpen" data-id="${u.id}"><div class="l1"><span>${esc(u.name)}${u.username ? ' <small class="mut">@' + esc(u.username) + '</small>' : ''}</span>${u.vip ? vbadge(u.tier || 2) : ''}${u.banned ? '<span class="tag" style="color:var(--bad)">БАН</span>' : ''}</div>
-      <div class="l2" style="margin:4px 0 0">${u.gift ? `<b style="color:rgb(${TIERS[u.gift.tier].rgb})">Подарок: ${TIERS[u.gift.tier].ru} ×${u.gift.n}</b> · ` : ''}ур. ${u.lvl} · престиж ${fmt(u.p)} · открыто ${fmt(u.rolls)} · был ${ago(u.last)}</div></button>`).join('') + (adm.more ? `<button class="btn wide" data-act="usersMore">Показать ещё</button>` : '') : `<div class="empty" style="padding:18px"><b>Никого не нашёл</b></div>`) : `<div class="empty" style="padding:18px"><b>Загружаю…</b></div>`}</div>`;
+    <div style="margin-top:10px">${adm.users ? (adm.users.length ? adm.users.map(u => `<button class="urow ubtn" data-act="playerOpen" data-id="${u.id}"><div class="l1"><span>${esc(u.name)}${u.username ? ' <small class="mut">@' + esc(u.username) + '</small>' : ''}</span>${u.vip ? vbadge(u.tier || 2) : ''}${u.banned ? '<span class="tag" style="color:var(--bad)">БАН</span>' : ''}${u.nl ? '<span class="tag" style="color:var(--gold)">ВНЕ РЕЙТИНГА</span>' : ''}</div>
+      <div class="l2" style="margin:4px 0 0">${u.gift ? `<b style="color:rgb(${TIERS[u.gift.tier].rgb})">Подарок: ${TIERS[u.gift.tier].ru} ×${u.gift.n}</b> · ` : ''}ур. ${u.lvl} · престиж ${fmt(u.p)} · открыто ${fmt(u.rolls)} · был ${ago(u.last)}</div></button>`).join('') + (adm.more ? `<button class="btn wide" data-act="usersMore">Показать ещё</button>` : '') : `<div class="empty" style="padding:18px"><b>Никого не нашёл</b></div>`) : `<div class="empty" style="padding:18px"><b>Загружаю…</b></div>`}</div></div>
+    <div ${A('clans')}>${admClansHTML()}</div>`;
 }
 
 /* ---------- profiles ---------- */
@@ -2149,8 +2252,9 @@ function showProfile(d) {
     <div class="pf-ban${skin}"></div>
     <div class="pf-head"><div class="avatar pf-av${frameCls(d.fr)}" style="${avGrad(d.name)}">${avInner(d.name, d.me)}</div>
       <div class="pf-nm">${esc(d.name)}${vbadge(d.v)}</div>
+      ${d.clan ? `<button class="pf-clan" data-act="clOpen" data-id="${d.clan.id}">${emblem(d.clan.em, d.clan.col, 'sm')}<span>${esc(d.clan.name)}</span>${ctag(d.clan.tag, d.clan.col)}</button>` : ''}
       ${d.hidden ? '' : `<div class="pf-st">${d.online ? '<i class="on"></i>В игре сейчас' : 'Был ' + ago(d.last)}</div>`}</div>`;
-  if (d.hidden) { $('#sheetBody').innerHTML = h + `<div class="empty" style="padding:18px"><b>Профиль скрыт</b>Игрок решил не показывать свою коллекцию.</div></div>`; return; }
+  if (d.hidden) { $('#sheetBody').innerHTML = h + `<div class="empty" style="padding:18px"><b>Профиль скрыт</b>Игрок решил не показывать свою коллекцию.</div>${admProfileBox(d)}</div>`; return; }
   const cnt = d.counts || [], tot = cnt.reduce((x, y) => x + y, 0) || 1, st = (t, v) => `<div class="stat"><small>${t}</small><b>${v}</b></div>`;
   h += `${d.bio ? `<div class="pf-bio">${esc(d.bio)}</div>` : ''}
     <div class="grid2">${st('Место', d.rank ? '#' + d.rank : '—')}${st('Престиж', fmt(d.p))}${st('Уровень', d.lvl)}${st('Открыто имён', fmt(d.rolls))}</div>
@@ -2160,7 +2264,7 @@ function showProfile(d) {
       <div style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12px;color:var(--muted)">${TIERS.map((t, i) => cnt[i] ? `<span>${t.ru} ${fmt(cnt[i])}</span>` : '').join('')}</div></div>
     <div class="pf-foot"><span>В игре с ${dateRu(d.first)}</span>
       ${d.me ? `<span class="pf-likes">${IC('heart', 'sm')}${fmt(d.likes)}</span>` : `<button class="btn pf-like ${d.liked ? 'on' : ''}" data-act="like" data-k="${d.k}">${IC('heart')}<span>${fmt(d.likes)}</span></button>`}</div>
-    ${d.me ? `<button class="btn wide" style="margin-top:10px" data-act="pfEdit">Настроить профиль</button>` : ''}</div>`;
+    ${d.me ? `<button class="btn wide" style="margin-top:10px" data-act="pfEdit">Настроить профиль</button>` : ''}${admProfileBox(d)}</div>`;
   $('#sheetBody').innerHTML = h;
 }
 async function likeProfile(btn, k) {
@@ -2310,7 +2414,7 @@ document.addEventListener('click', async e => {
   const bk = e.target.closest('[data-bulk]'); if (bk) { confirmBulk(+bk.dataset.bulk); return; }
   const h = e.target.closest('[data-hist]'); if (h && !rolling) { const a = an(h.dataset.hist); paint(card, a); setAmbient(a.tier); hap('s'); return; }
   const ex = e.target.closest('[data-ex]'); if (ex) { $('#apIn').value = ex.dataset.ex; $('#apIn').dispatchEvent(new Event('input')); hap('s'); return; }
-  const sg = e.target.closest('[data-seg]'); if (sg) { seg = sg.dataset.seg; $$('.seg button').forEach(x => x.classList.toggle('on', x === sg)); hap('s'); renderTop(); if (seg === 'world') syncServer(); return; }
+  const sg = e.target.closest('[data-seg]'); if (sg) { seg = sg.dataset.seg; $$('.seg button').forEach(x => x.classList.toggle('on', x === sg)); hap('s'); renderTop(); if (seg === 'world') syncServer(); if (seg === 'clans') loadClans(); return; }
   const ac = e.target.closest('[data-act]'); if (!ac) return;
   const a = ac.dataset.act, d = ac.dataset;
   if (a === 'claimDaily') claimDaily(); else if (a === 'claimQ') claimQ(+d.i); else if (a === 'close') sheet(false);
@@ -2457,7 +2561,7 @@ const upOptions = name => [1, 2].filter(d => an(name).tier + d <= TIERS.length -
 const backBtn = to => `<button class="back" data-act="moreGo" data-v="${to}">${IC('back', 'sm')}Назад</button>`;
 
 function gamesHTML(view) {
-  if (view === 'games') return backBtn('main') + `<h1 class="h1">Мини-игры</h1><p class="sub">Играют на монетах и именах. Звёзды в мини-играх не участвуют. Подписчики крутят колесо чаще. Подписчики крутят колесо чаще. Подписчики крутят колесо чаще.</p>
+  if (view === 'games') return backBtn('main') + `<h1 class="h1">Мини-игры</h1><p class="sub">Играют на монетах и именах. Звёзды в мини-играх не участвуют. Подписчики крутят колесо чаще.</p>
     <button class="gcard" data-act="gameGo" data-v="g_up"><span class="gi">${IC('up', 'lg')}</span><span><b>Апгрейд</b><small>Поставь имя на шанс получить редкость выше. Проиграешь, и имя сгорит.</small></span></button>
     <button class="gcard" data-act="gameGo" data-v="g_wheel"><span class="gi">${IC('gift', 'lg')}</span><span><b>Колесо удачи</b><small>Бесплатный прокрут раз в день: монеты, свободное открытие, талисман.</small></span></button>
 `;
@@ -2498,7 +2602,11 @@ function openUpPicker() {
 }
 async function upRun() {
   const g = G.up, name = g.sel; if (!name || g.busy || !S.inv.includes(name)) return;
-  const src = an(name), t = src.tier + g.d, p = upChance(name, t), win = Math.random() < p, m = 6, saved = !win && S.insure > 0;
+  g.busy = true; { const b = $('[data-act=upRun]'); if (b) b.disabled = true; }
+  let R; try { R = await api('upgrade', { name, d: g.d, insure: true }); applyCr(R.cr); }
+  catch (e) { g.busy = false; toast((e && e.data && e.data.error) || 'Нет связи с сервером', 3200); hap('n', 'warning');
+    if (e && e.status === 409) { S.inv = S.inv.filter(x => x !== name); g.sel = null; save(); renderAll(); } if (moreView === 'g_up') renderMore(); return; }
+  const t = R.tier, p = R.p, win = R.win, m = 6, saved = R.saved;
   const a = win ? rnd2(Math.min(m, p * 180), Math.max(p * 360 - m, p * 180)) : rnd2(Math.min(360 * p + m, 360 - m), 360 - m);
   const start = g.ang, final = start - (start % 360) + 360 * 6 + a, total = final - start; g.ang = final; g.busy = true;
   const dial = $('.dial'), hand = $('#upHand'), btn = $('[data-act=upRun]'), mid = $('.dial .mid b'), midSmall = $('.dial .mid small'); if (btn) btn.disabled = true;
@@ -2516,13 +2624,14 @@ async function upRun() {
   });
   await sleep(quick() ? 100 : 450);   // пауза на интриге
   if (!saved) { S.inv = S.inv.filter(x => x !== name); S.fav = S.fav.filter(x => x !== name); } g.sel = null; g.busy = false;
-  if (saved) S.insure--; else if (!win) S.coins += upRefund(name);
+  if (!saved && !win) S.coins += upRefund(name);
+  if (!saved) soldQ(name);
   if (dial) { dial.classList.remove('spin'); dial.classList.add(win ? 'win' : 'lose'); }
   const refund = upRefund(name);
   if (mid) { mid.textContent = win ? 'УСПЕХ' : 'ПОЧТИ'; mid.style.color = win ? 'var(--ok)' : 'var(--gold)'; mid.style.fontSize = '26px'; } if (midSmall) midSmall.textContent = win ? 'поздравляем' : saved ? 'страховка сработала' : `+${refund} монет`;
   if (win) {
     let res; for (let k = 0; k < 4; k++) { res = generate(t, { mode: 'mix', avoid: new Set(S.inv) }); if (res && res.tier >= t) break; }
-    S.inv.unshift(res.name); AC.set(res.name, res); bumpTop(res); xpGain(8 + t * 6); save(); renderAll(); checkAch();
+    claimNames(R.rid, [res.name]); S.inv.unshift(res.name); AC.set(res.name, res); bumpTop(res); xpGain(8 + t * 6); save(); renderAll(); checkAch();
     SND.win(res.tier); hap('n', 'success'); burst(innerWidth / 2, innerHeight * .4, res.tier); flash(res.tier);
     await sleep(quick() ? 0 : 650);
     $('#sheetBody').innerHTML = `<h1 class="h1">Апгрейд удался</h1><div class="slot on" style="--c-rgb:${TIERS[res.tier].rgb}"><span><b>@${esc(res.name)}</b><small>${TIERS[res.tier].ru} · ${res.score}</small></span></div>
@@ -2541,7 +2650,7 @@ const WHEEL = [
   { t: '100', c: 100, w: 20 }, { t: 'Талисман', ch: 5, w: 8 }, { t: '500', c: 500, w: 5 }, { t: '1000', c: 1000, w: 1 },
 ];
 const wheelLimit = () => (vipTier() ? VIP[vipTier()].wheel : 1);
-const wheelDone = () => S.wheelDay === dayKey() && (S.wheelN || 0) >= wheelLimit();
+const wheelDone = () => (srv.wheel || 0) >= wheelLimit();
 function wheelHTML() {
   const R = 140, cx = 145, cy = 145, n = WHEEL.length, seg = 360 / n, pt = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
   const paths = WHEEL.map((w, i) => {
@@ -2553,22 +2662,25 @@ function wheelHTML() {
   return backBtn('games') + `<h1 class="h1">Колесо удачи</h1><p class="sub">Один бесплатный прокрут в день (больше с подпиской). Призы: монеты, бесплатное открытие, Талисман удачи.</p>
     <div class="wheelbox"><svg viewBox="0 0 290 290" id="wheelSvg" style="transform:rotate(${G.wheel.rot}deg)">${paths}<circle cx="145" cy="145" r="143" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/></svg>
       <svg class="ptr" viewBox="0 0 26 34"><path d="M13 34 1 6A13 13 0 0 1 25 6z" fill="#ff5a3c" stroke="#fff" stroke-width="2"/></svg><div class="hub">${IC('star', 'lg')}</div></div>
-    <button class="btn red wide" style="height:56px;font-size:17px" data-act="wheelSpin" ${wheelDone() || G.wheel.busy ? 'disabled' : ''}>${wheelDone() ? 'Приходи завтра' : S.wheelDay === dayKey() && S.wheelN ? 'Крутить ещё раз' : 'Крутить'}</button>
+    <button class="btn red wide" style="height:56px;font-size:17px" data-act="wheelSpin" ${wheelDone() || G.wheel.busy ? 'disabled' : ''}>${wheelDone() ? 'Приходи завтра' : srv.wheel ? 'Крутить ещё раз' : 'Крутить'}</button>
     <div class="note">Шанс 1% выбить 1000 монет, 5% на 500. Колесо обновляется каждый день.</div>`;
 }
 async function wheelSpin() {
   const gw = G.wheel; if (gw.busy || wheelDone()) return;
-  let r = Math.random() * WHEEL.reduce((a, w) => a + w.w, 0), idx = 0; for (let i = 0; i < WHEEL.length; i++) { if ((r -= WHEEL[i].w) < 0) { idx = i; break; } }
+  gw.busy = true; { const b = $('[data-act=wheelSpin]'); if (b) b.disabled = true; }
+  let W; try { W = await api('wheel'); } catch (e) { gw.busy = false; toast((e && e.data && e.data.error) || 'Нет связи с сервером', 3200); if (e && e.status === 409) srv.wheel = wheelLimit(); if (moreView === 'g_wheel') renderMore(); return; }
+  const idx = W.idx; srv.wheel = wheelLimit() - W.left;
   const seg = 360 / WHEEL.length, need = ((360 - (idx * seg + seg / 2) + rnd2(-seg * .3, seg * .3)) % 360 + 360) % 360;
-  const final = gw.rot - (gw.rot % 360) + 360 * 6 + need; gw.rot = final; gw.busy = true; if (S.wheelDay !== dayKey()) { S.wheelDay = dayKey(); S.wheelN = 0; } S.wheelN = (S.wheelN || 0) + 1; save();
+  const final = gw.rot - (gw.rot % 360) + 360 * 6 + need; gw.rot = final; save();
   const svg = $('#wheelSvg'); if (svg) svg.style.transform = `rotate(${final}deg)`;
   SND.whoosh(); let at = 0; for (let i = 0; i < 40; i++) { at += 55 + i * 6; setTimeout(() => SND.spinTick(), at); }
   $('[data-act=wheelSpin]') && ($('[data-act=wheelSpin]').disabled = true);
   await sleep(4800);
   const w = WHEEL[idx]; gw.busy = false; let txt = '';
   if (w.c) { S.coins += w.c; txt = `+${fmt(w.c)} монет`; const [x, y] = centerOf($('.wheelbox')); flyTo(x, y, $('#walCoin'), Math.min(10, 3 + w.c / 120), 'coin'); SND.coin(); }
-  else if (w.f) { S.freeAt = 0; txt = 'Бесплатное открытие готово'; SND.win(2); }
-  else { S.charm += w.ch; txt = `Талисман удачи на ${w.ch} открытий`; SND.win(2); }
+  else if (w.f) { txt = 'Бесплатное открытие готово'; SND.win(2); }
+  else { txt = `Талисман удачи на ${w.ch} открытий`; SND.win(2); }
+  applyCr(W.cr);
   hap('n', 'success'); if (w.c >= 500) { burst(innerWidth / 2, innerHeight * .45, 4); SND.win(4); }
   banner(IC('gift', 'lg'), 'Колесо удачи', txt); save(); renderAll(); if (moreView === 'g_wheel') renderMore();
 }
@@ -2588,6 +2700,236 @@ document.addEventListener('click', e => {
   else if (a === 'rigHold') { S.rigHold = !S.rigHold; save(); openRig(); }
   else if (a === 'wheelSpin') wheelSpin();
 });
+
+/* ======================= КЛАНЫ ======================= */
+const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
+const clanRgb = c => hexRgb(ACCENTS[c | 0] || ACCENTS[0]);
+/* эмблемы нарисованы вручную в сетке 24×24 */
+const EMBLEMS = [
+  '<path d="M12 2.8l7.2 3v5.4c0 4.6-3 8.3-7.2 10-4.2-1.7-7.2-5.4-7.2-10V5.8z"/>',
+  '<path d="M3.5 8.5l4.6 3.6L12 5l3.9 7.1 4.6-3.6-1.6 9.6H5.1z"/><path d="M5.3 20.5h13.4" class="ln"/>',
+  '<path d="M12 2.5c.6 3.6 5.6 5.4 5.6 10.6a5.6 5.6 0 0 1-11.2 0c0-2.8 1.6-4 2.2-6 1.1 1.1 1.7 2.4 1.7 4 1.4-2.2 1.6-5.2 1.7-8.6z"/>',
+  '<path d="M13.4 2.5L5 13.4h6l-1.2 8.1 8.4-11h-6.1z"/>',
+  '<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/>',
+  '<path d="M6.5 3.5h11l4 5.3L12 20.8 2.5 8.8z"/><path d="M2.5 8.8h19M9 3.5l3 17.3 3-17.3" class="ln"/>',
+  '<path d="M15.6 2.9A9.3 9.3 0 1 0 21.1 17 7.6 7.6 0 0 1 15.6 2.9z"/>',
+  '<path d="M14.5 3H21v6.5L10.2 20.3l-3.6-3.6z"/><path d="M4.2 14.6l5.2 5.2M3 21l3-3" class="ln"/>',
+  '<path d="M2 12s3.8-6.6 10-6.6S22 12 22 12s-3.8 6.6-10 6.6S2 12 2 12z"/><circle cx="12" cy="12" r="3.1" class="cut"/>',
+  '<circle cx="12" cy="7.4" r="4"/><circle cx="7.3" cy="14.6" r="4"/><circle cx="16.7" cy="14.6" r="4"/><path d="M12 14v7.5" class="ln"/>',
+  '<circle cx="12" cy="12" r="5.6"/><ellipse cx="12" cy="12" rx="10" ry="3.4" transform="rotate(-22 12 12)" class="ln"/>',
+  '<ellipse cx="12" cy="15.6" rx="4.6" ry="4"/><circle cx="5.4" cy="10.6" r="2.1"/><circle cx="9.2" cy="6.2" r="2.2"/><circle cx="14.8" cy="6.2" r="2.2"/><circle cx="18.6" cy="10.6" r="2.1"/>',
+];
+const emblem = (em, col, cls = '') => `<span class="cem ${cls}" style="--cc:${clanRgb(col)}"><svg viewBox="0 0 24 24">${EMBLEMS[em | 0] || EMBLEMS[0]}</svg></span>`;
+const ctag = (t, col) => (t ? `<span class="ctag" style="--cc:${clanRgb(col)}">${esc(t)}</span>` : '');
+const ROLE = ['Участник', 'Офицер', 'Лидер'];
+const roleIc = r => (r === 2 ? `<span class="crole r2" title="Лидер">${IC('crown', 'sm')}</span>` : r === 1 ? `<span class="crole r1" title="Офицер">${IC('shield', 'sm')}</span>` : '');
+
+let CL = null, clQ = '', clBusy = false, clDraft = null, clOpen = 0;
+async function loadClans(q) {
+  if (q !== undefined) clQ = q;
+  if (clBusy) return; clBusy = true;
+  try { CL = await api('clans', { q: clQ }); if (CL.mine !== undefined) srv.clan = CL.mine; } catch (e) { if (!CL) CL = { err: e.status === 0 ? 'Нет связи с сервером' : 'Не удалось загрузить кланы' }; }
+  clBusy = false;
+  if (seg === 'clans' && $('#tab-top').classList.contains('on')) renderTop();
+}
+function renderClans() {
+  const body = $('#topBody');
+  if (!CL) { setHTML(body, `<div class="empty"><b>Загружаю кланы…</b></div>`); loadClans(); return; }
+  if (CL.err && !CL.list) { setHTML(body, `<div class="empty"><b>${CL.err}</b><button class="btn sm" style="margin-top:12px" data-act="clReload">Повторить</button></div>`); return; }
+  const mine = srv.clan, rows = CL.list || [];
+  let h = '';
+  if (mine) {
+    const my = rows.find(c => c.id === mine.id), rk = my ? rows.indexOf(my) + 1 : 0;
+    h += `<button class="cmine" data-act="clOpen" data-id="${mine.id}" style="--cc:${clanRgb(mine.col)}">
+      ${emblem(mine.em, mine.col, 'lg')}<span class="cmeta"><b>${esc(mine.name)} ${ctag(mine.tag, mine.col)}</b><small>${ROLE[mine.role]} · ${my ? my.n : '…'} из ${CL.max || 30} · ${rk ? 'место #' + rk : 'вне топа'}</small></span>
+      <span class="cpts"><b>${fmt(my ? my.s : 0)}</b><small>ПРЕСТИЖ</small></span>${mine.reqs ? `<span class="cdot">${mine.reqs}</span>` : ''}</button>`;
+  } else {
+    const can = (srv.p || 0) >= (CL.need || 200) || srv.admin;
+    h += `<div class="chero"><div class="chero-ic">${emblem(0, 3, 'xl')}${emblem(4, 1, 'xl')}${emblem(2, 0, 'xl')}</div>
+      <b>Собери команду</b><p>Престиж клана — сумма престижа всех участников. Вступай в сильный клан или основывай свой.</p>
+      <button class="btn red wide" data-act="clNew" ${can ? '' : 'disabled'}>Основать клан</button>
+      ${can ? '' : `<small>Нужно ${CL.need || 200} престижа, у тебя ${fmt(srv.p || 0)}</small>`}</div>`;
+  }
+  h += `<div class="sec">Рейтинг кланов</div>
+    <label class="field" style="margin-top:0"><span class="at">${IC('search', 'sm')}</span><input id="clQ" placeholder="Название или тег" value="${esc(clQ)}" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="mini" data-act="clFind">Найти</button></label>
+    <div class="list">${rows.length ? rows.map((c, i) => `<button class="crow ${mine && mine.id === c.id ? 'me' : ''}" data-act="clOpen" data-id="${c.id}" style="animation-delay:${Math.min(i, 12) * .03}s">
+      <span class="n">${i + 1}</span>${emblem(c.em, c.col)}<span class="cnm"><b>${esc(c.name)}</b><small>${ctag(c.tag, c.col)} ${c.n} из ${CL.max || 30}${c.open ? '' : ' · по заявке'}${c.min ? ' · от ' + fmt(c.min) : ''}</small></span>
+      <span class="pt">${fmt(c.s)}</span></button>`).join('') : `<div class="empty" style="padding:22px"><b>${clQ ? 'Ничего не нашёл' : 'Кланов пока нет'}</b>${clQ ? 'Попробуй другое название' : 'Стань первым, кто основал клан'}</div>`}</div>
+    <div class="note">Престиж клана растёт сам, когда участники выбивают имена получше. Игроки, которых админ убрал из рейтинга, в сумму не идут.</div>`;
+  setHTML(body, h);
+}
+
+async function openClan(id, keep) {
+  clOpen = id;
+  if (!keep) { $('#sheetBody').innerHTML = `<div class="empty" style="padding:40px 10px"><b>Загружаю клан…</b></div>`; sheet(true); }
+  let d; try { d = await api('clan', { id }); } catch (e) {
+    if (clOpen !== id) return;
+    $('#sheetBody').innerHTML = `<div class="empty" style="padding:30px 10px"><b>${e.status === 404 ? 'Клан распущен' : 'Нет связи'}</b>${e.status === 404 ? '' : `<button class="btn sm" style="margin-top:12px" data-act="clOpen" data-id="${id}">Повторить</button>`}</div>`;
+    if (e.status === 404) loadClans(); return;
+  }
+  if (clOpen !== id || !$('#sheet').classList.contains('on')) return;
+  showClan(d);
+}
+function showClan(d) {
+  const c = d.clan, me = d.role, lead = me === 2, off = me >= 1, adm = d.admin;
+  const st = (t, v) => `<div class="stat"><small>${t}</small><b>${v}</b></div>`;
+  let act = '';
+  if (me < 0) {
+    if (d.inClan) act = `<div class="note" style="text-align:center">Ты уже в другом клане</div>`;
+    else if (d.asked) act = `<button class="btn wide" data-act="clCancel" data-id="${c.id}">Заявка отправлена · отменить</button>`;
+    else act = `<button class="btn red wide" data-act="clJoin" data-id="${c.id}" ${c.n >= 30 ? 'disabled' : ''}>${c.n >= 30 ? 'Мест нет' : c.open ? 'Вступить' : 'Подать заявку'}</button>`;
+  } else act = `<div class="cbtns">${lead ? `<button class="btn" data-act="clEdit">Настроить</button>` : ''}<button class="btn ghost" data-act="clLeave" data-lead="${lead ? 1 : 0}" data-n="${c.n}">${lead && c.n <= 1 ? 'Распустить' : 'Выйти'}</button></div>`;
+  const reqs = (off || adm) && d.reqs.length ? `<div class="sec">Заявки <span class="cnt">${d.reqs.length}</span></div>` + d.reqs.map(r => `<div class="lrow2 creq"><span class="nm">${esc(r.n)}</span><small>${fmt(r.p)}</small>
+      <button class="ib ok" data-act="clAns" data-k="${r.k}" data-ok="1" aria-label="Принять">${IC('check', 'sm')}</button><button class="ib" data-act="clAns" data-k="${r.k}" data-ok="0" aria-label="Отклонить">${IC('close', 'sm')}</button></div>`).join('') : '';
+  const mem = d.members.map((m, i) => `<button class="lrow cmem ${m.me ? 'me' : ''}" data-act="clMem" data-k="${m.k}" data-r="${m.r}" data-n="${esc(m.n)}" style="animation-delay:${Math.min(i, 14) * .025}s">
+      <span class="n">${i + 1}</span>${avHTML(m.n, m.me, m.fr)}<span class="nm">${esc(m.n)}${roleIc(m.r)}${vbadge(m.v)}${m.on ? '<i class="ondot"></i>' : ''}</span><span class="pt ${m.off ? 'off' : ''}">${fmt(m.p)}</span></button>`).join('');
+  $('#sheetBody').innerHTML = `<div class="cpage" style="--cc:${clanRgb(c.col)}">
+    <div class="cban">${emblem(c.em, c.col, 'xxl')}<div><div class="ctitle">${esc(c.name)}</div>${ctag(c.tag, c.col)}</div></div>
+    ${c.descr ? `<div class="pf-bio">${esc(c.descr)}</div>` : ''}
+    <div class="grid2">${st('Место', '#' + c.rank)}${st('Престиж', fmt(c.s))}${st('Участники', c.n + ' из 30')}${st('Вход', c.open ? (c.min ? 'от ' + fmt(c.min) : 'свободный') : 'по заявке')}</div>
+    <div style="margin-top:12px">${act}</div>${reqs}
+    <div class="sec">Участники</div><div class="list" style="margin-top:0">${mem}</div>
+    ${adm ? `<div class="admbox"><b>${IC('shield', 'sm')} Админ</b><div class="cbtns"><button class="btn sm" data-act="clEdit" data-admin="1">Название и тег</button><button class="btn sm ghost danger" data-act="clKill" data-id="${c.id}">Удалить клан</button></div></div>` : ''}</div>`;
+  showClan.d = d;
+}
+
+/* участник клана: что можно с ним сделать */
+function memberMenu(k, r, name) {
+  const d = showClan.d; if (!d) return;
+  const me = d.role, adm = d.admin, self = d.members.find(m => m.k === k && m.me);
+  const btns = [`<button class="btn wide" data-act="prof" data-k="${k}">Профиль</button>`];
+  if (!self) {
+    if (me === 2) {
+      btns.push(r === 1 ? `<button class="btn wide" data-act="clRole" data-k="${k}" data-role="0">Снять офицера</button>` : `<button class="btn wide" data-act="clRole" data-k="${k}" data-role="1">Сделать офицером</button>`);
+      btns.push(`<button class="btn wide" data-act="clSure" data-do="lead" data-k="${k}" data-n="${esc(name)}">Передать лидерство</button>`);
+    }
+    if ((me >= 1 && me > r) || adm) btns.push(`<button class="btn wide danger" data-act="clSure" data-do="kick" data-k="${k}" data-n="${esc(name)}">Исключить из клана</button>`);
+  }
+  if (btns.length === 1) return openProfile(k);
+  $('#sheetBody').innerHTML = `<h1 class="h1">${esc(name)}</h1><p class="sub">${ROLE[r]}</p><div class="cstack">${btns.join('')}<button class="btn ghost wide" data-act="clBack">Назад к клану</button></div>`;
+}
+function clSure(kind, k, name) {
+  const T = { lead: ['Передать лидерство?', `${esc(name)} станет лидером, а ты офицером. Отменить это сможет только новый лидер.`, 'Передать'],
+    kick: ['Исключить игрока?', `${esc(name)} покинет клан и сможет вступить куда-то снова через 30 минут.`, 'Исключить'],
+    leave: ['Выйти из клана?', 'Вернуться можно будет не раньше чем через 30 минут.', 'Выйти'],
+    disband: ['Распустить клан?', 'Клан исчезнет навсегда, его место в рейтинге освободится.', 'Распустить'],
+    kill: ['Удалить клан?', 'Все участники станут свободными. Это действие админа, отменить нельзя.', 'Удалить'] }[kind];
+  $('#sheetBody').innerHTML = `<h1 class="h1">${T[0]}</h1><p class="sub">${T[1]}</p><div class="cbtns"><button class="btn" data-act="clBack">Отмена</button><button class="btn red" data-act="clDo" data-do="${kind}" data-k="${k || ''}">${T[2]}</button></div>`;
+}
+async function clCall(path, body, okMsg) {
+  try { const j = await api(path, body); if (okMsg) toast(okMsg); hap('n', 'success'); SND.click(); return j; }
+  catch (e) { toast((e && e.data && e.data.error) || 'Нет связи с сервером', 3200); hap('n', 'warning'); return null; }
+}
+async function clAfter(gone) {
+  CL = null; await syncServer(true); loadClans();
+  if (gone) sheet(false); else if (clOpen) openClan(clOpen, true);
+}
+
+/* создание и настройка */
+function clanForm(edit, asAdmin) {
+  const c = edit && showClan.d ? showClan.d.clan : null;
+  clDraft = c ? { name: c.name, tag: c.tag, descr: c.descr || '', em: c.em, col: c.col, open: c.open, min: c.min, id: c.id, edit: true, admin: !!asAdmin }
+    : clDraft && !clDraft.edit ? clDraft : { name: '', tag: '', descr: '', em: 0, col: 3, open: true, min: 0 };
+  drawClanForm();
+}
+function drawClanForm() {
+  const d = clDraft, names = !d.edit || d.admin;
+  $('#sheetBody').innerHTML = `<h1 class="h1">${d.edit ? 'Настройки клана' : 'Новый клан'}</h1>
+    <div class="cprev" id="clPrev">${emblem(d.em, d.col, 'xxl')}<div><div class="ctitle">${esc(d.name || 'Название')}</div>${ctag(d.tag || 'TAG', d.col)}</div></div>
+    ${names ? `<label class="field"><input id="clName" maxlength="20" placeholder="Название, 3–20 символов" value="${esc(d.name)}" autocomplete="off"></label>
+    <label class="field"><input id="clTag" maxlength="4" placeholder="Тег, 2–4 буквы" value="${esc(d.tag)}" autocomplete="off" style="text-transform:uppercase"></label>` : ''}
+    <label class="field ta"><textarea id="clDescr" maxlength="120" rows="2" placeholder="Девиз или правила клана">${esc(d.descr)}</textarea></label>
+    <div class="sec">Эмблема</div><div class="cemgrid">${EMBLEMS.map((_, i) => `<button class="${d.em === i ? 'on' : ''}" data-act="clEm" data-i="${i}" aria-label="Эмблема ${i + 1}">${emblem(i, d.col)}</button>`).join('')}</div>
+    <div class="sec">Цвет</div><div class="pf-acc">${ACCENTS.map((a, i) => `<button class="pf-dot ${d.col === i ? 'on' : ''}" style="--pa:${a}" data-act="clCol" data-i="${i}" aria-label="Цвет ${i + 1}"></button>`).join('')}</div>
+    <div class="sec">Вступление</div>
+    <div class="card2"><div style="display:flex;align-items:center;gap:12px"><span style="flex:1"><b style="display:block">${d.open ? 'Свободный вход' : 'По заявке'}</b><small class="mut" style="font-size:12.5px">${d.open ? 'Любой игрок с нужным престижем вступает сразу' : 'Ты и офицеры принимаете заявки вручную'}</small></span><button class="sw ${d.open ? 'on' : ''}" data-act="clOpenT" aria-label="Свободный вход"></button></div>
+      <div class="opts" style="grid-template-columns:repeat(4,1fr);margin-top:12px">${[0, 300, 1000, 2500].map(v => `<button class="opt ${d.min === v ? 'on' : ''}" data-act="clMin" data-v="${v}">${v ? 'от ' + fmt(v) : 'любой'}</button>`).join('')}</div>
+      <small class="mut" style="font-size:12px;display:block;margin-top:8px">Минимальный престиж для вступления</small></div>
+    <button class="btn red wide" style="margin-top:14px;height:54px" data-act="clSave">${d.edit ? 'Сохранить' : 'Основать клан'}</button>
+    ${d.edit ? `<button class="btn ghost wide" style="margin-top:8px" data-act="clBack">Назад</button>` : ''}`;
+  sheet(true);
+}
+function clReadForm() {
+  const d = clDraft; if (!d) return;
+  const v = id => { const el = $('#' + id); return el ? el.value : null; };
+  if (v('clName') != null) d.name = v('clName').trim(); if (v('clTag') != null) d.tag = v('clTag').trim().toUpperCase(); if (v('clDescr') != null) d.descr = v('clDescr');
+}
+async function clSave(btn) {
+  clReadForm(); const d = clDraft; btn.disabled = true;
+  const body = { descr: d.descr, em: d.em, col: d.col, open: d.open, min: d.min };
+  if (!d.edit || d.admin) { body.name = d.name; body.tag = d.tag; }
+  if (d.admin) body.id = d.id;
+  const j = await clCall(d.edit ? 'clan_edit' : 'clan_create', body, d.edit ? 'Клан обновлён' : 'Клан основан');
+  btn.disabled = false; if (!j) return;
+  if (!d.edit) { clDraft = null; burst(innerWidth / 2, innerHeight * .35, 4); SND.win(4); clOpen = j.id; }
+  CL = null; await syncServer(true); loadClans(); openClan(clOpen || j.id, false);
+}
+
+document.addEventListener('input', e => {
+  if (!clDraft || !e.target.closest('#sheetBody')) return;
+  if (['clName', 'clTag', 'clDescr'].includes(e.target.id)) { clReadForm(); const p = $('#clPrev'); if (p) p.innerHTML = `${emblem(clDraft.em, clDraft.col, 'xxl')}<div><div class="ctitle">${esc(clDraft.name || 'Название')}</div>${ctag(clDraft.tag || 'TAG', clDraft.col)}</div>`; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'clQ') { e.preventDefault(); loadClans(e.target.value.trim()); e.target.blur(); } });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act, d = el.dataset;
+  if (a === 'clReload') { CL = null; renderClans(); }
+  else if (a === 'clFind') { const q = $('#clQ'); loadClans(q ? q.value.trim() : ''); }
+  else if (a === 'clOpen') { hap('s'); openClan(+d.id); }
+  else if (a === 'clNew') { clanForm(false); }
+  else if (a === 'clEdit') { clanForm(true, d.admin === '1'); }
+  else if (a === 'clEm') { clReadForm(); clDraft.em = +d.i; drawClanForm(); hap('s'); }
+  else if (a === 'clCol') { clReadForm(); clDraft.col = +d.i; drawClanForm(); hap('s'); }
+  else if (a === 'clOpenT') { clReadForm(); clDraft.open = !clDraft.open; drawClanForm(); hap('s'); }
+  else if (a === 'clMin') { clReadForm(); clDraft.min = +d.v; drawClanForm(); hap('s'); }
+  else if (a === 'clSave') clSave(el);
+  else if (a === 'clBack') { if (clOpen) openClan(clOpen, false); else sheet(false); }
+  else if (a === 'clJoin') { el.disabled = true; clCall('clan_join', { id: +d.id }).then(j => { el.disabled = false; if (!j) return; toast(j.joined ? 'Добро пожаловать в клан' : 'Заявка отправлена'); if (j.joined) { burst(innerWidth / 2, innerHeight * .4, 3); SND.win(3); } clAfter(false); }); }
+  else if (a === 'clCancel') { clCall('clan_cancel', { id: +d.id }, 'Заявка отменена').then(() => clAfter(false)); }
+  else if (a === 'clLeave') clSure(d.lead === '1' && +d.n <= 1 ? 'disband' : 'leave');
+  else if (a === 'clKill') clSure('kill', '');
+  else if (a === 'clMem') memberMenu(d.k, +d.r, d.n);
+  else if (a === 'clRole') clCall('clan_role', { k: d.k, role: +d.role }, +d.role ? 'Теперь это офицер' : 'Звание снято').then(j => j && clAfter(false));
+  else if (a === 'clSure') clSure(d.do, d.k, d.n);
+  else if (a === 'clAns') { el.disabled = true; clCall('clan_answer', { k: d.k, ok: d.ok === '1', id: clOpen }, d.ok === '1' ? 'Игрок принят' : 'Заявка отклонена').then(() => clAfter(false)); }
+  else if (a === 'clDo') {
+    el.disabled = true; const k = d.k, D = showClan.d;
+    const call = { lead: ['clan_lead', { k }, 'Лидерство передано'], kick: ['clan_kick', { k }, 'Игрок исключён'], leave: ['clan_leave', {}, 'Ты вышел из клана'],
+      disband: ['clan_disband', {}, 'Клан распущен'], kill: ['clan_disband', { id: D && D.clan.id }, 'Клан удалён'] }[d.do];
+    clCall(call[0], call[1], call[2]).then(j => { el.disabled = false; if (j) clAfter(!!j.gone || d.do === 'leave' || d.do === 'kill'); });
+  }
+  /* админ из профиля игрока */
+  else if (a === 'admLeague') { el.disabled = true; api('admin/league', { id: +d.id, on: d.on === '1' }).then(() => { toast(d.on === '1' ? 'Убран из рейтинга' : 'Возвращён в рейтинг'); hap('n', 'success'); profCache.clear(); syncServer(true); if (d.k) openProfile(d.k, true); else if (d.id) openPlayer(d.id); }).catch(e => { el.disabled = false; toast((e.data && e.data.error) || 'Не получилось'); }); }
+  else if (a === 'admZero') { $('#sheetBody').innerHTML = `<h1 class="h1">Обнулить престиж?</h1><p class="sub">Имена останутся у игрока, но перестанут идти в рейтинг. Новые открытия будут считаться как обычно.</p><div class="cbtns"><button class="btn" data-act="close">Отмена</button><button class="btn red" data-act="admZeroOk" data-id="${d.id}" data-k="${d.k || ''}">Обнулить</button></div>`; }
+  else if (a === 'admZeroOk') { el.disabled = true; api('admin/prestige_reset', { id: +d.id }).then(() => { toast('Престиж обнулён'); profCache.clear(); syncServer(true); if (d.k) openProfile(d.k, true); else openPlayer(d.id); }).catch(() => { el.disabled = false; toast('Не получилось'); }); }
+  else if (a === 'admCard') openPlayer(d.id);
+  else if (a === 'admTab') { adm.tab = d.t; hap('s'); if (d.t === 'clans') loadAdmClans(); renderMore(); window.scrollTo({ top: 0 }); }
+  else if (a === 'admClan') openClan(+d.id);
+  else if (a === 'admMemKick') { el.disabled = true; clCall('clan_kick', { k: d.k }, 'Исключён из клана').then(() => openPlayer(d.id)); }
+});
+
+/* админ-блок в профиле игрока: видит только админ */
+function admProfileBox(d) {
+  if (!d.adm) return '';
+  const nl = d.adm.noleague;
+  return `<div class="admbox"><b>${IC('shield', 'sm')} Админ${nl ? ' · <span class="badtxt">вне рейтинга</span>' : ''}</b>
+    <div class="cbtns"><button class="btn sm ${nl ? '' : 'danger'}" data-act="admLeague" data-id="${d.adm.id}" data-k="${d.k}" data-on="${nl ? 0 : 1}">${nl ? 'Вернуть в рейтинг' : 'Убрать из рейтинга'}</button>
+    <button class="btn sm ghost" data-act="admZero" data-id="${d.adm.id}" data-k="${d.k}">Обнулить престиж</button></div>
+    <button class="btn sm ghost wide" style="margin-top:8px" data-act="admCard" data-id="${d.adm.id}">Полная карточка игрока</button></div>`;
+}
+/* админка: список кланов */
+async function loadAdmClans() {
+  try { adm.clans = (await api('admin/clans')).clans; } catch (e) { adm.clans = adm.clans || []; toast('Не удалось загрузить кланы'); }
+  if (moreView === 'admin') renderMore();
+}
+function admClansHTML() {
+  if (!adm.clans) return `<div class="empty" style="padding:18px"><b>Загружаю…</b></div>`;
+  if (!adm.clans.length) return `<div class="empty" style="padding:18px"><b>Кланов пока нет</b></div>`;
+  return `<div class="note" style="margin-top:0">Нажми на клан: можно переименовать, исключить любого участника или удалить клан.</div><div class="list">` + adm.clans.map((c, i) => `<button class="crow" data-act="admClan" data-id="${c.id}"><span class="n">${i + 1}</span>${emblem(c.em, c.col)}
+    <span class="cnm"><b>${esc(c.name)}</b><small>${ctag(c.tag, c.col)} ${c.n} уч. · лидер ${esc(c.owner)}</small></span><span class="pt">${fmt(c.s)}</span></button>`).join('') + '</div>';
+}
+const admTabs = () => `<div class="admtabs">${[['stats', 'Обзор', 'chart'], ['users', 'Игроки', 'user'], ['clans', 'Кланы', 'shield'], ['promo', 'Промо', 'gift'], ['set', 'Настройки', 'gear']].map(([k, l, ic]) =>
+  `<button class="${(adm.tab || 'stats') === k ? 'on' : ''}" data-act="admTab" data-t="${k}">${IC(ic, 'sm')}<span>${l}</span></button>`).join('')}</div>`;
+const A = s => `class="adm-s" data-s="${s}"${(adm.tab || 'stats') === s ? '' : ' hidden'}`;
 /* ---------- init ---------- */
 function renderAll() {
   ensureDaily(); renderWallet(); renderNews(); renderChips(); renderBuffs(); renderRig(); renderPity(); renderHist(); renderAuto(); setButtons();
